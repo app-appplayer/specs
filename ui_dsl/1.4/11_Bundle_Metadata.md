@@ -30,7 +30,7 @@ Free-form string. The following values are recommended for interoperability:
   "type": "application",
   "id": "com.example.myapp",
   "title": "My App",
-  "version": "1.0.0",
+  "version": "1.4",
   "description": "An example productivity application.",
   "icon": "bundle://assets/icon.png",
   "splash": {
@@ -58,6 +58,8 @@ Free-form string. The following values are recommended for interoperability:
   "theme": { }
 }
 ```
+
+`version` here is the DSL version the definition targets (§1.7). The application's release number is not an `ApplicationDefinition` field; it is `version` in `ui://app/info` (§11.6) and in the bundle manifest.
 
 ## 11.2 PublisherInfo
 
@@ -189,6 +191,8 @@ Runtimes MUST map `title` ↔ `name` transparently:
 - When constructing a `ui://app/info` response from an `ApplicationDefinition`, `ApplicationDefinition.title` populates `name`.
 - When a client derives `ApplicationDefinition` metadata from `ui://app/info`, `name` populates `title`.
 - A server MAY include both fields on either side; when both are present, the canonical for the container wins (`name` in `ui://app/info`, `title` in `ApplicationDefinition`), matching the general collision rule in [`17_Naming.md`](17_Naming.md) §17.5.3.
+
+`version` is **not** mapped. In `ui://app/info` it is the application's release number; in `ApplicationDefinition` it is the DSL version (§1.7). A runtime MUST NOT fill one from the other: an application's release number read as a DSL version selects the wrong contract, and a DSL version shown as a release number misreports the application. When `ui://app/info` is constructed for a bundle, its `version` comes from the bundle manifest.
 
 ### 11.6.3 Fallback
 

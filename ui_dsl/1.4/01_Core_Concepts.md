@@ -45,7 +45,7 @@ An ApplicationDefinition is the entry point. The runtime loads it first and deri
 | `type` | string (`"application"`) | yes | v1.0 | Discriminator. |
 | `routes` | `{ [path: string]: RouteValue }` | yes | v1.0 | Map of route path to a `RouteValue`: any [`DefinitionSource`](#19-definitionsource-since-v14) (inline `PageDefinition`, a `ui://` URI string, a qualified `{ $ref, from }` reference *(since v1.4)*, or a binding expression *(since v1.4)*), or a `{ page, transition }` wrapper that attaches a per-route `RouteTransition` (since v1.3). Path syntax supports parameters: `"/users/:id"`. |
 | `title` | string | no | v1.0 | Human-readable name shown by hosts and app launchers. |
-| `version` | string | no | v1.0 | DSL version the definition targets. Defaults to `"1.0"`. See §1.7. |
+| `version` | string | no | v1.0 | DSL version the definition targets. Defaults to `"1.0"`. Not the application's own release number — that is `version` in `ui://app/info` and in the bundle manifest. See §1.7. |
 | `initialRoute` | string | no | v1.0 | Route entered at launch. If omitted the runtime picks the first route in declaration order. |
 | `theme` | ThemeDefinition | no | v1.0 | Application-wide theme. See [`05_Theme.md`](05_Theme.md). |
 | `navigation` | NavigationConfig | no | v1.0 | Global navigation chrome (drawer, bottom bar, rail, tabs). |
@@ -351,6 +351,19 @@ The `version` field on ApplicationDefinition declares which DSL version the defi
 ```
 
 Accepted string forms: `"1.0"`, `"1.1"`, `"1.2"`, `"1.3"`, `"1.4"`. A three-part form (`"1.4.0"`) is also accepted; comparison uses `major.minor` only. If `version` is omitted the runtime MUST treat the definition as `"1.0"`.
+
+The runtime resolves the declared value as follows:
+
+| Declared | Resolved as |
+|---|---|
+| a DSL version the runtime implements (`"1.0"` … `"1.4"`) | that version |
+| omitted | `"1.0"` |
+| a later minor of the same major (`"1.5"`) | the highest version the runtime implements (§1.7.2) |
+| anything else — another major, a string that is not a version, an application's release number | `"1.0"`, reported as a diagnostic, never rejected (§1.7.5) |
+
+An omitted or unrecognised value resolves to the oldest contract, not the newest: under §1.7.5 a document is judged by the contract it declares, and the oldest contract is the one every published document already satisfies.
+
+The application's own release number is not this field. It is `version` in `ui://app/info` (§11.6) and in the bundle manifest; neither is copied into `ApplicationDefinition.version`, and `ApplicationDefinition.version` is not copied into them.
 
 ### 1.7.2 Effect on Parsing
 

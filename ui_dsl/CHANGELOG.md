@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+### `ApplicationDefinition.version` is the DSL version (§1.7.1 · §11.1.2 · §11.6.2)
+
+§1.7.1 now says how a declared value resolves: an implemented version is kept,
+an omitted or unrecognised value — an application's release number, another
+major, a string that is not a version — resolves to `1.0` and is reported, and a
+later minor resolves to the highest version implemented. The application's
+release number lives in `ui://app/info` and the bundle manifest; §11.6.2 says
+the two `version` fields are never filled from each other. The §11.1.2 example
+carried a release number in this field and now carries `1.4`. No value a schema
+accepted is rejected.
+
 ### §18.9 test-ID prefixes for Composition and Location
 
 §18.1 lists eight Profiles; the §18.9 prefix table named six. `COMP-*`
