@@ -144,7 +144,7 @@ A PageDefinition describes one full-screen view. It may be embedded inline insid
 | `themeOverride` | Partial ThemeDefinition | no | v1.0 | Page-scoped theme overrides merged onto the application theme. See [`05_Theme.md`](05_Theme.md) §5.7. |
 | `validation` | ValidationConfig | no | v1.0 | Form validation rules attached to the page. |
 | `permissions` | PermissionDeclaration | no | v1.1 | Per-page permission requirements. See [`08_Client_Extensions.md`](08_Client_Extensions.md). |
-| `version` | string | no | v1.0 | Overrides the application `version` for this page; rarely used. |
+| `version` | string | no | v1.0 | DSL version this page targets, resolved as §1.7.1; when present it is the contract this page is judged by instead of the application's declared DSL version. Not a release number; rarely used. |
 
 ### 1.3.2 Example
 

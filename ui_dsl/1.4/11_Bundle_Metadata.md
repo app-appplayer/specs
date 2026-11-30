@@ -202,6 +202,8 @@ If a server does not expose `ui://app/info`:
 2. The client falls back to loading the full `ApplicationDefinition` via `ui://app` and extracts the metadata fields listed in §11.1.
 3. The client MAY cache the derived summary.
 
+The derived summary has no release number: `ApplicationDefinition` carries none, and its `version` (the DSL version) is not copied into the summary's `version` (§11.6.2). A client shows no release number for such an application rather than showing the DSL version as one.
+
 ## 11.7 Serving Paths
 
 Two serving paths use the same `ApplicationDefinition` schema:

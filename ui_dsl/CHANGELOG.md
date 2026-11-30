@@ -13,6 +13,10 @@ the two `version` fields are never filled from each other. The §11.1.2 example
 carried a release number in this field and now carries `1.4`. No value a schema
 accepted is rejected.
 
+The page `version` (§1.3.1) is named as the page's DSL version, and §11.6.3
+says a summary derived from `ApplicationDefinition` (no `ui://app/info`) has
+no release number.
+
 ### §18.9 test-ID prefixes for Composition and Location
 
 §18.1 lists eight Profiles; the §18.9 prefix table named six. `COMP-*`
