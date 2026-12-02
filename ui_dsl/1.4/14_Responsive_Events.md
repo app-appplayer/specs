@@ -79,8 +79,10 @@ retired in 1.3 — no alias is provided.
 ## 14.2 Responsive Property Values
 
 Any property MAY accept a **responsive object** — a JSON object whose
-keys are form-factor labels (§14.1.1) and whose values are the
-property's normal type:
+keys are form-factor labels (§14.1.1) or `default`, and whose values are
+the property's normal type. `{ "default": 3 }` alone is a responsive object
+on a scalar property (§14.2.2): a scalar cannot be an object, so the object
+can only be read this way.
 
 ```json
 {

@@ -17,6 +17,10 @@ The example's `columns` read `{ default, md, lg }`; `md` and `lg` are not
 §14.2 keys, so a runtime following §14.2.1 drew the default. It now reads
 `{ default: 2, medium: 3, large: 4 }`.
 
+§14.2 names `default` among the keys of a responsive object, and says
+`{ "default": 3 }` alone is one on a scalar property — as the schema already
+accepted and §14.2.1 step 3 resolves.
+
 ### `ApplicationDefinition.version` is the DSL version (§1.7.1 · §11.1.2 · §11.6.2)
 
 §1.7.1 now says how a declared value resolves: an implemented version is kept,
