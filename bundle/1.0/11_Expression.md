@@ -56,6 +56,12 @@ safe-nav    = '?.' ;
 delimiter   = '(' | ')' | '[' | ']' | ',' ;
 ```
 
+An `integer` literal (digits only — no `.` and no exponent) evaluates to an
+`int`; a `decimal` literal evaluates to a `double`. Arithmetic keeps the type:
+`+ - * % **` on two `int` operands return an `int`, `/` always returns a
+`double`, and any `double` operand makes the result a `double`. `1 + 2` is
+`3`, not `3.0`, and it is written that way when interpolated or formatted.
+
 String escaping: `\\`, `\"`, `\'`, `\n`, `\t`, `\r`, `\$` (literal
 dollar — prevents interpolation).
 
