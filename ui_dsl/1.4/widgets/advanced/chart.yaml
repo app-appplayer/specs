@@ -48,6 +48,17 @@ properties:
     type: "string"
     default: "theme"
     description: "Fill color"
+  data.datasets[].curve:
+    type: "string"
+    enum: ["linear", "monotone", "step"]
+    description: "How this dataset's points are joined (`line` · `area`). Overrides `options.curve`."
+  data.datasets[].points:
+    type: "string"
+    enum: ["all", "none", "last"]
+    description: "Which point markers this dataset draws (`line` · `area`). Overrides `options.points`."
+  data.datasets[].pointRadius:
+    type: "number"
+    description: "Marker radius in logical pixels. `0` draws no markers."
   options:
     type: "object"
     default: "{}"
@@ -65,6 +76,33 @@ properties:
     enum: ["top", "bottom", "left", "right", "none"]
     default: "top"
     description: "Legend placement."
+  options.yAxis.min:
+    type: "number"
+    description: "Bottom of the value axis (`line` · `area` · `bar`). Omitted: taken from the data."
+  options.yAxis.max:
+    type: "number"
+    description: "Top of the value axis (`line` · `area` · `bar`). Omitted: taken from the data. Ignored unless greater than `min`."
+  options.yAxis.minSpan:
+    type: "number"
+    description: "Smallest range an automatic axis end may cover. A series narrower than this is centred in it, so small changes are not stretched to the full height."
+  options.yAxis.unit:
+    type: "string"
+    description: "Text appended to every value-axis label (`ppm`, `°C`)."
+  options.curve:
+    type: "string"
+    enum: ["linear", "monotone", "step"]
+    default: "linear"
+    description: "How points are joined (`line` · `area`). `monotone` is a smooth curve that never overshoots the data; `step` holds each value until the next point."
+  options.points:
+    type: "string"
+    enum: ["all", "none", "last"]
+    description: "Which point markers are drawn (`line` · `area`). Omitted: `all` for `line`, `none` for `area`."
+  options.referenceLines:
+    type: "array<object>"
+    description: "Horizontal lines at fixed values (`line` · `area` · `bar`): `{ value, label?, color?, dashed? }`. `dashed` defaults to `true`. A line outside the axis range is not drawn."
+  options.referenceBands:
+    type: "array<object>"
+    description: "Shaded value ranges behind the data (`line` · `area` · `bar`): `{ from, to, label?, color? }`. The part outside the axis range is not drawn."
   width:
     type: "number"
     default: null
@@ -104,5 +142,23 @@ examples:
           "responsive": true,
           "animation": { "duration": 1000 },
           "legend": { "position": "top" }
+        }
+      }
+  - name: trend_with_thresholds
+    dsl: |
+      {
+        "type": "chart",
+        "chartType": "line",
+        "data": {
+          "labels": "{{co2.times}}",
+          "datasets": [
+            { "label": "CO2", "data": "{{co2.values}}", "curve": "monotone", "points": "last" }
+          ]
+        },
+        "options": {
+          "animation": { "duration": 0 },
+          "yAxis": { "min": 400, "max": 2000, "unit": "ppm" },
+          "referenceBands": [ { "from": 1500, "to": 2000, "color": "#FFCDD2" } ],
+          "referenceLines": [ { "value": 1000, "label": "Ventilate", "color": "#FB8C00" } ]
         }
       }

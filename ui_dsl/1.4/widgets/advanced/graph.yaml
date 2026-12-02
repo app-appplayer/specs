@@ -51,6 +51,28 @@ properties:
     type: "number"
     default: 2
     description: "Line stroke thickness."
+  yAxis:
+    type: "object"
+    description: "Value axis `{ min?, max?, minSpan?, unit? }` — the same rules as `chart` `options.yAxis` (§10.2.1)."
+  curve:
+    type: "string"
+    enum: ["linear", "monotone", "step"]
+    default: "linear"
+    description: "How points are joined (`line` · `area`), as in §10.2.1."
+  points:
+    type: "string"
+    enum: ["all", "none", "last"]
+    description: "Which point markers are drawn (`line` · `area`). Omitted: `all` for `line`, `none` for `area`."
+  pointRadius:
+    type: "number"
+    default: 4
+    description: "Marker radius in logical pixels. `0` draws no markers."
+  referenceLines:
+    type: "array<object>"
+    description: "Horizontal lines at fixed values `{ value, label?, color?, dashed? }`, as in §10.2.1."
+  referenceBands:
+    type: "array<object>"
+    description: "Shaded value ranges `{ from, to, label?, color? }`, as in §10.2.1."
 # examples migrated verbatim from prose JSON fences.
 examples:
   - name: prose_example_0
@@ -67,4 +89,18 @@ examples:
         "height": 200,
         "showGrid": true,
         "lineColor": "#2196F3"
+      }
+  - name: rolling_sensor_buffer
+    dsl: |
+      {
+        "type": "graph",
+        "chartType": "line",
+        "data": "{{co2.values}}",
+        "yAxis": { "min": 400, "max": 2000, "unit": "ppm" },
+        "curve": "monotone",
+        "points": "last",
+        "referenceLines": [
+          { "value": 1000, "label": "Ventilate", "color": "#FB8C00" },
+          { "value": 1500, "label": "Drowsy", "color": "#E53935" }
+        ]
       }

@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Chart value axis, joins, points and references (§10.2 · §10.2.1)
+
+`chart` gains `options.yAxis` (`min`, `max`, `minSpan`, `unit`), `curve`
+(`linear` · `monotone` · `step`), `points` (`all` · `none` · `last`) and
+`pointRadius` at chart and dataset level, and `options.referenceLines` /
+`options.referenceBands` for thresholds. They apply to `line`, `area` and
+`bar`. `graph` (§10.12) takes the same settings as top-level properties. All
+are optional; a document without them draws as before.
+
 ### `ApplicationDefinition.version` is the DSL version (§1.7.1 · §11.1.2 · §11.6.2)
 
 §1.7.1 now says how a declared value resolves: an implemented version is kept,

@@ -76,14 +76,64 @@ Data visualization widget with multiple chart types.
 | `data.datasets[].data` | number[] | required | Data points |
 | `data.datasets[].borderColor` | string | theme | Line/border color |
 | `data.datasets[].backgroundColor` | string | theme | Fill color |
+| `data.datasets[].curve` | enum | `options.curve` | `linear`, `monotone`, `step` |
+| `data.datasets[].points` | enum | `options.points` | `all`, `none`, `last` |
+| `data.datasets[].pointRadius` | number | runtime | Marker radius; `0` draws none |
 | `options` | object | `{}` | Rendering options |
 | `options.responsive` | boolean | `true` | Resize with container |
 | `options.animation.duration` | number | 1000 | Animation duration (ms) |
 | `options.legend.position` | enum | `top` | `top`, `bottom`, `left`, `right`, `none` |
+| `options.yAxis.min` · `options.yAxis.max` | number | from data | Fixed ends of the value axis |
+| `options.yAxis.minSpan` | number | — | Smallest range an automatic axis may cover |
+| `options.yAxis.unit` | string | — | Suffix on value-axis labels |
+| `options.curve` | enum | `linear` | `linear`, `monotone`, `step` |
+| `options.points` | enum | `all` (line) · `none` (area) | `all`, `none`, `last` |
+| `options.referenceLines` | object[] | `[]` | `{ value, label?, color?, dashed? }` |
+| `options.referenceBands` | object[] | `[]` | `{ from, to, label?, color? }` |
 | `width` | number | null | Fixed width (logical pixels) |
 | `height` | number | null | Fixed height (logical pixels) |
 
 Unknown `chartType` values MUST be rejected at parse time.
+
+### 10.2.1 Value axis, joins and references
+
+These apply to `line`, `area` and `bar`; other chart types ignore them.
+`graph` (§10.12) follows the same rules.
+
+- **Axis range.** Each end the document does not fix comes from the data
+  (`bar` always includes `0`). `minSpan` then widens an automatic range that is
+  narrower than it, keeping the data centred; an end fixed by `min` or `max`
+  does not move. `max` not greater than `min` is ignored. Data outside the
+  range is clipped to the plot area, not rescaled.
+- **Joins.** `linear` draws straight segments. `monotone` draws a smooth curve
+  that passes through every point and never goes above or below its two
+  neighbours, so it adds no peak the data does not have. `step` holds each value
+  until the next point.
+- **Points.** `last` draws only the newest point of a series — the reading a
+  live trend is about.
+- **References.** Bands are drawn behind the data, lines above it. A label is
+  drawn at the right end of its line or the top of its band. Neither changes
+  the automatic range: a threshold the data has not reached is shown by fixing
+  `max`.
+
+```json
+{
+  "type": "chart",
+  "chartType": "line",
+  "data": {
+    "labels": "{{co2.times}}",
+    "datasets": [
+      { "label": "CO2", "data": "{{co2.values}}", "curve": "monotone", "points": "last" }
+    ]
+  },
+  "options": {
+    "animation": { "duration": 0 },
+    "yAxis": { "min": 400, "max": 2000, "unit": "ppm" },
+    "referenceBands": [ { "from": 1500, "to": 2000, "color": "#FFCDD2" } ],
+    "referenceLines": [ { "value": 1000, "label": "Ventilate", "color": "#FB8C00" } ]
+  }
+}
+```
 
 ## 10.3 `table` *(since v1.0)*
 
@@ -519,6 +569,16 @@ Time-series / numeric data graph (line, bar, area, scatter) drawn on a single se
 | `fillColor` | Color | — | Area fill color. |
 | `gridColor` | Color | light grey | Grid color. |
 | `strokeWidth` | number | `2` | Line stroke thickness. |
+| `yAxis` | object | from data | `{ min?, max?, minSpan?, unit? }` |
+| `curve` | enum | `linear` | `linear`, `monotone`, `step` |
+| `points` | enum | `all` (line) · `none` (area) | `all`, `none`, `last` |
+| `pointRadius` | number | `4` | Marker radius; `0` draws none |
+| `referenceLines` | object[] | `[]` | `{ value, label?, color?, dashed? }` |
+| `referenceBands` | object[] | `[]` | `{ from, to, label?, color? }` |
+
+The value axis, joins, markers and references follow §10.2.1; `graph` carries
+them as top-level properties where `chart` carries them in `options`.
+`scatter` draws markers only.
 
 ## 10.13 `networkGraph` *(since v1.0)*
 
