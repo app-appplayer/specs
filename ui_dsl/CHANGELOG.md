@@ -11,6 +11,12 @@
 `bar`. `graph` (§10.12) takes the same settings as top-level properties. All
 are optional; a document without them draws as before.
 
+### `staggeredGrid` example uses form-factor keys (§2.7.4)
+
+The example's `columns` read `{ default, md, lg }`; `md` and `lg` are not
+§14.2 keys, so a runtime following §14.2.1 drew the default. It now reads
+`{ default: 2, medium: 3, large: 4 }`.
+
 ### `ApplicationDefinition.version` is the DSL version (§1.7.1 · §11.1.2 · §11.6.2)
 
 §1.7.1 now says how a declared value resolves: an implemented version is kept,

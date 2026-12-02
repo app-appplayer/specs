@@ -1441,7 +1441,7 @@ Pinterest-style masonry layout — items keep their intrinsic height and pack by
 {
   "type": "staggeredGrid",
   "items": "{{albums}}",
-  "columns": { "default": 2, "md": 3, "lg": 4 },
+  "columns": { "default": 2, "medium": 3, "large": 4 },
   "mainAxisSpacing": 12,
   "crossAxisSpacing": 12,
   "itemTemplate": {
