@@ -1189,10 +1189,21 @@ Data visualization widget with multiple chart types.
 | `data.datasets[].data` | `array<number>` | yes | — | Data points |
 | `data.datasets[].borderColor` | `string` | no | theme | Line/border color |
 | `data.datasets[].backgroundColor` | `string` | no | theme | Fill color |
+| `data.datasets[].curve` | `string` | no | — | How this dataset's points are joined (`line` · `area`). Overrides `options.curve`. |
+| `data.datasets[].points` | `string` | no | — | Which point markers this dataset draws (`line` · `area`). Overrides `options.points`. |
+| `data.datasets[].pointRadius` | `number` | no | — | Marker radius in logical pixels. `0` draws no markers. |
 | `options` | `object` | no | {} | Rendering options |
 | `options.responsive` | `boolean` | no | true | Resize with container |
 | `options.animation.duration` | `number` | no | 1000 | Animation duration (ms) |
 | `options.legend.position` | `string` | no | top | Legend placement. |
+| `options.yAxis.min` | `number` | no | — | Bottom of the value axis (`line` · `area` · `bar`). Omitted: taken from the data. |
+| `options.yAxis.max` | `number` | no | — | Top of the value axis (`line` · `area` · `bar`). Omitted: taken from the data. Ignored unless greater than `min`. |
+| `options.yAxis.minSpan` | `number` | no | — | Smallest range an automatic axis end may cover. A series narrower than this is centred in it, so small changes are not stretched to the full height. |
+| `options.yAxis.unit` | `string` | no | — | Text appended to every value-axis label (`ppm`, `°C`). |
+| `options.curve` | `string` | no | linear | How points are joined (`line` · `area`). `monotone` is a smooth curve that never overshoots the data; `step` holds each value until the next point. |
+| `options.points` | `string` | no | — | Which point markers are drawn (`line` · `area`). Omitted: `all` for `line`, `none` for `area`. |
+| `options.referenceLines` | `array<object>` | no | — | Horizontal lines at fixed values (`line` · `area` · `bar`): `{ value, label?, color?, dashed? }`. `dashed` defaults to `true`. A line outside the axis range is not drawn. |
+| `options.referenceBands` | `array<object>` | no | — | Shaded value ranges behind the data (`line` · `area` · `bar`): `{ from, to, label?, color? }`. The part outside the axis range is not drawn. |
 | `width` | `number` | no | — | Fixed width (logical pixels) |
 | `height` | `number` | no | — | Fixed height (logical pixels) |
 | `backgroundColor` | `Color` | no | — | Legacy alias of `color`. |
@@ -1222,6 +1233,27 @@ Data visualization widget with multiple chart types.
     "responsive": true,
     "animation": { "duration": 1000 },
     "legend": { "position": "top" }
+  }
+}
+```
+
+#### `trend_with_thresholds`
+
+```json
+{
+  "type": "chart",
+  "chartType": "line",
+  "data": {
+    "labels": "{{co2.times}}",
+    "datasets": [
+      { "label": "CO2", "data": "{{co2.values}}", "curve": "monotone", "points": "last" }
+    ]
+  },
+  "options": {
+    "animation": { "duration": 0 },
+    "yAxis": { "min": 400, "max": 2000, "unit": "ppm" },
+    "referenceBands": [ { "from": 1500, "to": 2000, "color": "#FFCDD2" } ],
+    "referenceLines": [ { "value": 1000, "label": "Ventilate", "color": "#FB8C00" } ]
   }
 }
 ```
@@ -2520,6 +2552,12 @@ Time-series / numeric data graph (line, bar, area, scatter) drawn on a single se
 | `fillColor` | `Color` | no | — | Area fill color. |
 | `gridColor` | `Color` | no | light grey | Grid color. |
 | `strokeWidth` | `number` | no | 2 | Line stroke thickness. |
+| `yAxis` | `object` | no | — | Value axis `{ min?, max?, minSpan?, unit? }` — the same rules as `chart` `options.yAxis` (§10.2.1). |
+| `curve` | `string` | no | linear | How points are joined (`line` · `area`), as in §10.2.1. |
+| `points` | `string` | no | — | Which point markers are drawn (`line` · `area`). Omitted: `all` for `line`, `none` for `area`. |
+| `pointRadius` | `number` | no | 4 | Marker radius in logical pixels. `0` draws no markers. |
+| `referenceLines` | `array<object>` | no | — | Horizontal lines at fixed values `{ value, label?, color?, dashed? }`, as in §10.2.1. |
+| `referenceBands` | `array<object>` | no | — | Shaded value ranges `{ from, to, label?, color? }`, as in §10.2.1. |
 
 ### Examples
 
@@ -2538,6 +2576,23 @@ Time-series / numeric data graph (line, bar, area, scatter) drawn on a single se
   "height": 200,
   "showGrid": true,
   "lineColor": "#2196F3"
+}
+```
+
+#### `rolling_sensor_buffer`
+
+```json
+{
+  "type": "graph",
+  "chartType": "line",
+  "data": "{{co2.values}}",
+  "yAxis": { "min": 400, "max": 2000, "unit": "ppm" },
+  "curve": "monotone",
+  "points": "last",
+  "referenceLines": [
+    { "value": 1000, "label": "Ventilate", "color": "#FB8C00" },
+    { "value": 1500, "label": "Drowsy", "color": "#E53935" }
+  ]
 }
 ```
 
@@ -5456,7 +5511,7 @@ aspect ratios. Distinct from `grid` (uniform row alignment) and
 {
   "type": "staggeredGrid",
   "items": "{{albums}}",
-  "columns": { "default": 2, "md": 3, "lg": 4 },
+  "columns": { "default": 2, "medium": 3, "large": 4 },
   "mainAxisSpacing": 12,
   "crossAxisSpacing": 12,
   "padding": { "all": 16 },

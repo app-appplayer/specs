@@ -9,6 +9,7 @@ Format per widget:
 - `properties` — supported top-level properties (`?` = optional).
 - `children` — how children are passed, if any.
 - `events` — widget-level event handlers (Action payload).
+- `placement` — where the widget may sit; a widget without it may sit anywhere.
 
 ## Advanced
 
@@ -22,7 +23,7 @@ Format per widget:
 - properties: `click?: Action`, `tooltip?: string`, `width?: Dimension`
 
 ### `chart` *(since v1.0)*
-- properties: `click?: Action`, `tooltip?: string`, `colors?: array<Color>`, `primaryColor?: Color`, `showGrid?: boolean`, `showLabels?: boolean`, `showLegend?: boolean`, `labelColor?: Color`, `chartType: string`, `data: object | array`, `data.datasets[].label?: string`, `data.datasets[].data: array<number>`, `data.datasets[].borderColor?: string`, `data.datasets[].backgroundColor?: string`, `options?: object`, `options.responsive?: boolean`, `options.animation.duration?: number`, `options.legend.position?: string`, `width?: number`, `height?: number`, `backgroundColor?: Color`, `gridColor?: Color`, `title?: string`
+- properties: `click?: Action`, `tooltip?: string`, `colors?: array<Color>`, `primaryColor?: Color`, `showGrid?: boolean`, `showLabels?: boolean`, `showLegend?: boolean`, `labelColor?: Color`, `chartType: string`, `data: object | array`, `data.datasets[].label?: string`, `data.datasets[].data: array<number>`, `data.datasets[].borderColor?: string`, `data.datasets[].backgroundColor?: string`, `data.datasets[].curve?: string`, `data.datasets[].points?: string`, `data.datasets[].pointRadius?: number`, `options?: object`, `options.responsive?: boolean`, `options.animation.duration?: number`, `options.legend.position?: string`, `options.yAxis.min?: number`, `options.yAxis.max?: number`, `options.yAxis.minSpan?: number`, `options.yAxis.unit?: string`, `options.curve?: string`, `options.points?: string`, `options.referenceLines?: array<object>`, `options.referenceBands?: array<object>`, `width?: number`, `height?: number`, `backgroundColor?: Color`, `gridColor?: Color`, `title?: string`
 
 ### `codeEditor` *(since v1.0)*
 - aliases: `code`
@@ -47,7 +48,7 @@ Format per widget:
 - properties: `click?: Action`, `tooltip?: string`, `value: number`, `min?: number`, `max?: number`, `segments?: array<Segment>`, `size?: number`, `strokeWidth?: number`, `backgroundColor?: Color`, `valueColor?: Color`, `showLabel?: boolean`, `labelFormat?: string`, `startAngle?: number`, `sweepAngle?: number`
 
 ### `graph` *(since v1.0)*
-- properties: `click?: Action`, `tooltip?: string`, `labelColor?: Color`, `data: array<Point>`, `chartType?: string`, `width?: number`, `height?: number`, `showGrid?: boolean`, `showLabels?: boolean`, `lineColor?: Color`, `fillColor?: Color`, `gridColor?: Color`, `strokeWidth?: number`
+- properties: `click?: Action`, `tooltip?: string`, `labelColor?: Color`, `data: array<Point>`, `chartType?: string`, `width?: number`, `height?: number`, `showGrid?: boolean`, `showLabels?: boolean`, `lineColor?: Color`, `fillColor?: Color`, `gridColor?: Color`, `strokeWidth?: number`, `yAxis?: object`, `curve?: string`, `points?: string`, `pointRadius?: number`, `referenceLines?: array<object>`, `referenceBands?: array<object>`
 
 ### `heatmap` *(since v1.0)*
 - properties: `click?: Action`, `tooltip?: string`, `cellGap?: Dimension`, `colorScheme?: string`, `columns?: number`, `maxValue?: number`, `minValue?: number`, `showLabels?: boolean`, `data: array | binding`, `columnLabels?: array<string>`, `rowLabels?: array<string>`, `cellSize?: number`, `colorRange?: { low, high }`, `colorRange.low?: Color`, `colorRange.high?: Color`, `showValues?: boolean`, `onCellTap?: Action`

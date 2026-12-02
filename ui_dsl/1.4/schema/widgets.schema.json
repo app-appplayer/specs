@@ -23788,6 +23788,275 @@
               "description": "Responsive object: one value per form factor (§14.2)."
             }
           ]
+        },
+        "yAxis": {
+          "description": "Value axis `{ min?, max?, minSpan?, unit? }` — the same rules as `chart` `options.yAxis` (§10.2.1).",
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "Value axis `{ min?, max?, minSpan?, unit? }` — the same rules as `chart` `options.yAxis` (§10.2.1).",
+              "additionalProperties": true
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "curve": {
+          "description": "How points are joined (`line` · `area`), as in §10.2.1.",
+          "anyOf": [
+            {
+              "description": "How points are joined (`line` · `area`), as in §10.2.1.",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "linear",
+                    "monotone",
+                    "step"
+                  ],
+                  "default": "linear",
+                  "description": "How points are joined (`line` · `area`), as in §10.2.1."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression resolving to one of the declared values."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "How points are joined (`line` · `area`), as in §10.2.1.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "linear",
+                      "monotone",
+                      "step"
+                    ],
+                    "default": "linear",
+                    "description": "How points are joined (`line` · `area`), as in §10.2.1."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression resolving to one of the declared values."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "points": {
+          "description": "Which point markers are drawn (`line` · `area`). Omitted: `all` for `line`, `none` for `area`.",
+          "anyOf": [
+            {
+              "description": "Which point markers are drawn (`line` · `area`). Omitted: `all` for `line`, `none` for `area`.",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "all",
+                    "none",
+                    "last"
+                  ],
+                  "description": "Which point markers are drawn (`line` · `area`). Omitted: `all` for `line`, `none` for `area`."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression resolving to one of the declared values."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Which point markers are drawn (`line` · `area`). Omitted: `all` for `line`, `none` for `area`.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "all",
+                      "none",
+                      "last"
+                    ],
+                    "description": "Which point markers are drawn (`line` · `area`). Omitted: `all` for `line`, `none` for `area`."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression resolving to one of the declared values."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "pointRadius": {
+          "description": "Marker radius in logical pixels. `0` draws no markers.",
+          "anyOf": [
+            {
+              "description": "Marker radius in logical pixels. `0` draws no markers.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "default": 4,
+                  "description": "Marker radius in logical pixels. `0` draws no markers."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Marker radius in logical pixels. `0` draws no markers.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "default": 4,
+                    "description": "Marker radius in logical pixels. `0` draws no markers."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "referenceLines": {
+          "description": "Horizontal lines at fixed values `{ value, label?, color?, dashed? }`, as in §10.2.1.",
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "description": "object",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "description": "object",
+                    "additionalProperties": true
+                  },
+                  {
+                    "$ref": "#/$defs/Binding",
+                    "description": "Binding expression resolving to this value."
+                  }
+                ]
+              }
+            },
+            {
+              "type": "string",
+              "pattern": "^\\{\\{.*\\}\\}$",
+              "description": "Binding expression resolving to an array."
+            }
+          ]
+        },
+        "referenceBands": {
+          "description": "Shaded value ranges `{ from, to, label?, color? }`, as in §10.2.1.",
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "description": "object",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "description": "object",
+                    "additionalProperties": true
+                  },
+                  {
+                    "$ref": "#/$defs/Binding",
+                    "description": "Binding expression resolving to this value."
+                  }
+                ]
+              }
+            },
+            {
+              "type": "string",
+              "pattern": "^\\{\\{.*\\}\\}$",
+              "description": "Binding expression resolving to an array."
+            }
+          ]
         }
       },
       "required": [
