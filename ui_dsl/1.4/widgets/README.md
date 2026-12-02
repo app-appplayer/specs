@@ -172,7 +172,7 @@ examples:
 - `state` — JSON object, the page's initial state for this example. Without it a runtime test seeds each bound path with sample rows.
 - `shows` — strings a runtime MUST put on screen as visible text when the example is drawn with `state`. Each entry is matched as a substring of some visible text.
 
-Every widget yaml carries at least one positive example. An example exercises the widget's own properties, and an input widget's example binds its value through `state`.
+Every widget yaml carries at least one positive example. An example exercises the widget's own properties, and an input widget's example binds its value through `state`. An example of a widget that needs a particular parent (`placement.parents`) is rooted either at the widget itself or at that parent — never inside another container. A test that draws an example supplies the parent only when the root is the widget itself.
 
 ## Shared contracts
 

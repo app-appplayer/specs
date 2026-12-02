@@ -2683,43 +2683,44 @@ Flex child that may occupy up to its natural size.
 
 ### Examples
 
-#### `loose_and_tight`
+#### `tight`
 
 ```json
 {
-  "type": "linear",
-  "direction": "horizontal",
-  "children": [
-    {
-      "type": "flexible",
-      "flex": 1,
-      "child": {
-        "type": "box",
-        "color": "#2563eb",
-        "child": {
-          "type": "text",
-          "text": "flex 1 loose"
-        }
-      }
-    },
-    {
-      "type": "flexible",
-      "flex": 2,
-      "fit": "tight",
-      "child": {
-        "type": "box",
-        "color": "#16a34a",
-        "child": {
-          "type": "text",
-          "text": "flex 2 tight"
-        }
-      }
+  "type": "flexible",
+  "flex": 2,
+  "fit": "tight",
+  "child": {
+    "type": "box",
+    "color": "#16a34a",
+    "child": {
+      "type": "text",
+      "text": "flex 2 tight"
     }
-  ]
+  }
 }
 ```
 
-Shows: `flex 1 loose` · `flex 2 tight`
+Shows: `flex 2 tight`
+
+#### `loose`
+
+```json
+{
+  "type": "flexible",
+  "flex": 1,
+  "child": {
+    "type": "box",
+    "color": "#2563eb",
+    "child": {
+      "type": "text",
+      "text": "flex 1 loose"
+    }
+  }
+}
+```
+
+Shows: `flex 1 loose`
 
 ---
 
@@ -5298,46 +5299,37 @@ Positions a child within a `stack` using offsets.
 
 ### Examples
 
-#### `corners`
+#### `top_left`
 
 ```json
 {
-  "type": "sizedBox",
-  "width": 320,
-  "height": 160,
+  "type": "positioned",
+  "top": 12,
+  "left": 12,
   "child": {
-    "type": "stack",
-    "children": [
-      {
-        "type": "box",
-        "color": "#e5e7eb",
-        "width": 320,
-        "height": 160
-      },
-      {
-        "type": "positioned",
-        "top": 12,
-        "left": 12,
-        "child": {
-          "type": "text",
-          "text": "top-left"
-        }
-      },
-      {
-        "type": "positioned",
-        "bottom": 12,
-        "right": 12,
-        "child": {
-          "type": "text",
-          "text": "bottom-right"
-        }
-      }
-    ]
+    "type": "text",
+    "text": "top-left"
   }
 }
 ```
 
-Shows: `top-left` · `bottom-right`
+Shows: `top-left`
+
+#### `bottom_right`
+
+```json
+{
+  "type": "positioned",
+  "bottom": 12,
+  "right": 12,
+  "child": {
+    "type": "text",
+    "text": "bottom-right"
+  }
+}
+```
+
+Shows: `bottom-right`
 
 ---
 
