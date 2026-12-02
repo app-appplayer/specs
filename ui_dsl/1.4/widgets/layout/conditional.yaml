@@ -3,6 +3,10 @@ category: layout
 profile: Core
 description: |
   Renders different branches based on an expression. Two forms are supported: then/else and multi-branch (`switch`/`cases`).
+# The chosen branch is built in place of the conditional itself, so a
+# branch child keeps the conditional's parent.
+placement:
+  transparent: true
 properties:
   # Two polymorphic forms: then/else OR switch/cases. Authors pick one, and
   # neither key is required: a document carrying neither has to keep opening.
@@ -24,7 +28,7 @@ properties:
     type: "binding"
     description: "Expression whose value is compared against each case (switch form)."
   cases:
-    type: "array"
+    type: "array<object{ value: any, child: Widget }>"
     description: "List of `{ value, child }` entries (switch form)."
   default:
     type: "Widget"

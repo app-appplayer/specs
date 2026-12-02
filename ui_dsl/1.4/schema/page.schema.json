@@ -934,6 +934,39 @@
         "initial": {
           "type": "object",
           "additionalProperties": true
+        },
+        "computed": {
+          "type": "object",
+          "description": "Derived values (03 §3.8): name to a binding expression.",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "watchers": {
+          "type": "array",
+          "description": "State watchers (03 §3.9).",
+          "items": {
+            "type": "object",
+            "properties": {
+              "watch": {
+                "type": "string"
+              },
+              "condition": {
+                "type": "string"
+              },
+              "actions": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Action"
+                }
+              }
+            },
+            "required": [
+              "watch",
+              "actions"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "additionalProperties": false

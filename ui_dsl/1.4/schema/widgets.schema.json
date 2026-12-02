@@ -13971,14 +13971,28 @@
         },
         "cases": {
           "description": "List of `{ value, child }` entries (switch form).",
-          "anyOf": [
+          "oneOf": [
             {
               "type": "array",
-              "description": "List of `{ value, child }` entries (switch form)."
+              "items": {
+                "description": "object{ value: any, child: Widget }",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "description": "object{ value: any, child: Widget }",
+                    "additionalProperties": true
+                  },
+                  {
+                    "$ref": "#/$defs/Binding",
+                    "description": "Binding expression resolving to this value."
+                  }
+                ]
+              }
             },
             {
-              "$ref": "#/$defs/Binding",
-              "description": "Binding expression resolving to this value."
+              "type": "string",
+              "pattern": "^\\{\\{.*\\}\\}$",
+              "description": "Binding expression resolving to an array."
             }
           ]
         },
@@ -37245,10 +37259,10 @@
           ]
         },
         "thousandSeparator": {
-          "description": "Thousands separator for display.",
+          "description": "Thousands separator for display: a string is the separator, `true` groups with `,`, `false` disables grouping.",
           "anyOf": [
             {
-              "description": "Thousands separator for display.",
+              "description": "Thousands separator for display: a string is the separator, `true` groups with `,`, `false` disables grouping.",
               "anyOf": [
                 {
                   "type": "boolean"
@@ -37273,7 +37287,7 @@
               },
               "minProperties": 1,
               "additionalProperties": {
-                "description": "Thousands separator for display.",
+                "description": "Thousands separator for display: a string is the separator, `true` groups with `,`, `false` disables grouping.",
                 "anyOf": [
                   {
                     "type": "boolean"
@@ -37393,7 +37407,7 @@
     },
     "numberStepper": {
       "type": "object",
-      "description": "Incremental numeric input with plus/minus buttons. Shared rows per §2.6.0; `value` is `number`.",
+      "description": "Incremental numeric input with plus/minus buttons. Shared rows per §2.6.0; `value` is `number`. With no bound value and no `value`, the stepper starts at `min`, or at `0` when `min` is not set.",
       "properties": {
         "type": {
           "type": "string",

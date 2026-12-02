@@ -3,6 +3,12 @@ category: layout
 profile: Core
 description: |
   Shows or hides a child with optional state preservation and replacement content.
+# Hidden without preserved state, the child (or `replacement`) is built in
+# place of the visibility itself. Preserving state wraps the child (Flutter
+# `Offstage`), so a parent-dependent child no longer reaches its parent.
+placement:
+  transparent: true
+  opaqueWhen: [maintainState, maintainSize, maintainAnimation, maintainInteractivity]
 properties:
   maintainAnimation:
     type: "boolean"

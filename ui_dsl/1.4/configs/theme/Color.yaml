@@ -69,6 +69,27 @@ definition:
       "surfaceTint": {
         "$ref": "#/$defs/ColorValue"
       },
+      "surfaceBright": {
+        "$ref": "#/$defs/ColorValue"
+      },
+      "surfaceDim": {
+        "$ref": "#/$defs/ColorValue"
+      },
+      "surfaceContainerLowest": {
+        "$ref": "#/$defs/ColorValue"
+      },
+      "surfaceContainerLow": {
+        "$ref": "#/$defs/ColorValue"
+      },
+      "surfaceContainer": {
+        "$ref": "#/$defs/ColorValue"
+      },
+      "surfaceContainerHigh": {
+        "$ref": "#/$defs/ColorValue"
+      },
+      "surfaceContainerHighest": {
+        "$ref": "#/$defs/ColorValue"
+      },
       "background": {
         "$ref": "#/$defs/ColorValue"
       },
@@ -82,6 +103,9 @@ definition:
         "$ref": "#/$defs/ColorValue"
       },
       "inverseSurface": {
+        "$ref": "#/$defs/ColorValue"
+      },
+      "onInverseSurface": {
         "$ref": "#/$defs/ColorValue"
       },
       "inverseOnSurface": {

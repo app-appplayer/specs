@@ -142,9 +142,10 @@ Calls an MCP server tool.
 | `bindResult` | string | No | State path to store the raw result. When set, auto-merge is skipped. |
 | `onSuccess` | Action | No | Action on successful response |
 | `onError` | Action | No | Action on failure |
-| `timeout` | number | No | Timeout in milliseconds (default 30000) |
+| `id` | string | No | Id a `cancel` action targets (default: the `tool` name) |
+| `timeout` | number | No | Milliseconds to wait for the result (default 30000; `0` = no limit). See §4.16 |
 | `onTimeout` | Action | No | Action triggered on timeout |
-| `cancellable` | boolean | No | Allow cancellation via `cancel` |
+| `cancellable` | boolean | No | Allow an explicit `cancel` to end the wait (§4.15) |
 | `onCancel` | Action | No | Action triggered on cancel |
 | `loading` | object | No | `{ binding, indicator }` — auto-sets a boolean loading flag |
 
@@ -758,6 +759,11 @@ Implicit cancel triggers:
 
 Cancelling a `parallel` or `sequence` cancels all in-flight child actions.
 
+**Cancelling a `tool` action ends the wait, not the host's call.** The runtime hands the call to the host and waits for the result; a cancel ends that wait. The runtime then clears the `loading` flag, runs the action's `onCancel`, and reports error code `"CANCELLED"` — `onError` does not run. If the host's call still answers later, the result is dropped. Stopping the call itself is the host's: the runtime does not reach into it, but it MUST tell the host that it stopped waiting and why — `cancelled`, `timeout` or `pageRemoved` — so the host can cancel the call on its side (for MCP, `notifications/cancelled`). The same holds when a `timeout` ends the wait (§4.16).
+
+- An explicit `cancel` ends a `tool` action only when that action is `cancellable: true`. It targets the action's `id`, or its `tool` name when it has none, and ends every running action with that id.
+- Removing the hosting page ends every wait started from it, cancellable or not. No callback runs — there is no page left to show it on.
+
 ## 4.16 Action Timeout
 
 ```json
@@ -773,7 +779,22 @@ Cancelling a `parallel` or `sequence` cancels all in-flight child actions.
 }
 ```
 
-Default timeout is 30000 ms. Timed-out actions produce error code `"TIMEOUT"` in their error envelope.
+The document sets the limit, per action. Omitted, it is 30000 ms. `0` means no limit: the runtime waits until the result arrives or the wait is cancelled (§4.15). The limit runs from the moment the call is handed to the host until its result comes back.
+
+Timed-out actions run `onTimeout`, then produce error code `"TIMEOUT"` in their error envelope (so `onError` also runs). A call that timed out may still be running on the host, so the runtime never issues it again for that action, and a result that arrives after the limit is dropped.
+
+**A call that can wait on a person needs `0`.** When the host puts a person in the middle of a call — a sign-in sheet raised because the server answered 401, a consent screen — the time is the person's, and no fixed limit fits it. Such an action sets `"timeout": 0`, and SHOULD stay escapable: `cancellable: true` with a way to send `cancel`, and a `loading` flag so the person sees it is waiting.
+
+```json
+{
+  "type": "tool",
+  "tool": "openAsHolder",
+  "timeout": 0,
+  "cancellable": true,
+  "loading": "opening",
+  "onCancel": { "type": "notification", "message": "Cancelled" }
+}
+```
 
 ## 4.17 Action Result Envelope
 

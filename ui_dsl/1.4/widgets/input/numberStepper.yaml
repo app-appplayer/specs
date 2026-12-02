@@ -2,7 +2,7 @@ type: numberStepper
 category: input
 profile: Core
 description: |
-  Incremental numeric input with plus/minus buttons. Shared rows per §2.6.0; `value` is `number`.
+  Incremental numeric input with plus/minus buttons. Shared rows per §2.6.0; `value` is `number`. With no bound value and no `value`, the stepper starts at `min`, or at `0` when `min` is not set.
 properties:
   size:
     type: "string"

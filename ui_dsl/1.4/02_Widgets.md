@@ -52,6 +52,34 @@ Layout wrappers `padding`, `margin`, `align`, and `flex` may appear on any widge
 - Legacy alias properties are **not** listed in widget schemas; they live only in [`17_Naming.md`](17_Naming.md) §17.3.
 - All examples use canonical names only. Emitters MUST emit canonical names ([`17_Naming.md`](17_Naming.md) §17.5.2).
 
+### 2.3.1 Placement
+
+Some widgets are laid out by their parent rather than by themselves. A
+document MUST place them as a direct child of the parent named below; the
+widget registry carries the rule as the machine field `placement`
+(`widgets/README.md`), and `validateMcpUiDslPlacement` (core) applies it to a
+tree. A JSON Schema cannot express it — it checks a node, not the node above.
+
+| Widget | Valid parent |
+|---|---|
+| `expanded` · `flexible` · `spacer` | `linear` (not with `wrap: true` — children of a wrapping `linear` take no flex share) |
+| `positioned` · `animatedPositioned` | `stack` (not `indexedStack`) |
+
+- **Transparent widgets** are looked through when finding the parent:
+  `conditional` (every branch — `then`, `else`, `cases[].child`, `default`)
+  and `visibility` (`child`, `replacement`) unless any of `maintainState`,
+  `maintainSize`, `maintainAnimation`, `maintainInteractivity` is `true` —
+  preserving state wraps the child, so it no longer reaches the parent.
+- **Every other widget is opaque**, including a `box` with no decoration: the
+  child of a `box` is the box's child, not the `linear`'s.
+- The root of a tree (page `content`, dialog body) has no parent, so these
+  widgets cannot sit there.
+- A widget carried by an action (a dialog's `content`) starts a new tree.
+
+A misplaced widget does not draw: the runtime reports *"Incorrect use of
+ParentDataWidget"* and the region collapses. Authoring tools SHOULD refuse
+the placement and servers SHOULD reject such a document.
+
 ---
 
 ## 2.4 Layout Widgets
@@ -210,6 +238,8 @@ Applies outer margin around a single child.
 
 Flex child that expands to fill available space inside a `linear` parent.
 
+**Placement:** direct child of `linear` only (§2.3.1).
+
 **The parent must be bounded along its own direction.** A `linear` inside a
 scrolling ancestor shrink-wraps — it has no "available space" to divide — and
 `expanded` there is an error, not a no-op: the runtime reports *"RenderFlex
@@ -231,6 +261,8 @@ before dividing it. §2.15 lists the widgets this comes up with.
 
 Flex child that may occupy up to its natural size.
 
+**Placement:** direct child of `linear` only (§2.3.1).
+
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
 | `flex` | number | no | `1` | Flex weight. |
@@ -240,6 +272,8 @@ Flex child that may occupy up to its natural size.
 ### 2.4.10 `spacer`
 
 Flexible empty space inside a `linear` parent.
+
+**Placement:** direct child of `linear` only (§2.3.1).
 
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
@@ -264,6 +298,8 @@ Flow layout that wraps children to the next line when they exceed available widt
 ### 2.4.12 `positioned`
 
 Positions a child within a `stack` using offsets.
+
+**Placement:** direct child of `stack` only (§2.3.1).
 
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
@@ -338,6 +374,8 @@ Constrains a child to the intrinsic width required by its content.
 
 Shows or hides a child with optional state preservation and replacement content.
 
+**Placement:** transparent unless a `maintain*` flag is `true` (§2.3.1).
+
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
 | `visible` | boolean \| binding | no | `true` | Whether the child is visible. |
@@ -358,6 +396,8 @@ Shows or hides a child with optional state preservation and replacement content.
 ### 2.4.20 `conditional`
 
 Renders different branches based on an expression. Two forms are supported: then/else and multi-branch (`switch`/`cases`).
+
+**Placement:** transparent — every branch keeps the conditional's parent (§2.3.1).
 
 #### Then/else form
 
@@ -385,7 +425,7 @@ Renders different branches based on an expression. Two forms are supported: then
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
 | `switch` | binding | no | — | Expression whose value is compared against each case. Required in the `switch` / `cases` shape. |
-| `cases` | array | no | — | List of `{ value, child }` entries. Required in the `switch` / `cases` shape. |
+| `cases` | array<object{ value: any, child: Widget }> | no | — | List of `{ value, child }` entries. Required in the `switch` / `cases` shape. |
 | `default` | Widget | no | — | Rendered when no case matches. |
 
 ```json
@@ -514,6 +554,13 @@ Displays an image from any asset source the runtime resolves — a network URL, 
 ### 2.5.4 `icon`
 
 Displays a named icon from the runtime's icon set.
+
+An icon name is a Material icon name in snake_case — any name of Flutter's
+`Icons` class (`home`, `fact_check`, `home_outlined`, `class_`), or the
+icon font's own name where it differs (`10k`, `class`, `3d_rotation`). The
+style suffixes `_outlined` · `_rounded` · `_sharp` select the variant. A
+runtime MUST resolve every such name; an unknown name draws a visible
+missing-icon cue.
 
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
@@ -1028,7 +1075,7 @@ Specialized input for numeric values. Shared rows per §2.6.0; `value` is `numbe
 | `decimalPlaces` | number | no | `0` | Decimal precision. |
 | `prefix` | string | no | — | Leading display text (e.g., `"$"`). |
 | `suffix` | string | no | — | Trailing display text. |
-| `thousandSeparator` | string \| boolean | no | — | Thousands separator for display; `false` disables grouping. |
+| `thousandSeparator` | string \| boolean | no | — | Thousands separator for display: a string is the separator, `true` groups with `,`, `false` disables grouping. |
 
 ### 2.6.13 `dateField`
 
@@ -1157,7 +1204,7 @@ Step-by-step wizard. Shared `binding` / `value` / `enabled` / `onChange` per §2
 
 ### 2.6.21 `numberStepper`
 
-Incremental numeric input with plus/minus buttons. Shared rows per §2.6.0; `value` is `number`.
+Incremental numeric input with plus/minus buttons. Shared rows per §2.6.0; `value` is `number`. With no bound value and no `value`, the stepper starts at `min`, or at `0` when `min` is not set.
 
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
@@ -2228,6 +2275,8 @@ Implicitly animates a child's `alignment` within its bounds.
 ### 2.12.8 `animatedPositioned` *(since v1.3)*
 
 Implicitly animates a child's edge offsets inside a `stack`. Same contract as `positioned` but the offset/size changes are tweened. Only valid as a `stack` child.
+
+**Placement:** direct child of `stack` only (§2.3.1).
 
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|

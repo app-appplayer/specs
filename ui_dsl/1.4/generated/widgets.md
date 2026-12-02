@@ -1,4 +1,4 @@
-<!-- GENERATED: do not edit. Source: 1.4/widgets/*.yaml. -->
+<!-- GENERATED: do not edit. Source: specs/mcp_ui_dsl/spec/1.4/widgets/*.yaml. -->
 # Widget Registry — Generated Reference
 
 Run `dart run tools/spec_codegen/bin/spec_codegen.dart` to regenerate.
@@ -264,7 +264,7 @@ runtime renders it as a `Dialog` surface scoped to the current navigator
 | `shape` | `object` | no | — | Outline of the surface, as a shape descriptor. |
 | `surfaceTintColor` | `Color` | no | — | Elevation tint applied over the surface colour (M3). |
 | `title` | `string` | no | — | Dialog title shown at the top. |
-| `content` | `string | Widget` | no | — | Dialog body. When a string, rendered as a single `Text`. When a widget, rendered as-is. |
+| `content` | `string \| Widget` | no | — | Dialog body. When a string, rendered as a single `Text`. When a widget, rendered as-is. |
 | `dismissible` | `boolean` | no | true | Whether tapping outside the dialog closes it. |
 | `onClose` | `Action` | no | — | Fired when the dialog is dismissed without one of `actions[].onTap` being selected (e.g., outside-tap when `dismissible: true`, escape key). |
 | `actions` | `array<object{ label: string, variant: string, primary: boolean, onTap: Action }>` | no | — | Action buttons rendered in the dialog footer. Each entry:   - `label` (required): button text.   - `variant`: one of `text` / `elevated` / `outlined` / `filled`; default `text`.   - `primary`: highlights the button as the default action.   - `onTap`: the action fired on press. The runtime pops the dialog     BEFORE executing `onTap`, so handlers that trigger state changes or     navigation do not race with the dialog dismissal.  |
@@ -515,6 +515,8 @@ Implicitly animates a child's edge offsets inside a `stack`. Same
 contract as `positioned` (top/right/bottom/left/width/height) but
 changes are tweened. Only valid as a `stack` child.
 
+**Placement:** direct child of `stack` only (transparent widgets in between are looked through).
+
 ### Properties
 
 | Property | Type | Required | Default | Description |
@@ -686,7 +688,7 @@ thirteen digits with a check digit, not arbitrary text.
 |---|---|---|---|---|
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
-| `value` | `string | binding` | yes | — | Encoded payload. MUST satisfy the chosen `format`; a runtime reports a violation rather than rendering an unscannable image. |
+| `value` | `string \| binding` | yes | — | Encoded payload. MUST satisfy the chosen `format`; a runtime reports a violation rather than rendering an unscannable image. |
 | `format` | `string` | no | code128 | Symbology. `code128` accepts the widest payload and is the safe default. |
 | `width` | `number` | no | — | Rendered width in logical pixels. Omitted means intrinsic — the natural width for the module count, which is what stays scannable. |
 | `height` | `number` | no | 80 | Bar height. |
@@ -745,7 +747,7 @@ Bottom navigation bar. Each item's text field is `label`.
 | `unselectedLabelStyle` | `TextStyle` | no | — | Text style for the labels that are not selected. |
 | `enableFeedback` | `boolean` | no | — | Play the platform tap sound / haptic on activation. |
 | `iconSize` | `Dimension` | no | — | Rendered size of the icon. |
-| `selectedIndex` | `number | binding` | no | 0 | Currently selected index. Defaults to 0 when omitted. |
+| `selectedIndex` | `number \| binding` | no | 0 | Currently selected index. Defaults to 0 when omitted. |
 | `items` | `array<NavItem>` | yes | — | `{ icon, label, route? }` entries. |
 | `onChange` | `Action` | no | — | Fired when selection changes. |
 | `backgroundColor` | `Color` | no | — | Legacy alias of `color`. |
@@ -928,10 +930,10 @@ Interactive button. The canonical label field is `label`.
 | `iconPosition` | `string` | no | — | Which side the icon sits on: `start` or `end`. |
 | `ariaLabel` | `string` | no | — | Label announced by a screen reader in place of the content. |
 | `borderWidth` | `Dimension` | no | — | Thickness of the outline. |
-| `size` | `string` | no | medium | Rendered size: the named steps `small` / `medium` / `large`, which the runtime's padding, icon size and spinner size are written against. It was declared as a `Dimension` here — a number, which the button reads as no size at all and falls back to `medium`, while the named steps it does honour were rejected before the document loaded. A number is still accepted so that documents carrying one keep loading; the button renders at `medium`.  |
+| `size` | `string \| number` | no | medium | Rendered size: the named steps `small` / `medium` / `large`, which the runtime's padding, icon size and spinner size are written against. It was declared as a `Dimension` here — a number, which the button reads as no size at all and falls back to `medium`, while the named steps it does honour were rejected before the document loaded. A number is still accepted so that documents carrying one keep loading; the button renders at `medium`.  |
 | `label` *(aliases: `text`)* | `string` | yes | — | Button text. |
 | `variant` *(aliases: `style`)* | `string` | no | elevated | `elevated`, `filled`, `outlined`, `text`, `icon`. |
-| `elevation` | `string` | no | — | Shadow elevation. Accepts either a numeric dp value or an M3 elevation token shorthand (`level0` … `level5`) that resolves through `theme.elevation.<token>.shadow`. Honored only by the `elevated` variant; ignored by `filled`/`outlined`/`text`/`icon`.  |
+| `elevation` | `string \| number` | no | — | Shadow elevation. Accepts either a numeric dp value or an M3 elevation token shorthand (`level0` … `level5`) that resolves through `theme.elevation.<token>.shadow`. Honored only by the `elevated` variant; ignored by `filled`/`outlined`/`text`/`icon`.  |
 | `icon` | `IconRef` | no | — | Optional leading icon. Any `IconRef` form. |
 | `enabled` | `boolean` | no | true | Whether the button is interactive. |
 | `onTap` | `Action` | no | — | Tap handler. |
@@ -977,7 +979,7 @@ Calendar view for date selection and event display.
 | `showWeekNumbers` | `boolean` | no | — | Show the ISO week number beside each row. |
 | `todayColor` | `Color` | no | — | Colour marking the current day. |
 | `height` | `Dimension` | no | — | Fixed height. |
-| `selectedDate` | `string | binding` | no | — | Currently selected date (ISO 8601 string, or binding to a string). |
+| `selectedDate` | `string \| binding` | no | — | Currently selected date (ISO 8601 string, or binding to a string). |
 | `events` | `array<object>` | no | — | Array of `{ date, title, color? }`. Declared `binding` before — a calendar could only take its events through a state path, never as the list the description names.  |
 | `firstDate` | `string` | no | — | Earliest selectable date (ISO 8601). |
 | `lastDate` | `string` | no | — | Latest selectable date (ISO 8601). |
@@ -1070,9 +1072,9 @@ Elevated single-child container.
 | `clipBehavior` | `string` | no | — | How content crossing the bounds is clipped. |
 | `shadowColor` | `Color` | no | — | Colour of the drop shadow cast by the surface. |
 | `surfaceTintColor` | `Color` | no | — | Elevation tint applied over the surface colour (M3). |
-| `elevation` | `string` | no | 1 | Shadow elevation. Accepts either a numeric dp value or an M3 elevation token shorthand (`level0` … `level5`) which resolves through `theme.elevation.<token>.shadow`.  |
+| `elevation` | `string \| number` | no | 1 | Shadow elevation. Accepts either a numeric dp value or an M3 elevation token shorthand (`level0` … `level5`) which resolves through `theme.elevation.<token>.shadow`.  |
 | `margin` | `EdgeInsets` | no | — | Outer margin. |
-| `shape` | `string` | no | — | Shape of the card surface. M3 shape token shorthand (`extraSmall` / `small` / `medium` / `large` / `extraLarge` / `full` / `none`) resolves through `theme.shape.<token>`. Object form `{ type: "rounded", radius: 12 }` is also accepted.  |
+| `shape` | `string \| object` | no | — | Shape of the card surface. M3 shape token shorthand (`extraSmall` / `small` / `medium` / `large` / `extraLarge` / `full` / `none`) resolves through `theme.shape.<token>`. Object form `{ type: "rounded", radius: 12 }` is also accepted.  |
 | `color` *(aliases: `backgroundColor`)* | `Color` | no | — | Card surface color. |
 | `child` | `Widget` | yes | — | Card content. |
 
@@ -1107,13 +1109,13 @@ covers, album browsers, magazine front pages).
 |---|---|---|---|---|
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
-| `items` | `array | binding` | no | — | Array source. Required when `children` is omitted. |
+| `items` | `array \| binding` | no | — | Array source. Required when `children` is omitted. |
 | `itemTemplate` | `Widget` | no | — | Template rendered per bound item. Required with `items`. |
 | `children` | `array<Widget>` | no | — | Static slides. Mutually exclusive with `items` + `itemTemplate`. |
 | `scrollDirection` | `string` | no | horizontal | Scroll axis. |
 | `viewportFraction` | `number` | no | 1.0 | Each slide's width as a fraction of the carousel width. `1.0` = one item fills the viewport (matches `pageView`); `0.85` leaves both neighbours peeking; `0.6` shows three items.  |
 | `loop` | `boolean` | no | false | When true the list wraps around — last → first → last. |
-| `autoPlay` | `boolean | number | binding` | no | — | When set, advances one item every `autoPlay` ms. Authors typically pair with `loop: true`.  |
+| `autoPlay` | `boolean \| number \| binding` | no | — | When set, advances one item every `autoPlay` ms. Authors typically pair with `loop: true`.  |
 | `initialIndex` | `number` | no | 0 | Index of the slide rendered first. |
 | `transition` | `string` | no | slide | Per-slide transition. `slide` is the default linear scroll; `fade` cross-fades between slides at the same position; `coverflow` rotates and depth-shifts neighbours; `depth` scales/translates Z-axis. `coverflow`/`depth` need a perspective-aware compositor — runtimes without it fall back to `slide`.  |
 | `indicatorPosition` | `string` | no | bottom | Page indicator dot bar. |
@@ -1184,7 +1186,7 @@ Data visualization widget with multiple chart types.
 | `showLegend` | `boolean` | no | — | Draw the series legend. |
 | `labelColor` | `Color` | no | — | Colour applied to the label text. |
 | `chartType` | `string` | yes | — | Chart visualization style. |
-| `data` | `object | array` | yes | — | Canonical `{ labels: string[], datasets: Dataset[] }`, or legacy `[{label, value}]` array form. |
+| `data` | `object \| array` | yes | — | Canonical `{ labels: string[], datasets: Dataset[] }`, or legacy `[{label, value}]` array form. |
 | `data.datasets[].label` | `string` | no | — | Dataset label shown in legend |
 | `data.datasets[].data` | `array<number>` | yes | — | Data points |
 | `data.datasets[].borderColor` | `string` | no | theme | Line/border color |
@@ -1271,7 +1273,7 @@ Boolean checkbox. Shared rows per §2.6.0; `value` is `boolean`.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string | number | boolean | object | array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `label` | `string` | no | — | Optional label. |
@@ -1303,7 +1305,7 @@ Multi-selection checkbox group. Shared rows per §2.6.0; `binding` holds an `arr
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string | number | boolean | object | array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `label` | `string` | no | — | Field label shown beside or above the control. |
@@ -1423,7 +1425,7 @@ Syntax-highlighted code editor.
 | `lineNumberColor` | `Color` | no | — | Colour of the line-number gutter. |
 | `copyable` | `boolean` | no | false | Offer a copy-to-clipboard control. Useful with `readOnly`. |
 | `expandAll` | `boolean` | no | false | Expand every collapsible region on load. Chiefly for structured languages such as JSON. |
-| `code` | `string | binding` | no | — | Code content — literal string or binding. Required unless `binding` supplies the content. |
+| `code` | `string \| binding` | no | — | Code content — literal string or binding. Required unless `binding` supplies the content. |
 | `language` | `string` | no | plaintext | Syntax highlighting language. |
 | `theme` | `string` | no | vsDark | Editor color theme. |
 | `readOnly` | `boolean` | no | false | Disable editing (syntax highlighting still applies) |
@@ -1476,7 +1478,7 @@ Color selection. Shared rows per §2.6.0; `value` is a hex color string.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string | number | boolean | object | array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `label` | `string` | no | — | Field label shown beside or above the control. |
@@ -1508,7 +1510,7 @@ without clearing the text. Those are one widget's job.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string | number | boolean | object | array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `label` | `string` | no | — | Field label shown beside or above the control. |
@@ -1538,17 +1540,19 @@ without clearing the text. Those are one widget's job.
 
 Renders different branches based on an expression. Two forms are supported: then/else and multi-branch (`switch`/`cases`).
 
+**Placement:** transparent — placement checks look through it.
+
 ### Properties
 
 | Property | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
-| `condition` | `boolean | binding` | no | — | Boolean literal or boolean-producing expression (then/else form). |
+| `condition` | `boolean \| binding` | no | — | Boolean literal or boolean-producing expression (then/else form). |
 | `then` *(aliases: `child`, `widget`)* | `Widget` | no | — | Rendered when `condition` is truthy (then/else form). |
 | `else` | `Widget` | no | — | Rendered when `condition` is falsy (then/else form). |
 | `switch` | `binding` | no | — | Expression whose value is compared against each case (switch form). |
-| `cases` | `array` | no | — | List of `{ value, child }` entries (switch form). |
+| `cases` | `array<object{ value: any, child: Widget }>` | no | — | List of `{ value, child }` entries (switch form). |
 | `default` | `Widget` | no | — | Rendered when no case matches (switch form). |
 
 ### Examples
@@ -1697,7 +1701,7 @@ Material-style sortable, selectable data table bound to a row array.
 | `columns[].width` | `number` | no | — | Fixed column width |
 | `columns[].sortable` | `boolean` | no | false | Whether column supports sorting |
 | `columns[].align` | `string` | no | start | Horizontal text alignment. |
-| `rows` | `array<object> | binding` | yes | — | Array of row objects |
+| `rows` | `array<object> \| binding` | yes | — | Array of row objects |
 | `selectable` | `boolean` | no | false | Whether rows are selectable |
 | `sortColumn` | `string` | no | — | Current sort column key. Declared `binding` before, which accepted `"{{sortColumn}}"` and rejected the key itself — a table sorted by a fixed column could not say so.  |
 | `sortAscending` | `boolean` | no | true | Current sort direction. `true` is ascending. Declared `binding` before, so writing the direction as the boolean the runtime reads was rejected at load.  |
@@ -1749,7 +1753,7 @@ Date input with calendar/text entry modes. Shared rows per §2.6.0; `value` is a
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string | number | boolean | object | array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `errorText` | `string` | no | — | Error message shown under the field. Overrides validation output. |
@@ -1773,7 +1777,7 @@ Standalone date picker surface. Shared rows per §2.6.0; `value` is an ISO date 
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string | number | boolean | object | array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `initialDate` | `string` | no | — | Date the picker opens on when the bound value is empty (ISO 8601). |
@@ -1798,7 +1802,7 @@ Date range selection. Exception to §2.6.0: instead of a single `binding`, the r
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string | number | boolean | object | array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
 | `enabled` | `boolean` | no | true | Whether the picker accepts user input. |
 | `onChange` | `Action` | no | — | Fired when the range changes. Receives `{{event.value}}` as `{ start, end }`. |
 | `errorText` | `string` | no | — | Error message shown under the field. Overrides validation output. |
@@ -1843,7 +1847,7 @@ lost. One widget, one instant, one binding.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string | number | boolean | object | array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `label` | `string` | no | — | Field label shown beside or above the control. |
@@ -1907,8 +1911,8 @@ editing one side, which is `codeEditor`'s job.
 |---|---|---|---|---|
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
-| `oldValue` | `string | binding` | yes | — | Left / base text. |
-| `newValue` | `string | binding` | yes | — | Right / changed text. |
+| `oldValue` | `string \| binding` | yes | — | Left / base text. |
+| `newValue` | `string \| binding` | yes | — | Right / changed text. |
 | `splitView` | `boolean` | no | true | Two columns when true, unified single column when false. |
 | `language` | `string` | no | — | Syntax highlighting language, same vocabulary as `codeEditor.language`. |
 | `showLineNumbers` | `boolean` | no | true | Gutter line numbers. |
@@ -1980,7 +1984,7 @@ Drag source widget that produces drag data and feedback visuals.
 | `onDragEnd` | `Action` | no | — | Fired when the drag ends, wherever it ended. |
 | `onDragStarted` | `Action` | no | — | Fired when the drag begins. |
 | `onDraggableCanceled` | `Action` | no | — | Fired when the drag ends without a target accepting it. |
-| `data` | `any | binding` | yes | — | Payload emitted on drop. |
+| `data` | `any \| binding` | yes | — | Payload emitted on drop. |
 | `feedback` | `Widget` | no | — | Widget shown while dragging. |
 | `childWhenDragging` | `Widget` | no | — | Replacement for the source while dragging. |
 | `child` | `Widget` | yes | — | Source widget. |
@@ -2088,6 +2092,8 @@ Retry-oriented variant of `errorBoundary`. The `handlers` map may route specific
 
 Flex child that expands to fill available space inside a `linear` parent.
 
+**Placement:** direct child of `linear` only (transparent widgets in between are looked through).
+
 ### Properties
 
 | Property | Type | Required | Default | Description |
@@ -2119,7 +2125,7 @@ File and directory browser.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `iconColor` | `Color` | no | — | Colour applied to the icon. |
-| `items` | `array<object> | binding` | no | — | Hierarchical `{ name, path, type, children? }` tree. Required when `rootPath`/`files`/`directories` legacy props are omitted. |
+| `items` | `array<object> \| binding` | no | — | Hierarchical `{ name, path, type, children? }` tree. Required when `rootPath`/`files`/`directories` legacy props are omitted. |
 | `rootPath` | `string` | no | — | Legacy: root path string; pairs with flat `files` / `directories`. |
 | `files` | `array<string>` | no | — | Legacy: flat file list (alternative to hierarchical `items`). |
 | `directories` | `array<string>` | no | — | Legacy: flat directory list (alternative to hierarchical `items`). |
@@ -2190,7 +2196,7 @@ sending it is an ordinary `tool` action.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path the selection is written to. Receives an array of `{name, size, mimeType, bytes?, path?}` — `bytes` is a base64 `data:` URI usable directly as an `AssetRef`, `path` is present only where the host has a filesystem. Empty array when the user cancels.  |
-| `value` | `string | number | boolean | object | array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
 | `enabled` | `boolean` | no | true | Whether the picker can be opened. |
 | `onChange` | `Action` | no | — | Fired after a selection lands in state. |
 | `dragDrop` | `boolean` | no | true | Accept files dropped onto the control where the host supports it. Never the only affordance — the picker button stays. |
@@ -2255,6 +2261,8 @@ Scales and aligns its child to fit available space.
 ## `flexible`  *(layout · Core)*
 
 Flex child that may occupy up to its natural size.
+
+**Placement:** direct child of `linear` only (transparent widgets in between are looked through).
 
 ### Properties
 
@@ -2406,7 +2414,7 @@ reports an edit, and whether a move is legal is the server's answer.
 |---|---|---|---|---|
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
-| `tasks` | `array<object> | binding` | yes | — | `{ id, label, start, end, progress?, dependsOn?, group?, color? }`. `start`/`end` are ISO-8601. `dependsOn` holds task ids. |
+| `tasks` | `array<object> \| binding` | yes | — | `{ id, label, start, end, progress?, dependsOn?, group?, color? }`. `start`/`end` are ISO-8601. `dependsOn` holds task ids. |
 | `viewMode` | `string` | no | day | Axis granularity. |
 | `range` | `object` | no | — | `{ start, end }` window shown. Omitted fits all tasks. |
 | `editable` | `boolean` | no | false | Allow dragging bars to move them and dragging edges to reschedule. |
@@ -2542,7 +2550,7 @@ Time-series / numeric data graph (line, bar, area, scatter) drawn on a single se
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `labelColor` | `Color` | no | — | Colour applied to the label text. |
-| `data` | `array<Point>` | yes | — | Points as `{ x, y }` or `{ label, value }`, or bare numbers when the x axis is just the position in the list — which is what a sparkline fed from a rolling buffer carries.  |
+| `data` | `array<Point> \| array<number>` | yes | — | Points as `{ x, y }` or `{ label, value }`, or bare numbers when the x axis is just the position in the list — which is what a sparkline fed from a rolling buffer carries.  |
 | `chartType` | `string` | no | line | Chart style. Legacy alias `type` is retained for backward compatibility but avoid it — it collides with the widget-type discriminator. |
 | `width` | `number` | no | 300 | Render width in logical px. |
 | `height` | `number` | no | 200 | Render height. |
@@ -2616,16 +2624,16 @@ Scrollable two-dimensional collection.
 | `physics` | `string` | no | — | Scroll response: `bouncing`, `clamping`, `never`, `always`. |
 | `shrinkWrap` | `boolean` | no | — | Size to the content instead of filling the viewport. |
 | `spacing` | `Dimension` | no | — | Gap between adjacent items. |
-| `items` | `array | binding` | no | — | Array source. Required when `children` is omitted. |
+| `items` | `array \| binding` | no | — | Array source. Required when `children` is omitted. |
 | `itemTemplate` | `Widget` | no | — | Template rendered per bound item. Required with `items`. |
 | `children` | `array<Widget>` | no | — | Static grid cells. Mutually exclusive with `items` + `itemTemplate`. |
-| `columns` *(aliases: `crossAxisCount`)* | `number | object` | yes | — | Column count. The object form is a responsive override keyed by form factor (§14.1.1) — `{compact, medium, expanded, large, extraLarge, default}`. |
+| `columns` *(aliases: `crossAxisCount`)* | `number \| object` | yes | — | Column count. The object form is a responsive override keyed by form factor (§14.1.1) — `{compact, medium, expanded, large, extraLarge, default}`. |
 | `rowGap` | `number` | no | 0 | Gap between rows. |
 | `columnGap` | `number` | no | 0 | Gap between columns. |
 | `itemAspectRatio` | `number` | no | — | Fixed aspect ratio for each item. |
 | `reverse` | `boolean` | no | — | When true, run the transition in reverse direction (for back navigation). |
 | `scrollDirection` | `string` | no | — | Scroll axis. |
-| `template` | `object` | no | — | Template name to instantiate. |
+| `template` | `object \| string` | no | — | Template name to instantiate. |
 
 ### Examples
 
@@ -2674,10 +2682,10 @@ Application header / toolbar at the top of a page.
 | `toolbarOpacity` | `number` | no | — | Opacity of the toolbar contents, `0.0`–`1.0`. |
 | `shadowColor` | `Color` | no | — | Colour of the drop shadow cast by the surface. |
 | `shape` | `object` | no | — | Outline of the surface, as a shape descriptor. |
-| `title` | `string | Widget` | no | — | Header title. |
+| `title` | `string \| Widget` | no | — | Header title. |
 | `leading` | `Widget` | no | — | Leading widget (hamburger, back arrow). |
 | `actions` | `array<Widget>` | no | — | Trailing action widgets. |
-| `exitButton` | `ExitButtonConfig | boolean` | no | — | Override the host-inserted close button on the root route; see below. |
+| `exitButton` | `ExitButtonConfig \| boolean` | no | — | Override the host-inserted close button on the root route; see below. |
 | `backgroundColor` | `Color` | no | — | Header background. |
 | `elevation` | `number` | no | 1 | Shadow elevation. |
 | `centerTitle` | `boolean` | no | false | Whether to center the title. |
@@ -2719,7 +2727,7 @@ Two-dimensional heatmap visualization.
 | `maxValue` | `number` | no | — | Value mapped to the high end of the colour range. Optional — when omitted the range is taken from the data, so a heatmap always renders as a scale rather than one flat block. |
 | `minValue` | `number` | no | — | Value mapped to the low end of the colour range. Optional — when omitted the range is taken from the data. |
 | `showLabels` | `boolean` | no | — | Show the row and column labels declared in `rowLabels` / `columnLabels`. Off by default: without it those labels draw nothing, and an author who declared them reads the blank axis as their own mistake. The numeric value inside a cell is `showValues`. |
-| `data` | `array | binding` | yes | — | 2D numeric array (rows × columns). Literal array or binding. |
+| `data` | `array \| binding` | yes | — | 2D numeric array (rows × columns). Literal array or binding. |
 | `columnLabels` | `array<string>` | no | — | Horizontal axis labels |
 | `rowLabels` | `array<string>` | no | — | Vertical axis labels |
 | `cellSize` | `number` | no | 40 | Cell size (logical px) |
@@ -2813,7 +2821,7 @@ The optional `shader` field paints the icon with a gradient/shader fill
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `icon` | `IconRef` | yes | — | Icon name, codepoint object, or any `AssetRef` — the same three forms every icon slot accepts.  |
-| `size` | `string` | no | — | Icon size. Accepts either a numeric dp value or an `AppIconSizes` token shorthand (`sm` / `md` / `lg` / `xl`) which scales with the active form factor.  |
+| `size` | `string \| number` | no | — | Icon size. Accepts either a numeric dp value or an `AppIconSizes` token shorthand (`sm` / `md` / `lg` / `xl`) which scales with the active form factor.  |
 | `sizeToken` | `string` | no | — | Responsive icon-size token. Equivalent to passing the same string via `size`; resolves through `AppIconSizes.of(context)` and tracks the form-factor scale (compact / medium / desktop / embedded).  |
 | `color` | `Color` | no | — | Icon color. Applied to named / codepoint / SVG forms; for raster `URL` form it tints when supported. Ignored when `shader` is set.  |
 | `shader` | `Gradient` | no | — | Gradient/shader fill (linear / radial / sweep). Painted via a shader mask over the icon's glyph alpha. Mutually exclusive with `color` — when both are present `shader` wins.  |
@@ -3007,7 +3015,7 @@ Displays a single child selected by index. All children retain state.
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `sizing` | `string` | no | — | How the stack sizes itself against its children: `loose`, `expand`, `passthrough`. |
 | `clipBehavior` | `string` | no | — | How content crossing the bounds is clipped. |
-| `index` | `number | binding` | no | 0 | Index of the child to display. |
+| `index` | `number \| binding` | no | 0 | Index of the child to display. |
 | `alignment` | `Alignment` | no | topStart | Alignment of the displayed child. |
 | `children` | `array<Widget>` | yes | — | Candidate children. |
 | `textDirection` | `string` | no | — | Resolution direction for `start`/`end` alignment. |
@@ -3116,7 +3124,7 @@ server-rejected move is not silently already applied on screen.
 |---|---|---|---|---|
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
-| `columns` | `array<object> | binding` | yes | — | `{ key, title, items, limit?, color? }`. `limit` caps a column's card count — a drop that would exceed it is refused at the gesture, not after. |
+| `columns` | `array<object> \| binding` | yes | — | `{ key, title, items, limit?, color? }`. `limit` caps a column's card count — a drop that would exceed it is refused at the gesture, not after. |
 | `itemTemplate` | `Widget` | yes | — | Card body. Rendered per item with `item` in scope, exactly as `list.itemTemplate`. |
 | `itemKey` | `string` | no | id | Field identifying a card. Stable identity is what makes a move addressable. |
 | `draggable` | `boolean` | no | true | Whether cards can be moved at all. False renders a read-only board. |
@@ -3220,7 +3228,7 @@ Defer rendering of an expensive subtree until it enters the viewport (or until e
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `delay` | `number` | no | — | Milliseconds to wait before building, when `trigger` is `delay`. |
 | `placeholder` | `Widget` | no | — | Rendered while `content` is not yet materialized |
-| `content` *(aliases: `child`)* | `Widget | object` | no | — | Inline widget, or `{ source: "ui://..." }` to fetch a remote page fragment. Required when `children` is omitted. |
+| `content` *(aliases: `child`)* | `Widget \| object` | no | — | Inline widget, or `{ source: "ui://..." }` to fetch a remote page fragment. Required when `children` is omitted. |
 | `child` | `Widget` | no | — | A single deferred widget. Alternative to `content` for the simple case. |
 | `children` | `array<Widget>` | no | — | Multiple deferred widgets; runtime wraps them in a linear column. |
 | `trigger` | `string` | no | visible | `visible` renders when the widget becomes visible to the user (typically scrolled into view); `immediate` renders on mount; `manual` renders when a `load()` signal is received. |
@@ -3331,6 +3339,8 @@ Linear (flex) layout along a single axis. Replaces separate `row` / `column` wid
 
 Main-axis sizing: when at least one child is `expanded` / `flexible` / `spacer` (or carries a `flex` value), `linear` expands to fill the available main-axis space so those children can distribute the remainder; otherwise it shrink-wraps its children. Authors can override this with the explicit `mainAxisSize` property.
 
+**Placement:** not a layout parent for parent-dependent children while `wrap` is `true`.
+
 ### Properties
 
 | Property | Type | Required | Default | Description |
@@ -3408,7 +3418,7 @@ whether it points at where you already are.
 | `params` | `object` | no | — | Route parameters. Ignored when `url` is set. |
 | `url` | `string` | no | — | External URL, opened per §4.3.3. Mutually exclusive with `route`. |
 | `target` | `string` | no | new | Hint for `url` links only; a host with no tabs MAY ignore it. |
-| `activeWhen` | `string | binding` | no | — | Route (or expression) that marks this link as the current location. Sets the active style and `aria-current`. |
+| `activeWhen` | `string \| binding` | no | — | Route (or expression) that marks this link as the current location. Sets the active style and `aria-current`. |
 | `underline` | `string` | no | hover | Underline policy. |
 | `icon` | `IconRef` | no | — | Leading icon. |
 | `child` | `Widget` | no | — | Rich content in place of `label`. |
@@ -3456,7 +3466,7 @@ Scrollable linear collection rendered from an array binding.
 | `virtual` | `boolean` | no | false | Render only visible items. Requires `itemHeight` — a virtualised list cannot measure items it has not built. |
 | `itemHeight` | `number` | no | — | Fixed item height in logical pixels. Required when `virtual` is true. |
 | `overscan` | `number` | no | 3 | Items rendered beyond the viewport on each side, trading memory for scroll smoothness. |
-| `items` | `array | binding` | no | — | Array source. Required when `children` is omitted (dynamic list). |
+| `items` | `array \| binding` | no | — | Array source. Required when `children` is omitted (dynamic list). |
 | `itemTemplate` | `Widget` | no | — | Template rendered per bound item. Required with `items`. Iteration variables `item`, `index`, `isFirst`, `isLast`, `isEven`, `isOdd` are in scope. |
 | `children` | `array<Widget>` | no | — | Static list of widgets. Mutually exclusive with `items` + `itemTemplate`. |
 | `spacing` | `number` | no | 0 | Gap between items. |
@@ -3465,7 +3475,7 @@ Scrollable linear collection rendered from an array binding.
 | `itemExtent` | `number` | no | — | Fixed item size for performance. |
 | `reverse` | `boolean` | no | — | When true, run the transition in reverse direction (for back navigation). |
 | `scrollDirection` | `string` | no | — | Scroll axis. |
-| `template` | `object` | no | — | Template name to instantiate. |
+| `template` | `object \| string` | no | — | Template name to instantiate. |
 
 ### Examples
 
@@ -3507,8 +3517,8 @@ Single row in a list with optional leading/trailing widgets. Replaces Material `
 | `hoverColor` | `Color` | no | — | Overlay while a pointer rests on the surface. |
 | `iconColor` | `Color` | no | — | Colour applied to the icon. |
 | `shape` | `object` | no | — | Outline of the surface, as a shape descriptor. |
-| `title` | `string | Widget` | no | — | Primary text, or an inline Widget for rich titles. |
-| `subtitle` | `string | Widget` | no | — | Secondary text, or an inline Widget. |
+| `title` | `string \| Widget` | no | — | Primary text, or an inline Widget for rich titles. |
+| `subtitle` | `string \| Widget` | no | — | Secondary text, or an inline Widget. |
 | `leading` | `Widget` | no | — | Leading widget (icon, avatar). |
 | `trailing` | `Widget` | no | — | Trailing widget. |
 | `onTap` | `Action` | no | — | Tap handler. |
@@ -3679,7 +3689,7 @@ Markdown renderer.
 |---|---|---|---|---|
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
-| `text` *(aliases: `content`)* | `string | binding` | yes | — | Markdown source |
+| `text` *(aliases: `content`)* | `string \| binding` | yes | — | Markdown source |
 | `selectable` | `boolean` | no | false | Allow text selection |
 | `width` | `number` | no | — | Widget width |
 | `height` | `number` | no | — | Widget height |
@@ -3786,7 +3796,7 @@ Responsive widget that inspects the current layout context and picks a child bas
 |---|---|---|---|---|
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
-| `condition` | `object | binding` | no | — | Boolean expression (string) or constraint object like `{minWidth, maxWidth}`; selects `then` when truthy. |
+| `condition` | `object \| binding` | no | — | Boolean expression (string) or constraint object like `{minWidth, maxWidth}`; selects `then` when truthy. |
 | `then` | `Widget` | no | — | Rendered when `condition` is truthy. |
 | `else` | `Widget` | no | — | Rendered when `condition` is falsy. Legacy alias: `orElse`. |
 | `breakpoints` | `object` | no | — | Map of breakpoint name → Widget (e.g., `{ "sm": ..., "md": ... }`). |
@@ -3811,10 +3821,10 @@ that admin screens are built from.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `items` | `array<object>` | yes | — | `{ key, label, icon?, route?, params?, children?, enabled? }`. `children` nests one or more levels; an item with `children` is a group, not a destination. |
-| `selectedKey` | `string | binding` | no | — | Two-way bound key of the active item. |
+| `selectedKey` | `string \| binding` | no | — | Two-way bound key of the active item. |
 | `openKeys` | `array<string>` | no | — | Two-way bound keys of expanded groups. |
 | `mode` | `string` | no | vertical | `inline` expands groups in place; `vertical`/`horizontal` open them as flyouts. |
-| `collapsed` | `boolean | binding` | no | — | Collapse to icons only. Labels move into tooltips rather than disappearing. |
+| `collapsed` | `boolean \| binding` | no | — | Collapse to icons only. Labels move into tooltips rather than disappearing. |
 
 ### Events
 
@@ -3862,7 +3872,7 @@ runtime.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string | number | boolean | object | array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `label` | `string` | no | — | Field label shown beside or above the control. |
@@ -3910,7 +3920,7 @@ Vertical navigation rail for tablet/desktop layouts. Each item's text field is `
 | `selectedLabelTextStyle` | `TextStyle` | no | — | Text style for the selected label. |
 | `unselectedIconTheme` | `object` | no | — | Icon size / colour for destinations that are not selected. |
 | `unselectedLabelTextStyle` | `TextStyle` | no | — | Text style for labels that are not selected. |
-| `selectedIndex` | `number | binding` | no | — | Currently selected item. |
+| `selectedIndex` | `number \| binding` | no | — | Currently selected item. |
 | `items` *(aliases: `destinations`)* | `array<NavItem>` | yes | — | `{ icon, label, route? }` entries. |
 | `onChange` | `Action` | no | — | Fired when selection changes. |
 | `backgroundColor` | `Color` | no | — | Legacy alias of `color`. |
@@ -3953,10 +3963,10 @@ Network topology graph. Same node/edge model as `graph`, with topology-oriented 
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `onNodeTap` | `Action` | no | — | Fired when a node is tapped. `{{event.value}}` carries its id. |
 | `edgeColor` | `Color` | no | — | Default colour for an edge with no colour of its own. |
-| `edges` | `array<object> | binding` | no | — | Edges as `{ from, to, label?, color? }`. Literal array or binding — a topology that comes from the server is bound like any other data (`heatmap.data`, `dataTable.rows`, `kanban.columns` all read this way). |
+| `edges` | `array<object> \| binding` | no | — | Edges as `{ from, to, label?, color? }`. Literal array or binding — a topology that comes from the server is bound like any other data (`heatmap.data`, `dataTable.rows`, `kanban.columns` all read this way). |
 | `layout` | `string` | no | — | Placement algorithm: `force`, `circular`, `grid`, `tree`. |
 | `nodeColor` | `Color` | no | — | Default fill for a node with no colour of its own. |
-| `nodes` | `array<object> | binding` | no | — | Nodes as `{ id, label?, color? }`. Literal array or binding. |
+| `nodes` | `array<object> \| binding` | no | — | Nodes as `{ id, label?, color? }`. Literal array or binding. |
 | `onEdgeTap` | `Action` | no | — | Fired when an edge is tapped. |
 | `height` | `Dimension` | no | — | Fixed height. |
 | `interactive` | `boolean` | no | — | Whether the surface responds to pointer input. |
@@ -3992,7 +4002,7 @@ Specialized input for numeric values. Shared rows per §2.6.0; `value` is `numbe
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string | number | boolean | object | array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `error` | `string` | no | — | Error message shown under the field. |
@@ -4004,7 +4014,7 @@ Specialized input for numeric values. Shared rows per §2.6.0; `value` is `numbe
 | `decimalPlaces` | `number` | no | 0 | Decimal precision. |
 | `prefix` | `string` | no | — | Leading display text (e.g., `"$"`). |
 | `suffix` | `string` | no | — | Trailing display text. |
-| `thousandSeparator` | `boolean` | no | — | Thousands separator for display. |
+| `thousandSeparator` | `boolean \| string` | no | — | Thousands separator for display: a string is the separator, `true` groups with `,`, `false` disables grouping. |
 | `change` | `Action` | no | — | Legacy alias of `onChange`. |
 | `format` | `string` | no | — | Display format. |
 | `helperText` | `string` | no | — | Helper text shown below the field. |
@@ -4014,7 +4024,7 @@ Specialized input for numeric values. Shared rows per §2.6.0; `value` is `numbe
 
 ## `numberStepper`  *(input · Core)*
 
-Incremental numeric input with plus/minus buttons. Shared rows per §2.6.0; `value` is `number`.
+Incremental numeric input with plus/minus buttons. Shared rows per §2.6.0; `value` is `number`. With no bound value and no `value`, the stepper starts at `min`, or at `0` when `min` is not set.
 
 ### Properties
 
@@ -4023,7 +4033,7 @@ Incremental numeric input with plus/minus buttons. Shared rows per §2.6.0; `val
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string | number | boolean | object | array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `size` | `string` | no | — | Control size preset. Defaults to `medium`. |
@@ -4052,7 +4062,7 @@ Swaps between an online widget and an offline fallback based on connectivity tra
 | `icon` | `IconRef` | no | — | Icon rendered in the default offline state. Any `IconRef` form. |
 | `showRetry` | `boolean` | no | true | Whether to show a retry affordance. |
 | `onRetry` | `Action` | no | — | Fired when the user taps retry. |
-| `isOnline` | `boolean | binding` | no | — | Explicit connectivity override. |
+| `isOnline` | `boolean \| binding` | no | — | Explicit connectivity override. |
 
 ---
 
@@ -4066,7 +4076,7 @@ Wraps a child with opacity, with optional animation.
 |---|---|---|---|---|
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
-| `opacity` | `number | binding` | yes | — | Opacity in `0.0..1.0`. |
+| `opacity` | `number \| binding` | yes | — | Opacity in `0.0..1.0`. |
 | `animated` | `boolean` | no | false | Animate opacity changes. |
 | `duration` | `number` | no | 300 | Animation duration in milliseconds (when `animated: true`). |
 | `curve` | `string` | no | easeInOut | Animation curve (when `animated: true`). |
@@ -4109,7 +4119,7 @@ that intent. None of the three can be recovered by the author.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string | number | boolean | object | array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `length` | `number` | no | 6 | Number of cells. |
@@ -4267,8 +4277,8 @@ picked file (`fileInput` writes a `data:` URI), or a server resource.
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `height` | `Dimension` | no | — | Fixed height. |
 | `src` | `AssetRef` | yes | — | Document source. Any `AssetRef` form. |
-| `page` | `number | binding` | no | — | Current page, 1-based. One-way — the embedded viewer reports no page change back. |
-| `zoom` | `number | binding` | no | — | Zoom factor; `1.0` is fit-width. One-way — the embedded viewer reports no zoom change back. |
+| `page` | `number \| binding` | no | — | Current page, 1-based. One-way — the embedded viewer reports no page change back. |
+| `zoom` | `number \| binding` | no | — | Zoom factor; `1.0` is fit-width. One-way — the embedded viewer reports no zoom change back. |
 | `showToolbar` | `boolean` | no | true | Render the built-in toolbar. False leaves navigation entirely to bindings. |
 | `showPageNav` | `boolean` | no | true | Page stepper within the toolbar. |
 | `showZoom` | `boolean` | no | true | Zoom controls within the toolbar. |
@@ -4358,7 +4368,7 @@ trigger on dismiss.
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `content` | `Widget` | yes | — | Surface contents. May contain focusable widgets — that is what separates this from `tooltip`. |
 | `child` | `Widget` | yes | — | Anchor. The popover positions against this widget's box. |
-| `open` | `boolean | binding` | no | — | Two-way open state. Bind it to drive the popover from actions instead of the trigger. |
+| `open` | `boolean \| binding` | no | — | Two-way open state. Bind it to drive the popover from actions instead of the trigger. |
 | `trigger` | `string` | no | tap | `manual` means only `open` controls it. |
 | `placement` | `string` | no | auto | Preferred side. `auto` picks the side with room; any value flips when it would overflow. |
 | `openDelay` | `number` | no | 0 | Milliseconds before opening. Chiefly for `hover`. |
@@ -4441,6 +4451,8 @@ Button that reveals a popup menu of options.
 
 Positions a child within a `stack` using offsets.
 
+**Placement:** direct child of `stack` only (transparent widgets in between are looked through).
+
 ### Properties
 
 | Property | Type | Required | Default | Description |
@@ -4471,7 +4483,7 @@ Progress indicator (linear or circular).
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `size` | `Dimension` | no | — | Rendered size. |
 | `strokeWidth` | `Dimension` | no | — | Thickness of the drawn stroke. |
-| `value` | `number | binding` | no | — | Progress in `0.0..1.0`; omit for indeterminate. |
+| `value` | `number \| binding` | no | — | Progress in `0.0..1.0`; omit for indeterminate. |
 | `indicatorType` | `string` | no | circular | `linear` or `circular`. The widget type can name the shape instead: `linearProgressIndicator` and `circularProgressIndicator` are linear and circular respectively, and this property overrides either. Circular is the default because a bar has no intrinsic width — a bare `progressBar` inside a row asserts at layout time rather than rendering.  |
 | `color` | `Color` | no | theme primary | Foreground color. |
 | `backgroundColor` | `Color` | no | — | Track color. |
@@ -4507,7 +4519,7 @@ on arrival.
 |---|---|---|---|---|
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
-| `value` | `string | binding` | yes | — | Encoded payload. A URL, a `ui://` route, or an entry token. |
+| `value` | `string \| binding` | yes | — | Encoded payload. A URL, a `ui://` route, or an entry token. |
 | `size` | `number` | no | 200 | Edge length in logical pixels. The grid is square. |
 | `errorCorrection` | `string` | no | medium | Error-correction level: `low` (7%), `medium` (15%), `quartile` (25%), `high` (30%).  |
 | `foregroundColor` | `Color` | no | — | Module color. Contrast against `backgroundColor` must stay high enough to scan; a runtime SHOULD refuse to render below it rather than emit an unreadable code. |
@@ -4540,7 +4552,7 @@ Single radio button. The group's selected value is bound via `groupValue` (or th
 | `hoverColor` | `Color` | no | — | Overlay while a pointer rests on the surface. |
 | `splashRadius` | `Dimension` | no | — | Radius the ripple expands to. |
 | `value` | `any` | yes | — | This button's value. |
-| `groupValue` | `any | binding` | yes | — | Currently selected value in the group. |
+| `groupValue` | `any \| binding` | yes | — | Currently selected value in the group. |
 | `label` | `string` | no | — | Optional label. |
 | `onChange` | `Action` | no | — | Fired when selected. |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
@@ -4560,7 +4572,7 @@ Single-selection radio group. Shared rows per §2.6.0.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string | number | boolean | object | array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `label` | `string` | no | — | Field label shown beside or above the control. |
@@ -4596,7 +4608,7 @@ Range selection with two thumbs. Shared rows per §2.6.0; `value` is an object `
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string | number | boolean | object | array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `labels` | `array<string>` | no | — | Labels shown above the two thumbs. |
@@ -4622,7 +4634,7 @@ Discrete rating control (e.g., star rating). Shared rows per §2.6.0; `value` is
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string | number | boolean | object | array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `allowHalf` | `boolean` | no | — | Allow half-unit ratings. |
@@ -4650,8 +4662,8 @@ This changes one widget's own size against whatever surrounds it.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `child` | `Widget` | yes | — | Content being sized. |
-| `width` | `number | binding` | no | — | Two-way bound width. Bind it to persist the size. |
-| `height` | `number | binding` | no | — | Two-way bound height. |
+| `width` | `number \| binding` | no | — | Two-way bound width. Bind it to persist the size. |
+| `height` | `number \| binding` | no | — | Two-way bound height. |
 | `minWidth` | `number` | no | — | Lower bound on width. |
 | `maxWidth` | `number` | no | — | Upper bound on width. |
 | `minHeight` | `number` | no | — | Lower bound on height. |
@@ -5028,7 +5040,7 @@ Segmented selection, styled as tabs or buttons. Shared rows per §2.6.0.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string | number | boolean | object | array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `label` | `string` | no | — | Field label shown beside or above the control. |
@@ -5065,7 +5077,7 @@ Single-value dropdown selection. Shared rows per §2.6.0.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string | number | boolean | object | array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `disabledHint` | `string` | no | — | Text shown in place of the value while the control is disabled. |
@@ -5329,6 +5341,8 @@ Transient notification at the bottom of the screen.
 
 Flexible empty space inside a `linear` parent.
 
+**Placement:** direct child of `linear` only (transparent widgets in between are looked through).
+
 ### Properties
 
 | Property | Type | Required | Default | Description |
@@ -5363,7 +5377,7 @@ space from one pane and gives it to the next, so the total never changes.
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `children` | `array<Widget>` | yes | — | Panes, in order. Gutters appear between adjacent panes. |
 | `orientation` | `string` | no | horizontal | Direction panes are laid along. |
-| `sizes` | `array<number> | binding` | no | — | Pane sizes as fractions summing to 1. Two-way bindable so a layout can be restored. Omitted distributes evenly. |
+| `sizes` | `array<number> \| binding` | no | — | Pane sizes as fractions summing to 1. Two-way bindable so a layout can be restored. Omitted distributes evenly. |
 | `minSizes` | `array<number>` | no | — | Per-pane minimum fractions. A drag stops at them rather than collapsing a pane the author did not mark collapsible. |
 | `gutterSize` | `number` | no | 8 | Gutter thickness in logical pixels. Keep it large enough to hit with a finger where touch is possible. |
 | `collapsible` | `array<boolean>` | no | — | Per-pane: whether dragging past its minimum collapses it entirely. |
@@ -5414,7 +5428,7 @@ this widget could become an injection surface.
 |---|---|---|---|---|
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
-| `data` | `array<array> | binding` | yes | — | Rows of cell values. A cell is a scalar, or `{ value, formula?, format?, style? }` when it carries more than a value. |
+| `data` | `array<array> \| binding` | yes | — | Rows of cell values. A cell is a scalar, or `{ value, formula?, format?, style? }` when it carries more than a value. |
 | `columns` | `array<object>` | no | — | `{ key?, label?, width?, type?, readOnly? }` per column. Omitted derives columns from the widest row and labels them A, B, C… |
 | `rowHeaders` | `boolean` | no | true | Show the row-number gutter. |
 | `columnHeaders` | `boolean` | no | true | Show the column-letter header. |
@@ -5494,10 +5508,10 @@ aspect ratios. Distinct from `grid` (uniform row alignment) and
 |---|---|---|---|---|
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
-| `items` | `array | binding` | no | — | Array source. Required when `children` is omitted. |
+| `items` | `array \| binding` | no | — | Array source. Required when `children` is omitted. |
 | `itemTemplate` | `Widget` | no | — | Template rendered per bound item. Required with `items`. |
 | `children` | `array<Widget>` | no | — | Static cells. Mutually exclusive with `items` + `itemTemplate`. |
-| `columns` | `number | object` | yes | — | Column count. The object form is a responsive override keyed by form factor (§14.1.1) — `{compact, medium, expanded, large, extraLarge, default}`. |
+| `columns` | `number \| object` | yes | — | Column count. The object form is a responsive override keyed by form factor (§14.1.1) — `{compact, medium, expanded, large, extraLarge, default}`. |
 | `mainAxisSpacing` | `number` | no | 0 | Gap along the scroll axis (between consecutive items in a column). |
 | `crossAxisSpacing` | `number` | no | 0 | Gap across the scroll axis (between columns). |
 | `padding` | `EdgeInsets` | no | — | Inner padding around the grid. |
@@ -5543,13 +5557,13 @@ Step-by-step wizard. Shared `binding` / `value` / `enabled` / `onChange` per §2
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string | number | boolean | object | array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `margin` | `EdgeInsets` | no | — | Space outside the surface. |
 | `physics` | `string` | no | — | Scroll response: `bouncing`, `clamping`, `never`, `always`. |
 | `steps` | `array<Step>` | yes | — | Each step: `{ title, subtitle?, state?, content, isActive? }`. |
-| `currentStep` | `number | binding` | no | 0 | One-way legacy property. Use §2.6.0 `binding` for two-way behavior. |
+| `currentStep` | `number \| binding` | no | 0 | One-way legacy property. Use §2.6.0 `binding` for two-way behavior. |
 | `stepperType` | `string` | no | vertical | `vertical` or `horizontal`. |
 | `onStepTapped` | `Action` | no | — | Fired when a step header is tapped. Receives `{{event.index}}`. |
 | `onStepContinue` | `Action` | no | — | Fired when the continue button is pressed. |
@@ -5596,7 +5610,7 @@ Horizontal tab selector. Each tab's text field is `label`.
 | `overlayColor` | `Color` | no | — | Overlay used for the focus / hover / press states together. |
 | `padding` | `EdgeInsets` | no | — | Space inside the surface, around its content. |
 | `physics` | `string` | no | — | Scroll response: `bouncing`, `clamping`, `never`, `always`. |
-| `selectedIndex` | `number | binding` | no | 0 | Currently selected index. Defaults to 0 when omitted. |
+| `selectedIndex` | `number \| binding` | no | 0 | Currently selected index. Defaults to 0 when omitted. |
 | `tabs` | `array<Tab>` | yes | — | `{ label, icon? }` entries. |
 | `onChange` | `Action` | no | — | Fired when selection changes. |
 | `change` | `Action` | no | — | Legacy alias of `onChange`. |
@@ -5638,7 +5652,7 @@ Content area that displays widgets corresponding to the currently selected tab.
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `dragStartBehavior` | `string` | no | — | When a drag is recognised: `start` or `down`. |
 | `physics` | `string` | no | — | Scroll response: `bouncing`, `clamping`, `never`, `always`. |
-| `selectedIndex` | `number | binding` | no | — | Displayed index (usually bound to the same state as a `tabBar`). |
+| `selectedIndex` | `number \| binding` | no | — | Displayed index (usually bound to the same state as a `tabBar`). |
 | `children` | `array<Widget>` | yes | — | One child per tab. |
 
 ### Examples
@@ -5672,7 +5686,7 @@ Layout table for arranging widgets in rows and columns. Not data-bound; each cel
 | `textBaseline` | `string` | no | — | Baseline used to align cells in a baseline-aligned row. |
 | `rows` | `array<TableRow>` | yes | — | Row definitions — each carries the widgets for its cells. |
 | `border` | `{ color, width }` | no | — | Optional cell border |
-| `defaultColumnWidth` | `string | number` | no | flex | `flex`, `intrinsic`, or a fixed number (logical px). |
+| `defaultColumnWidth` | `string \| number` | no | flex | `flex`, `intrinsic`, or a fixed number (logical px). |
 | `defaultVerticalAlignment` | `string` | no | middle | Cell vertical alignment. |
 | `columnWidths` | `object` | no | — | Map `columnIndex` → width override |
 | `textDirection` | `string` | no | — | Resolution direction for `start`/`end` alignment. |
@@ -5783,7 +5797,7 @@ Renders a string. The canonical content field is `text`.
 | `overflow` | `string` | no | clip | `clip`, `ellipsis`, `fade`, `visible`. |
 | `textAlign` | `string` | no | start | `start`, `center`, `end`, `justify` follow the text direction (`start` is right-hand in an RTL locale). `left` and `right` are absolute and do not — they are the way to pin a column of numbers to one side whatever the locale, so they are values, not aliases. |
 | `textDirection` | `string` | no | — | Resolution direction for `start`/`end` alignment. |
-| `value` | `string | number | boolean | object | array` | no | — | Measured from real documents (2026-08-04): any literal or binding — the §2.6.0 input contract shape. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | Measured from real documents (2026-08-04): any literal or binding — the §2.6.0 input contract shape. |
 
 ### Examples
 
@@ -5816,7 +5830,7 @@ override the shorthand.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the input value. |
-| `value` | `string | binding` | no | — | One-way initial/display value when `binding` is not set. |
+| `value` | `string \| binding` | no | — | One-way initial/display value when `binding` is not set. |
 | `enabled` | `boolean` | no | true | Whether the field accepts user input. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `debounce` | `number` | no | — | Milliseconds to wait after typing stops before `onChange` fires. |
@@ -5836,7 +5850,7 @@ override the shorthand.
 | `showToggle` | `boolean` | no | false | Offer a reveal control alongside an obscured field. Ignored unless `obscureText` is true. |
 | `defaultCountry` | `string` | no | — | ISO 3166-1 alpha-2 country seeding the dialling code. Ignored unless `inputType` is `phone`. |
 | `validation` | `ValidationConfig` | no | — | Input constraints; see `../../07_Security.md` §7.2.1. |
-| `error` | `string | boolean | binding` | no | — | Error state: a message to show, or `true` to mark the field with `errorText`. |
+| `error` | `string \| boolean \| binding` | no | — | Error state: a message to show, or `true` to mark the field with `errorText`. |
 
 ### Events
 
@@ -5929,7 +5943,7 @@ Time input. Shared rows per §2.6.0; `value` is a time string (e.g., `"14:30"`).
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string | number | boolean | object | array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `errorText` | `string` | no | — | Error message shown under the field. Overrides validation output. |
@@ -5951,7 +5965,7 @@ Standalone time picker surface. Shared rows per §2.6.0; `value` is a time strin
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string | number | boolean | object | array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `initialTime` | `string` | no | — | Time the picker opens on when the bound value is empty (`HH:mm`). |
@@ -6021,7 +6035,7 @@ Binary on/off control. Shared `binding` / `value` / `enabled` / `onChange` per �
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string | number | boolean | object | array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `change` | `Action` | no | — | Legacy alias of `onChange`. |
@@ -6092,7 +6106,7 @@ Geometric transformation (rotate, scale, translate) applied to a child.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `rotate` | `number` | no | 0 | Rotation in radians. |
-| `scale` | `number | object` | no | 1 | Uniform scale, or `{ x, y }` non-uniform scale. |
+| `scale` | `number \| object` | no | 1 | Uniform scale, or `{ x, y }` non-uniform scale. |
 | `translate` | `object` | no | — | `{ x, y }` offset in logical pixels. |
 | `origin` | `object` | no | { "x": 0.5, "y": 0.5 } | Transform origin as fraction. |
 | `animated` | `boolean` | no | false | Animate transform changes. |
@@ -6133,9 +6147,9 @@ Hierarchical tree view with expandable nodes.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `checkable` | `boolean` | no | false | Render a checkbox per node. Checked keys bind through `checkedKeys`. |
-| `checkedKeys` | `array<string> | binding` | no | — | Two-way bound checked node keys. |
+| `checkedKeys` | `array<string> \| binding` | no | — | Two-way bound checked node keys. |
 | `draggable` | `boolean` | no | false | Allow reordering/reparenting by drag. Reports through `onDrop`; the widget does not mutate the tree itself. |
-| `data` | `array | binding` | yes | — | Hierarchical data; each node MAY carry a `children` array. Literal array or binding. |
+| `data` | `array \| binding` | yes | — | Hierarchical data; each node MAY carry a `children` array. Literal array or binding. |
 | `childrenKey` | `string` | no | children | Field name of the children array |
 | `indentation` | `number` | no | 24 | Per-depth horizontal indentation in logical pixels. |
 | `itemPadding` | `EdgeInsets` | no | — | Padding applied inside every tree row (expandable and leaf). Defaults to `{vertical: 4, right: 8}`. Adjust the vertical component to change row height / density. |
@@ -6245,6 +6259,8 @@ and still reach its own server.
 
 Shows or hides a child with optional state preservation and replacement content.
 
+**Placement:** transparent — placement checks look through it unless `maintainState` / `maintainSize` / `maintainAnimation` / `maintainInteractivity` is `true`.
+
 ### Properties
 
 | Property | Type | Required | Default | Description |
@@ -6253,7 +6269,7 @@ Shows or hides a child with optional state preservation and replacement content.
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `maintainAnimation` | `boolean` | no | — | Keep animations running while hidden. |
 | `maintainInteractivity` | `boolean` | no | — | Keep the subtree interactive while hidden. |
-| `visible` | `boolean | binding` | no | true | Whether the child is visible. Defaults to `true` when omitted. |
+| `visible` | `boolean \| binding` | no | true | Whether the child is visible. Defaults to `true` when omitted. |
 | `maintainSize` | `boolean` | no | false | Keep space allocated when hidden. |
 | `maintainState` | `boolean` | no | false | Preserve `child` state when hidden. Does not affect `replacement`, which is built fresh each time it is shown. |
 | `replacement` | `Widget` | no | — | Widget shown in place of `child` when `visible` is `false`. When absent, the child is simply hidden in-place (respecting `maintainSize` / `maintainState`). |
@@ -6296,7 +6312,7 @@ all.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path receiving the transcript. |
-| `value` | `string | number | boolean | object | array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `language` | `string` | no | — | BCP 47 tag. Omitted uses the host locale. |

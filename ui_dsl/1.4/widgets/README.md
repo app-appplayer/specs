@@ -119,6 +119,24 @@ events:
     aliases: [onChanged, change]
 ```
 
+### `placement`
+
+Where the widget may sit in a tree (`02_Widgets.md` §2.3.1). Omitted = anywhere, and opaque to its children.
+
+```yaml
+placement:
+  parents: [linear]           # only valid as a direct child of one of these canonical types
+---
+placement:
+  transparent: true           # a placement check looks through this widget
+  opaqueWhen: [maintainState] # ...unless one of these properties is literally `true`
+---
+placement:
+  notParentWhen: [wrap]       # while `wrap` is `true`, not the parent `parents` asks for
+```
+
+`parents` and `transparent` are exclusive; `opaqueWhen` needs `transparent`; `notParentWhen` cannot be transparent. Every name must be a canonical type or a declared property — codegen checks. Codegen emits `flutter_mcp_ui_core/lib/src/schema/widget_placement.g.dart` (rules + alias map + each widget's child slots) and a placement line in the generated reference and LLM card.
+
 ### `examples`
 
 ```yaml

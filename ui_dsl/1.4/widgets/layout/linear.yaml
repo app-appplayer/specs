@@ -8,6 +8,10 @@ description: |
   Linear (flex) layout along a single axis. Replaces separate `row` / `column` widgets — use `direction: "horizontal"` or `direction: "vertical"`.
 
   Main-axis sizing: when at least one child is `expanded` / `flexible` / `spacer` (or carries a `flex` value), `linear` expands to fill the available main-axis space so those children can distribute the remainder; otherwise it shrink-wraps its children. Authors can override this with the explicit `mainAxisSize` property.
+# With `wrap`, children are laid out by Flutter `Wrap`, which gives them no
+# flex share — `expanded` / `flexible` / `spacer` need a non-wrapping linear.
+placement:
+  notParentWhen: [wrap]
 properties:
   wrap:
     type: "boolean"

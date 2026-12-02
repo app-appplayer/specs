@@ -3,6 +3,8 @@ category: layout
 profile: Core
 description: |
   Positions a child within a `stack` using offsets.
+placement:
+  parents: [stack]
 properties:
   height:
     type: Dimension

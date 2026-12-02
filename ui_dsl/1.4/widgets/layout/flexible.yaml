@@ -3,6 +3,8 @@ category: layout
 profile: Core
 description: |
   Flex child that may occupy up to its natural size.
+placement:
+  parents: [linear]
 properties:
   flex:
     type: "number"

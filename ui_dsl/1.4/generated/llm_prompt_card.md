@@ -1,4 +1,4 @@
-<!-- GENERATED: do not edit. Source: 1.4/widgets/*.yaml. -->
+<!-- GENERATED: do not edit. Source: specs/mcp_ui_dsl/spec/1.4/widgets/*.yaml. -->
 # MCP UI DSL — LLM Prompt Card
 
 Authoritative catalog of every widget type recognised by the MCP UI DSL runtime. Use as context when generating or editing DSL. Widget types and property names listed here are the only sanctioned ones; anything else is either a legacy alias (§17.3) or invalid.
@@ -48,7 +48,7 @@ Format per widget:
 - properties: `click?: Action`, `tooltip?: string`, `value: number`, `min?: number`, `max?: number`, `segments?: array<Segment>`, `size?: number`, `strokeWidth?: number`, `backgroundColor?: Color`, `valueColor?: Color`, `showLabel?: boolean`, `labelFormat?: string`, `startAngle?: number`, `sweepAngle?: number`
 
 ### `graph` *(since v1.0)*
-- properties: `click?: Action`, `tooltip?: string`, `labelColor?: Color`, `data: array<Point>`, `chartType?: string`, `width?: number`, `height?: number`, `showGrid?: boolean`, `showLabels?: boolean`, `lineColor?: Color`, `fillColor?: Color`, `gridColor?: Color`, `strokeWidth?: number`, `yAxis?: object`, `curve?: string`, `points?: string`, `pointRadius?: number`, `referenceLines?: array<object>`, `referenceBands?: array<object>`
+- properties: `click?: Action`, `tooltip?: string`, `labelColor?: Color`, `data: array<Point> | array<number>`, `chartType?: string`, `width?: number`, `height?: number`, `showGrid?: boolean`, `showLabels?: boolean`, `lineColor?: Color`, `fillColor?: Color`, `gridColor?: Color`, `strokeWidth?: number`, `yAxis?: object`, `curve?: string`, `points?: string`, `pointRadius?: number`, `referenceLines?: array<object>`, `referenceBands?: array<object>`
 
 ### `heatmap` *(since v1.0)*
 - properties: `click?: Action`, `tooltip?: string`, `cellGap?: Dimension`, `colorScheme?: string`, `columns?: number`, `maxValue?: number`, `minValue?: number`, `showLabels?: boolean`, `data: array | binding`, `columnLabels?: array<string>`, `rowLabels?: array<string>`, `cellSize?: number`, `colorRange?: { low, high }`, `colorRange.low?: Color`, `colorRange.high?: Color`, `showValues?: boolean`, `onCellTap?: Action`
@@ -122,6 +122,7 @@ Format per widget:
 
 ### `animatedPositioned` *(since v1.3)*
 - properties: `click?: Action`, `tooltip?: string`, `top?: Dimension`, `right?: Dimension`, `bottom?: Dimension`, `left?: Dimension`, `width?: Dimension`, `height?: Dimension`, `duration?: Dimension`, `curve?: AnimationCurve`, `onEnd?: Action`, `child: Widget`
+- placement: direct child of `stack` only (transparent widgets in between are looked through)
 
 ### `hero` *(since v1.3)*
 - properties: `click?: Action`, `tooltip?: string`, `tag: string`, `child: Widget`, `transitionOnUserGestures?: boolean`, `flightShuttleBuilder?: Widget`
@@ -178,7 +179,7 @@ Format per widget:
 - properties: `click?: Action`, `tooltip?: string`, `message: string`, `severity?: string`, `actions?: array<BannerAction>`, `onClose?: Action`
 
 ### `card`
-- properties: `click?: Action`, `tooltip?: string`, `semanticContainer?: boolean`, `clipBehavior?: string`, `shadowColor?: Color`, `surfaceTintColor?: Color`, `elevation?: string`, `margin?: EdgeInsets`, `shape?: string`, `color?: Color`, `child: Widget`
+- properties: `click?: Action`, `tooltip?: string`, `semanticContainer?: boolean`, `clipBehavior?: string`, `shadowColor?: Color`, `surfaceTintColor?: Color`, `elevation?: string | number`, `margin?: EdgeInsets`, `shape?: string | object`, `color?: Color`, `child: Widget`
 
 ### `chip`
 - aliases: `tag`
@@ -191,7 +192,7 @@ Format per widget:
 - properties: `click?: Action`, `tooltip?: string`, `vertical?: boolean`, `height?: Dimension`, `thickness?: number`, `color?: Color`, `indent?: number`, `endIndent?: number`
 
 ### `icon`
-- properties: `click?: Action`, `tooltip?: string`, `icon: IconRef`, `size?: string`, `sizeToken?: string`, `color?: Color`, `shader?: Gradient`
+- properties: `click?: Action`, `tooltip?: string`, `icon: IconRef`, `size?: string | number`, `sizeToken?: string`, `color?: Color`, `shader?: Gradient`
 
 ### `image`
 - properties: `click?: Action`, `tooltip?: string`, `errorWidget?: string`, `fallbackBehavior?: string`, `fallbackUrl?: AssetRef`, `src: AssetRef`, `width?: number`, `height?: number`, `fit?: string`, `alignment?: Alignment`, `fallback?: Widget`, `loading?: Widget`, `placeholder?: string`
@@ -226,7 +227,7 @@ Format per widget:
 ## Input
 
 ### `button`
-- properties: `click?: Action`, `tooltip?: string`, `fullWidth?: boolean`, `iconPosition?: string`, `ariaLabel?: string`, `borderWidth?: Dimension`, `size?: string`, `label: string`, `variant?: string`, `elevation?: string`, `icon?: IconRef`, `enabled?: boolean`, `onTap?: Action`, `onDoubleTap?: Action`, `onLongPress?: Action`, `backgroundColor?: Color`, `borderColor?: Color`, `foregroundColor?: Color`, `loading?: boolean`, `onSubmit?: Action`, `submit?: Action`
+- properties: `click?: Action`, `tooltip?: string`, `fullWidth?: boolean`, `iconPosition?: string`, `ariaLabel?: string`, `borderWidth?: Dimension`, `size?: string | number`, `label: string`, `variant?: string`, `elevation?: string | number`, `icon?: IconRef`, `enabled?: boolean`, `onTap?: Action`, `onDoubleTap?: Action`, `onLongPress?: Action`, `backgroundColor?: Color`, `borderColor?: Color`, `foregroundColor?: Color`, `loading?: boolean`, `onSubmit?: Action`, `submit?: Action`
 
 ### `checkbox`
 - properties: `click?: Action`, `tooltip?: string`, `binding?: string`, `value?: string | number | boolean | object | array`, `enabled?: boolean`, `onChange?: Action`, `label?: string`, `tristate?: boolean`, `change?: Action`
@@ -267,7 +268,7 @@ Format per widget:
 
 ### `numberField`
 - aliases: `numberInput`
-- properties: `click?: Action`, `tooltip?: string`, `binding?: string`, `value?: string | number | boolean | object | array`, `enabled?: boolean`, `onChange?: Action`, `error?: string`, `showStepper?: boolean`, `label?: string`, `min?: number`, `max?: number`, `step?: number`, `decimalPlaces?: number`, `prefix?: string`, `suffix?: string`, `thousandSeparator?: boolean`, `change?: Action`, `format?: string`, `helperText?: string`, `hint?: string`
+- properties: `click?: Action`, `tooltip?: string`, `binding?: string`, `value?: string | number | boolean | object | array`, `enabled?: boolean`, `onChange?: Action`, `error?: string`, `showStepper?: boolean`, `label?: string`, `min?: number`, `max?: number`, `step?: number`, `decimalPlaces?: number`, `prefix?: string`, `suffix?: string`, `thousandSeparator?: boolean | string`, `change?: Action`, `format?: string`, `helperText?: string`, `hint?: string`
 
 ### `numberStepper`
 - properties: `click?: Action`, `tooltip?: string`, `binding?: string`, `value?: string | number | boolean | object | array`, `enabled?: boolean`, `onChange?: Action`, `size?: string`, `label?: string`, `min?: number`, `max?: number`, `step?: number`, `change?: Action`, `color?: Color`
@@ -360,13 +361,16 @@ Format per widget:
 - properties: `click?: Action`, `tooltip?: string`, `heightFactor?: number`, `widthFactor?: number`, `child: Widget`
 
 ### `conditional`
-- properties: `click?: Action`, `tooltip?: string`, `condition?: boolean | binding`, `then?: Widget`, `else?: Widget`, `switch?: binding`, `cases?: array`, `default?: Widget`
+- properties: `click?: Action`, `tooltip?: string`, `condition?: boolean | binding`, `then?: Widget`, `else?: Widget`, `switch?: binding`, `cases?: array<object{ value: any, child: Widget }>`, `default?: Widget`
+- placement: transparent — placement checks look through it
 
 ### `expanded`
 - properties: `click?: Action`, `tooltip?: string`, `flex?: number`, `child: Widget`
+- placement: direct child of `linear` only (transparent widgets in between are looked through)
 
 ### `flexible`
 - properties: `click?: Action`, `tooltip?: string`, `flex?: number`, `fit?: string`, `child: Widget`
+- placement: direct child of `linear` only (transparent widgets in between are looked through)
 
 ### `fractionallySized`
 - properties: `click?: Action`, `tooltip?: string`, `widthFactor?: number`, `heightFactor?: number`, `child: Widget`, `alignment?: Alignment`
@@ -383,6 +387,7 @@ Format per widget:
 ### `linear`
 - aliases: `row`, `column`
 - properties: `click?: Action`, `tooltip?: string`, `wrap?: boolean`, `padding?: EdgeInsets`, `mainAxisSize?: string`, `direction: string`, `alignment?: string`, `distribution?: string`, `spacing?: number`, `children: array<Widget>`
+- placement: not a layout parent for parent-dependent children while `wrap` is `true`
 
 ### `margin`
 - properties: `click?: Action`, `tooltip?: string`, `margin: EdgeInsets`, `child: Widget`
@@ -392,6 +397,7 @@ Format per widget:
 
 ### `positioned`
 - properties: `click?: Action`, `tooltip?: string`, `height?: Dimension`, `child: Widget`, `bottom?: Dimension`, `left?: Dimension`, `right?: Dimension`, `top?: Dimension`, `width?: Dimension`
+- placement: direct child of `stack` only (transparent widgets in between are looked through)
 
 ### `resizable` *(since v1.4)*
 - properties: `click?: Action`, `tooltip?: string`, `child: Widget`, `width?: number | binding`, `height?: number | binding`, `minWidth?: number`, `maxWidth?: number`, `minHeight?: number`, `maxHeight?: number`, `handles?: array<string>`, `keepAspectRatio?: boolean`
@@ -405,6 +411,7 @@ Format per widget:
 
 ### `spacer`
 - properties: `click?: Action`, `tooltip?: string`, `flex?: number`
+- placement: direct child of `linear` only (transparent widgets in between are looked through)
 
 ### `splitter` *(since v1.4)*
 - properties: `click?: Action`, `tooltip?: string`, `children: array<Widget>`, `orientation?: string`, `sizes?: array<number> | binding`, `minSizes?: array<number>`, `gutterSize?: number`, `collapsible?: array<boolean>`
@@ -415,6 +422,7 @@ Format per widget:
 
 ### `visibility`
 - properties: `click?: Action`, `tooltip?: string`, `maintainAnimation?: boolean`, `maintainInteractivity?: boolean`, `visible?: boolean | binding`, `maintainSize?: boolean`, `maintainState?: boolean`, `replacement?: Widget`, `child?: Widget`, `children?: array<Widget>`
+- placement: transparent — placement checks look through it unless `maintainState` / `maintainSize` / `maintainAnimation` / `maintainInteractivity` is `true`
 
 ### `wrap`
 - properties: `click?: Action`, `tooltip?: string`, `runAlignment?: string`, `verticalDirection?: string`, `clipBehavior?: string`, `direction?: string`, `spacing?: number`, `runSpacing?: number`, `alignment?: string`, `children: array<Widget>`, `crossAxisAlignment?: string`, `textDirection?: string`
@@ -426,11 +434,11 @@ Format per widget:
 
 ### `grid`
 - aliases: `gridview`
-- properties: `click?: Action`, `tooltip?: string`, `mainAxisExtent?: Dimension`, `maxCrossAxisExtent?: Dimension`, `padding?: EdgeInsets`, `physics?: string`, `shrinkWrap?: boolean`, `spacing?: Dimension`, `items?: array | binding`, `itemTemplate?: Widget`, `children?: array<Widget>`, `columns: number | object`, `rowGap?: number`, `columnGap?: number`, `itemAspectRatio?: number`, `reverse?: boolean`, `scrollDirection?: string`, `template?: object`
+- properties: `click?: Action`, `tooltip?: string`, `mainAxisExtent?: Dimension`, `maxCrossAxisExtent?: Dimension`, `padding?: EdgeInsets`, `physics?: string`, `shrinkWrap?: boolean`, `spacing?: Dimension`, `items?: array | binding`, `itemTemplate?: Widget`, `children?: array<Widget>`, `columns: number | object`, `rowGap?: number`, `columnGap?: number`, `itemAspectRatio?: number`, `reverse?: boolean`, `scrollDirection?: string`, `template?: object | string`
 
 ### `list`
 - aliases: `listView`, `listview`
-- properties: `click?: Action`, `tooltip?: string`, `itemBuilder?: Widget`, `itemCount?: number`, `scrollCacheExtent?: Dimension`, `padding?: EdgeInsets`, `physics?: string`, `shrinkWrap?: boolean`, `virtual?: boolean`, `itemHeight?: number`, `overscan?: number`, `items?: array | binding`, `itemTemplate?: Widget`, `children?: array<Widget>`, `spacing?: number`, `orientation?: string`, `emptyMessage?: string`, `itemExtent?: number`, `reverse?: boolean`, `scrollDirection?: string`, `template?: object`
+- properties: `click?: Action`, `tooltip?: string`, `itemBuilder?: Widget`, `itemCount?: number`, `scrollCacheExtent?: Dimension`, `padding?: EdgeInsets`, `physics?: string`, `shrinkWrap?: boolean`, `virtual?: boolean`, `itemHeight?: number`, `overscan?: number`, `items?: array | binding`, `itemTemplate?: Widget`, `children?: array<Widget>`, `spacing?: number`, `orientation?: string`, `emptyMessage?: string`, `itemExtent?: number`, `reverse?: boolean`, `scrollDirection?: string`, `template?: object | string`
 
 ### `listItem`
 - aliases: `listTile`, `list-tile`

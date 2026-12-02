@@ -37,7 +37,7 @@ properties:
     description: "Trailing display text."
   thousandSeparator:
     type: ["boolean", "string"]
-    description: "Thousands separator for display."
+    description: "Thousands separator for display: a string is the separator, `true` groups with `,`, `false` disables grouping."
   change:
     type: Action
     description: "Legacy alias of `onChange`."

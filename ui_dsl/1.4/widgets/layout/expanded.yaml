@@ -3,6 +3,8 @@ category: layout
 profile: Core
 description: |
   Flex child that expands to fill available space inside a `linear` parent.
+placement:
+  parents: [linear]
 properties:
   flex:
     type: "number"

@@ -3,6 +3,8 @@ category: layout
 profile: Core
 description: |
   Flexible empty space inside a `linear` parent.
+placement:
+  parents: [linear]
 properties:
   flex:
     type: "number"

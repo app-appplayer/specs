@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### `numberField.thousandSeparator` · `numberStepper` start value (§2.6.12 · §2.6.21)
+
+`thousandSeparator` is `string | boolean`: a string is the separator, `true`
+groups with `,`, `false` disables grouping. A `numberStepper` with no bound
+value and no `value` starts at `min`, or at `0` without one. The generated
+widget reference and prompt card list every type a property accepts
+(`boolean | string`), not only the first.
+
 ### Chart value axis, joins, points and references (§10.2 · §10.2.1)
 
 `chart` gains `options.yAxis` (`min`, `max`, `minSpan`, `unit`), `curve`
@@ -35,6 +43,49 @@ accepted is rejected.
 The page `version` (§1.3.1) is named as the page's DSL version, and §11.6.3
 says a summary derived from `ApplicationDefinition` (no `ui://app/info`) has
 no release number.
+
+### State block schema (03 §3.8 · §3.9)
+
+The app and page `state` block now lists `computed` (name to binding
+expression) and `watchers` (`watch`, optional `condition`, `actions`), as the
+Data Binding chapter has always described them. The closed block rejected both.
+
+### Icon names (§2.5.4) · theme colour roles (05 §5.3.1)
+
+§2.5.4 names the icon vocabulary: every Material icon name of Flutter's
+`Icons`, the font's own name where it differs, and the `_outlined` ·
+`_rounded` · `_sharp` variants — a runtime MUST resolve every one. The theme
+`Color` config now accepts every role §5.3.1 lists (`surfaceBright`,
+`surfaceDim`, `surfaceContainer*`, `onInverseSurface` were missing from the
+closed object).
+
+### Tool action wait: `timeout: 0` and cancellation (§4.4 · §4.15 · §4.16)
+
+The limit on a `tool` action is the document's: omitted 30000 ms, `0` no
+limit. A call that can wait on a person (a host sign-in raised by a 401) sets
+`0` and stays escapable with `cancellable` and `loading`. A timed-out call is
+never issued again, and a late result is dropped. Cancelling a `tool` action
+ends the wait — `loading` clears, `onCancel` runs, error code `"CANCELLED"`,
+`onError` does not run — and removing the page ends every wait started from
+it. `tool` gains `id` as the cancel target (default: the tool name). The
+runtime tells the host when and why it stopped waiting (`cancelled` ·
+`timeout` · `pageRemoved`) so the host can cancel the call itself.
+
+### Placement as a registry field (§2.3.1)
+
+Prose said `expanded` belongs inside a `linear` and `animatedPositioned` is
+"only valid as a `stack` child", but nothing machine-readable did, so an
+editor, an LLM author and a server check each repeated the mistake the
+runtime then drew as a collapsed region. The registry gains `placement`
+(`parents` · `transparent` · `opaqueWhen` · `notParentWhen`), set on
+`expanded` · `flexible` · `spacer` (→ `linear`), `positioned` ·
+`animatedPositioned` (→ `stack`), `conditional` (transparent), `visibility`
+(transparent unless a `maintain*` flag is `true`) and `linear` (not a flex
+parent with `wrap`). Each rule was measured against the runtime and is held by
+a render test. §2.3.1 states the rule; codegen emits a Dart table and
+`flutter_mcp_ui_core` checks a tree with `validateMcpUiDslPlacement`.
+`conditional.cases` is typed `array<object{ value: any, child: Widget }>` so
+its branches are known widget slots (items stay permissive).
 
 ### §18.9 test-ID prefixes for Composition and Location
 
