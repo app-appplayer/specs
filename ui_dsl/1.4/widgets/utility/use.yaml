@@ -14,3 +14,20 @@ properties:
   slots:
     type: "object"
     description: "Widget subtrees keyed by slot name."
+
+examples:
+  - name: template
+    dsl: |
+      {
+        "type": "use",
+        "template": "card",
+        "params": {
+          "title": "User"
+        },
+        "slots": {
+          "body": {
+            "type": "text",
+            "text": "Hello"
+          }
+        }
+      }

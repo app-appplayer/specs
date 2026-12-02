@@ -50,3 +50,16 @@ properties:
     type: "string"
     description: "Dialog title shown at the top."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: content
+    dsl: |
+      {
+        "type": "customDialog",
+        "title": "Saved",
+        "child": {
+          "type": "text",
+          "text": "Your changes are saved."
+        },
+        "dismissible": true
+      }

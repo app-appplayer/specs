@@ -50,3 +50,21 @@ properties:
     type: Dimension
     description: "Shadow depth of the sheet surface."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: handle
+    dsl: |
+      {
+        "type": "bottomSheet",
+        "showDragHandle": true,
+        "child": {
+          "type": "padding",
+          "padding": {
+            "all": 16
+          },
+          "child": {
+            "type": "text",
+            "text": "Sheet content"
+          }
+        }
+      }

@@ -26,3 +26,28 @@ properties:
     type: "Action"
     description: "Fired when a draggable leaves."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: drop_zone
+    dsl: |
+      {
+        "type": "dragTarget",
+        "builder": {
+          "type": "box",
+          "color": "#f1f5f9",
+          "padding": {
+            "all": 24
+          },
+          "child": {
+            "type": "text",
+            "text": "Drop here"
+          }
+        },
+        "onDrop": {
+          "type": "state",
+          "action": "set",
+          "binding": "dropped",
+          "value": "{{event.data}}"
+        }
+      }
+    shows: ["Drop here"]

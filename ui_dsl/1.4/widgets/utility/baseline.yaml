@@ -17,3 +17,17 @@ properties:
     required: true
     description: "Baselined child."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: aligned
+    dsl: |
+      {
+        "type": "baseline",
+        "baseline": 24,
+        "baselineType": "alphabetic",
+        "child": {
+          "type": "text",
+          "text": "on the baseline"
+        }
+      }
+    shows: ["on the baseline"]

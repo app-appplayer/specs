@@ -48,3 +48,14 @@ properties:
       embedded definition's own theme — appropriate when embedding a
       full third-party application rather than a summary tile.
 # examples live in the prose section 2.13.1.
+
+examples:
+  - name: inline_source
+    dsl: |
+      {
+        "type": "view",
+        "source": {
+          "type": "text",
+          "text": "inline view"
+        }
+      }

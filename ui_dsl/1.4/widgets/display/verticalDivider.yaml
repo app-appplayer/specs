@@ -21,3 +21,32 @@ properties:
     type: "number"
     description: "Bottom indent."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: styled
+    dsl: |
+      {
+        "type": "sizedBox",
+        "height": 40,
+        "child": {
+          "type": "linear",
+          "direction": "horizontal",
+          "children": [
+            {
+              "type": "text",
+              "text": "left"
+            },
+            {
+              "type": "verticalDivider",
+              "width": 24,
+              "thickness": 2,
+              "color": "#2563eb"
+            },
+            {
+              "type": "text",
+              "text": "right"
+            }
+          ]
+        }
+      }
+    shows: ["left", "right"]

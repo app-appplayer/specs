@@ -35,3 +35,15 @@ properties:
     type: "Action"
     description: "Fired when the user denies."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: inline
+    dsl: |
+      {
+        "type": "permissionPrompt",
+        "permissionType": "camera",
+        "style": "inline",
+        "title": "Camera access",
+        "description": "Needed to scan a code."
+      }
+    shows: ["Camera access"]

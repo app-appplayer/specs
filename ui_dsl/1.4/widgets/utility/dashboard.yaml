@@ -15,3 +15,28 @@ properties:
     type: "Action"
     description: "Fired when the tile is tapped (commonly wired to `openApp` — see [`04_Actions.md`](04_Actions.md) §4.3)."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: content
+    dsl: |
+      {
+        "type": "dashboard",
+        "refreshInterval": 60,
+        "content": {
+          "type": "linear",
+          "direction": "vertical",
+          "children": [
+            {
+              "type": "text",
+              "text": "Orders today"
+            },
+            {
+              "type": "text",
+              "text": "{{orders}}"
+            }
+          ]
+        }
+      }
+    state: |
+      {"orders": 42}
+    shows: ["Orders today", "42"]

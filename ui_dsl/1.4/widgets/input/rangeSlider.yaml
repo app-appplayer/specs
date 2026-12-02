@@ -34,3 +34,16 @@ properties:
     type: Action
     description: "Legacy alias of `onChange`."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: bound
+    dsl: |
+      {
+        "type": "rangeSlider",
+        "binding": "price",
+        "min": 0,
+        "max": 100,
+        "divisions": 20
+      }
+    state: |
+      {"price": {"start": 20, "end": 60}}

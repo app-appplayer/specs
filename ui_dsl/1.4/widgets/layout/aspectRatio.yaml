@@ -13,3 +13,27 @@ properties:
     required: true
     description: "Child widget."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: three_by_two
+    dsl: |
+      {
+        "type": "sizedBox",
+        "width": 300,
+        "child": {
+          "type": "aspectRatio",
+          "aspectRatio": 1.5,
+          "child": {
+            "type": "box",
+            "color": "#0ea5e9",
+            "child": {
+              "type": "center",
+              "child": {
+                "type": "text",
+                "text": "3:2"
+              }
+            }
+          }
+        }
+      }
+    shows: ["3:2"]

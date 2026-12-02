@@ -187,6 +187,31 @@ Wraps a child with accessibility annotations (ARIA-style). See [`13_Accessibilit
 | `child` | `Widget` | yes | — | Wrapped subtree. |
 | `accessibility` | `object` | no | — | `{ label, hint, role, live }` — mirrors §13. |
 
+### Examples
+
+#### `live_region`
+
+```json
+{
+  "type": "accessibleWrapper",
+  "liveRegion": "polite",
+  "announceOnChange": true,
+  "watchPath": "status",
+  "child": {
+    "type": "text",
+    "text": "Status: {{status}}"
+  }
+}
+```
+
+State:
+
+```json
+{"status": "ready"}
+```
+
+Shows: `Status: ready`
+
 ---
 
 ## `accordion`  *(layout · Core · v1.4)*
@@ -570,6 +595,34 @@ Sizes the child to a specific aspect ratio.
 | `aspectRatio` | `number` | no | 1.0 | Width-to-height ratio (e.g., `1.5` for 3:2). Defaults to `1.0` (square) when omitted. |
 | `child` | `Widget` | yes | — | Child widget. |
 
+### Examples
+
+#### `three_by_two`
+
+```json
+{
+  "type": "sizedBox",
+  "width": 300,
+  "child": {
+    "type": "aspectRatio",
+    "aspectRatio": 1.5,
+    "child": {
+      "type": "box",
+      "color": "#0ea5e9",
+      "child": {
+        "type": "center",
+        "child": {
+          "type": "text",
+          "text": "3:2"
+        }
+      }
+    }
+  }
+}
+```
+
+Shows: `3:2`
+
 ---
 
 ## `avatar`  *(display · Core)*
@@ -720,6 +773,24 @@ Aligns a child by its baseline.
 | `baselineType` | `string` | no | alphabetic | `alphabetic` or `ideographic`. |
 | `child` | `Widget` | yes | — | Baselined child. |
 
+### Examples
+
+#### `aligned`
+
+```json
+{
+  "type": "baseline",
+  "baseline": 24,
+  "baselineType": "alphabetic",
+  "child": {
+    "type": "text",
+    "text": "on the baseline"
+  }
+}
+```
+
+Shows: `on the baseline`
+
 ---
 
 ## `bottomNavigation`  *(navigation · Core)*
@@ -802,6 +873,27 @@ Modal bottom sheet with swipeable handle.
 | `shape` | `object` | no | — | `{ type: "rounded", radius: { top: 16 } }`. |
 | `onClose` | `Action` | no | — | Fired when the sheet is dismissed (scrim tap when `isDismissible` is true, drag-down when `enableDrag` is true). |
 | `elevation` | `Dimension` | no | — | Shadow depth of the sheet surface. |
+
+### Examples
+
+#### `handle`
+
+```json
+{
+  "type": "bottomSheet",
+  "showDragHandle": true,
+  "child": {
+    "type": "padding",
+    "padding": {
+      "all": 16
+    },
+    "child": {
+      "type": "text",
+      "text": "Sheet content"
+    }
+  }
+}
+```
 
 ---
 
@@ -1392,6 +1484,31 @@ Clips a child to an oval.
 | `clipBehavior` | `string` | no | — | How content crossing the bounds is clipped. |
 | `child` | `Widget` | yes | — | Clipped child. |
 
+### Examples
+
+#### `avatar`
+
+```json
+{
+  "type": "clipOval",
+  "child": {
+    "type": "box",
+    "color": "#f97316",
+    "width": 64,
+    "height": 64,
+    "child": {
+      "type": "center",
+      "child": {
+        "type": "text",
+        "text": "JS"
+      }
+    }
+  }
+}
+```
+
+Shows: `JS`
+
 ---
 
 ## `clipRRect`  *(utility · Core)*
@@ -1407,6 +1524,30 @@ Clips a child to a rounded rectangle.
 | `clipBehavior` | `string` | no | — | How content crossing the bounds is clipped. |
 | `borderRadius` | `BorderRadius` | no | 0 | Corner radius — uniform number or directional `{topStart, topEnd, bottomStart, bottomEnd, all}` per the `BorderRadius` primitive.  |
 | `child` | `Widget` | yes | — | Clipped child. |
+
+### Examples
+
+#### `rounded`
+
+```json
+{
+  "type": "clipRRect",
+  "borderRadius": 16,
+  "child": {
+    "type": "box",
+    "color": "#10b981",
+    "padding": {
+      "all": 16
+    },
+    "child": {
+      "type": "text",
+      "text": "rounded"
+    }
+  }
+}
+```
+
+Shows: `rounded`
 
 ---
 
@@ -1486,6 +1627,28 @@ Color selection. Shared rows per §2.6.0; `value` is a hex color string.
 | `showLabel` | `boolean` | no | true | Show hex label. |
 | `pickerType` | `string` | no | palette | `wheel` (a continuous hue strip), `palette` (preset swatches), or `both`. The default is `palette` — what every picker has drawn since it shipped. The registry said `wheel` while no implementation did that, and changing the default would change screens that never named it.  |
 | `enableHistory` | `boolean` | no | false | Show recent colors. |
+
+### Examples
+
+#### `bound`
+
+```json
+{
+  "type": "colorPicker",
+  "label": "Accent",
+  "binding": "accent",
+  "pickerType": "palette",
+  "showLabel": true
+}
+```
+
+State:
+
+```json
+{"accent": "#2563eb"}
+```
+
+Shows: `Accent`
 
 ---
 
@@ -1660,6 +1823,22 @@ Dialog with arbitrary widget content.
 | `elevation` | `Dimension` | no | — | Shadow depth of the dialog surface. |
 | `title` | `string` | no | — | Dialog title shown at the top. |
 
+### Examples
+
+#### `content`
+
+```json
+{
+  "type": "customDialog",
+  "title": "Saved",
+  "child": {
+    "type": "text",
+    "text": "Your changes are saved."
+  },
+  "dismissible": true
+}
+```
+
 ---
 
 ## `dashboard`  *(utility · Core · v1.3)*
@@ -1675,6 +1854,39 @@ Renders a compact dashboard tile — the widget equivalent of the `ApplicationDe
 | `content` | `Widget` | no | — | Dashboard tile content tree. When omitted the tile renders empty (fallback). |
 | `refreshInterval` | `number` | no | — | Auto-refresh period in milliseconds. Omit for static tiles. |
 | `onTap` | `Action` | no | — | Fired when the tile is tapped (commonly wired to `openApp` — see [`04_Actions.md`](04_Actions.md) §4.3). |
+
+### Examples
+
+#### `content`
+
+```json
+{
+  "type": "dashboard",
+  "refreshInterval": 60,
+  "content": {
+    "type": "linear",
+    "direction": "vertical",
+    "children": [
+      {
+        "type": "text",
+        "text": "Orders today"
+      },
+      {
+        "type": "text",
+        "text": "{{orders}}"
+      }
+    ]
+  }
+}
+```
+
+State:
+
+```json
+{"orders": 42}
+```
+
+Shows: `Orders today` · `42`
 
 ---
 
@@ -1764,6 +1976,29 @@ Date input with calendar/text entry modes. Shared rows per §2.6.0; `value` is a
 | `mode` | `string` | no | calendar | `calendar`, `input`, `both`. |
 | `locale` | `string` | no | — | Locale identifier. |
 
+### Examples
+
+#### `bound`
+
+```json
+{
+  "type": "dateField",
+  "label": "Due date",
+  "binding": "due",
+  "firstDate": "2026-01-01",
+  "lastDate": "2027-12-31",
+  "mode": "both"
+}
+```
+
+State:
+
+```json
+{"due": "2026-12-24"}
+```
+
+Shows: `Due date` · `2026-12-24`
+
 ---
 
 ## `datePicker`  *(input · Core)*
@@ -1788,6 +2023,28 @@ Standalone date picker surface. Shared rows per §2.6.0; `value` is an ISO date 
 | `dateFormat` | `string` | no | — | Display pattern for the date portion. Display only — the bound value stays ISO-8601. |
 | `icon` | `IconRef` | no | — | Icon shown. Any `IconRef` form. |
 | `variant` | `string` | no | — | `elevated`, `filled`, `outlined`, `text`, `icon`. |
+
+### Examples
+
+#### `bound`
+
+```json
+{
+  "type": "datePicker",
+  "label": "Day",
+  "binding": "day",
+  "firstDate": "2026-01-01",
+  "lastDate": "2027-12-31"
+}
+```
+
+State:
+
+```json
+{"day": "2026-12-01"}
+```
+
+Shows: `Day` · `2026-12-01`
 
 ---
 
@@ -1894,6 +2151,34 @@ fields may appear flat at the top level for ergonomic shorthand.
 | `child` | `Widget` | no | — | Decorated widget. Required when `children` is omitted. |
 | `children` | `array<Widget>` | no | — | Multiple widgets; runtime wraps them in a linear column. |
 
+### Examples
+
+#### `rounded`
+
+```json
+{
+  "type": "decoration",
+  "color": "#eef2ff",
+  "borderRadius": 12,
+  "border": {
+    "color": "#6366f1",
+    "width": 2
+  },
+  "child": {
+    "type": "padding",
+    "padding": {
+      "all": 16
+    },
+    "child": {
+      "type": "text",
+      "text": "decorated"
+    }
+  }
+}
+```
+
+Shows: `decorated`
+
 ---
 
 ## `diffViewer`  *(advanced · Advanced · v1.4)*
@@ -1946,6 +2231,36 @@ Horizontal separator.
 | `indent` | `number` | no | — | Leading indent. |
 | `endIndent` | `number` | no | — | Trailing indent. |
 
+### Examples
+
+#### `styled`
+
+```json
+{
+  "type": "linear",
+  "direction": "vertical",
+  "children": [
+    {
+      "type": "text",
+      "text": "above"
+    },
+    {
+      "type": "divider",
+      "thickness": 3,
+      "color": "#dc2626",
+      "indent": 24,
+      "endIndent": 24
+    },
+    {
+      "type": "text",
+      "text": "below"
+    }
+  ]
+}
+```
+
+Shows: `above` · `below`
+
 ---
 
 ## `dragTarget`  *(interaction · Core)*
@@ -1964,6 +2279,35 @@ Drop area that accepts dragged data.
 | `onDrop` | `Action` | no | — | Fired on successful drop; `{{event.data}}` is the payload. |
 | `onDragEnter` | `Action` | no | — | Fired when a draggable enters. |
 | `onDragLeave` | `Action` | no | — | Fired when a draggable leaves. |
+
+### Examples
+
+#### `drop_zone`
+
+```json
+{
+  "type": "dragTarget",
+  "builder": {
+    "type": "box",
+    "color": "#f1f5f9",
+    "padding": {
+      "all": 24
+    },
+    "child": {
+      "type": "text",
+      "text": "Drop here"
+    }
+  },
+  "onDrop": {
+    "type": "state",
+    "action": "set",
+    "binding": "dropped",
+    "value": "{{event.data}}"
+  }
+}
+```
+
+Shows: `Drop here`
 
 ---
 
@@ -2067,6 +2411,26 @@ Catches render and build errors thrown by descendants and displays a fallback UI
 | `fallback` | `Widget` | no | — | UI shown when `child` throws. Defaults to a generic error indicator. |
 | `onError` | `Action` | no | — | Fired with `{{event.error}}` / `{{event.stack}}` when the boundary captures an exception. |
 
+### Examples
+
+#### `fallback`
+
+```json
+{
+  "type": "errorBoundary",
+  "child": {
+    "type": "text",
+    "text": "content"
+  },
+  "fallback": {
+    "type": "text",
+    "text": "Something went wrong"
+  }
+}
+```
+
+Shows: `content`
+
 ---
 
 ## `errorRecovery`  *(utility · Core)*
@@ -2085,6 +2449,27 @@ Retry-oriented variant of `errorBoundary`. The `handlers` map may route specific
 | `handlers` | `object` | no | — | Map of error-type → fallback Widget. |
 | `onError` | `Action` | no | — | Fired on capture with `{{event.error}}` / `{{event.stack}}`. |
 | `showDetails` | `boolean` | no | false | Whether to render stack/error detail. |
+
+### Examples
+
+#### `fallback`
+
+```json
+{
+  "type": "errorRecovery",
+  "child": {
+    "type": "text",
+    "text": "content"
+  },
+  "fallback": {
+    "type": "text",
+    "text": "Try again later"
+  },
+  "showDetails": false
+}
+```
+
+Shows: `content`
 
 ---
 
@@ -2256,6 +2641,28 @@ Scales and aligns its child to fit available space.
 | `alignment` | `Alignment` | no | center | Alignment within the fitted bounds. |
 | `child` | `Widget` | yes | — | Child widget. |
 
+### Examples
+
+#### `scale_down`
+
+```json
+{
+  "type": "sizedBox",
+  "width": 120,
+  "height": 40,
+  "child": {
+    "type": "fittedBox",
+    "fit": "scaleDown",
+    "child": {
+      "type": "text",
+      "text": "a long label that scales"
+    }
+  }
+}
+```
+
+Shows: `a long label that scales`
+
 ---
 
 ## `flexible`  *(layout · Core)*
@@ -2273,6 +2680,46 @@ Flex child that may occupy up to its natural size.
 | `flex` | `number` | no | 1 | Flex weight. |
 | `fit` | `string` | no | loose | `"loose"` or `"tight"`. |
 | `child` | `Widget` | yes | — | Child widget. |
+
+### Examples
+
+#### `loose_and_tight`
+
+```json
+{
+  "type": "linear",
+  "direction": "horizontal",
+  "children": [
+    {
+      "type": "flexible",
+      "flex": 1,
+      "child": {
+        "type": "box",
+        "color": "#2563eb",
+        "child": {
+          "type": "text",
+          "text": "flex 1 loose"
+        }
+      }
+    },
+    {
+      "type": "flexible",
+      "flex": 2,
+      "fit": "tight",
+      "child": {
+        "type": "box",
+        "color": "#16a34a",
+        "child": {
+          "type": "text",
+          "text": "flex 2 tight"
+        }
+      }
+    }
+  ]
+}
+```
+
+Shows: `flex 1 loose` · `flex 2 tight`
 
 ---
 
@@ -2338,6 +2785,35 @@ Lightweight flowing layout that places each child along the main axis with fixed
 | `spacing` | `number` | no | 8 | Gap between children in logical pixels. |
 | `alignment` | `string` | no | start | `start`, `center`, `end`. |
 
+### Examples
+
+#### `row`
+
+```json
+{
+  "type": "flow",
+  "direction": "horizontal",
+  "spacing": 8,
+  "alignment": "start",
+  "children": [
+    {
+      "type": "text",
+      "text": "one"
+    },
+    {
+      "type": "text",
+      "text": "two"
+    },
+    {
+      "type": "text",
+      "text": "three"
+    }
+  ]
+}
+```
+
+Shows: `one` · `three`
+
 ---
 
 ## `form`  *(input · Core)*
@@ -2391,6 +2867,33 @@ Sizes the child as a fraction of the parent.
 | `heightFactor` | `number` | no | — | Height fraction in `0.0..1.0`. |
 | `child` | `Widget` | yes | — | Child widget. |
 | `alignment` | `Alignment` | no | — | Where the sized child sits inside the available space. |
+
+### Examples
+
+#### `half_width`
+
+```json
+{
+  "type": "sizedBox",
+  "width": 400,
+  "height": 80,
+  "child": {
+    "type": "fractionallySized",
+    "widthFactor": 0.5,
+    "heightFactor": 1.0,
+    "child": {
+      "type": "box",
+      "color": "#f59e0b",
+      "child": {
+        "type": "text",
+        "text": "half the width"
+      }
+    }
+  }
+}
+```
+
+Shows: `half the width`
 
 ---
 
@@ -3070,6 +3573,36 @@ Material-style touch feedback with ripple effect.
 | `onLongPress` | `Action` | no | — | Long-press handler. |
 | `onDoubleTap` | `Action` | no | — | Fired on a double tap. |
 
+### Examples
+
+#### `tap`
+
+```json
+{
+  "type": "inkWell",
+  "borderRadius": 8,
+  "splashColor": "#93c5fd",
+  "onTap": {
+    "type": "state",
+    "action": "set",
+    "binding": "tapped",
+    "value": true
+  },
+  "child": {
+    "type": "padding",
+    "padding": {
+      "all": 12
+    },
+    "child": {
+      "type": "text",
+      "text": "tap me"
+    }
+  }
+}
+```
+
+Shows: `tap me`
+
 ---
 
 ## `intrinsicHeight`  *(layout · Core)*
@@ -3083,6 +3616,41 @@ Constrains a child to the intrinsic height required by its content.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `child` | `Widget` | yes | — | Child widget. |
+
+### Examples
+
+#### `equal_columns`
+
+```json
+{
+  "type": "intrinsicHeight",
+  "child": {
+    "type": "linear",
+    "direction": "horizontal",
+    "crossAxisAlignment": "stretch",
+    "children": [
+      {
+        "type": "box",
+        "color": "#e0f2fe",
+        "child": {
+          "type": "text",
+          "text": "short"
+        }
+      },
+      {
+        "type": "box",
+        "color": "#fef3c7",
+        "child": {
+          "type": "text",
+          "text": "a longer column\nwith two lines"
+        }
+      }
+    ]
+  }
+}
+```
+
+Shows: `short` · `a longer column`
 
 ---
 
@@ -3099,6 +3667,33 @@ Constrains a child to the intrinsic width required by its content.
 | `stepHeight` | `Dimension` | no | — | Round the intrinsic height up to a multiple of this. |
 | `stepWidth` | `Dimension` | no | — | Round the intrinsic width up to a multiple of this. |
 | `child` | `Widget` | yes | — | Child widget. |
+
+### Examples
+
+#### `buttons_same_width`
+
+```json
+{
+  "type": "intrinsicWidth",
+  "child": {
+    "type": "linear",
+    "direction": "vertical",
+    "crossAxisAlignment": "stretch",
+    "children": [
+      {
+        "type": "button",
+        "label": "OK"
+      },
+      {
+        "type": "button",
+        "label": "Cancel order"
+      }
+    ]
+  }
+}
+```
+
+Shows: `OK` · `Cancel order`
 
 ---
 
@@ -3214,6 +3809,31 @@ Runtime-only responsive container: picks a child by matching the current constra
 | `layouts` | `object` | no | — | Map of breakpoint name → Widget; matched against `breakpoints`. |
 | `default` | `Widget` | no | — | Fallback when no breakpoint matches. Legacy alias: `child`. |
 
+### Examples
+
+#### `breakpoints`
+
+```json
+{
+  "type": "layoutBuilder",
+  "breakpoints": {
+    "medium": 600
+  },
+  "layouts": {
+    "medium": {
+      "type": "text",
+      "text": "medium layout"
+    }
+  },
+  "default": {
+    "type": "text",
+    "text": "default layout"
+  }
+}
+```
+
+Shows: `layout`
+
 ---
 
 ## `lazy`  *(utility · Core · v1.0)*
@@ -3328,6 +3948,28 @@ Limits a child's size only when it would otherwise be unbounded.
 | `maxWidth` | `number` | no | — | Upper bound applied when the parent gives unbounded width. Omitted, no bound is applied — written as a number, so the "infinity" a Flutter implementation uses internally is not a value a document can carry.  |
 | `maxHeight` | `number` | no | — | Upper bound applied when the parent gives unbounded height. Omitted, no bound is applied.  |
 | `child` | `Widget` | yes | — | Bounded child. |
+
+### Examples
+
+#### `capped`
+
+```json
+{
+  "type": "limitedBox",
+  "maxWidth": 200,
+  "maxHeight": 60,
+  "child": {
+    "type": "box",
+    "color": "#e2e8f0",
+    "child": {
+      "type": "text",
+      "text": "at most 200 wide"
+    }
+  }
+}
+```
+
+Shows: `at most 200 wide`
 
 ---
 
@@ -3566,6 +4208,21 @@ Embedded Lottie/JSON animation playback.
 | `backgroundColor` | `Color` | no | — | Legacy alias of `color`. |
 | `width` | `Dimension` | no | — | Measured from real documents (2026-08-04): number, `{value, unit}`, a dimension string or a binding. |
 
+### Examples
+
+#### `network`
+
+```json
+{
+  "type": "lottieAnimation",
+  "src": "https://example.com/anim.json",
+  "width": 120,
+  "height": 120,
+  "loop": true,
+  "autoPlay": true
+}
+```
+
 ---
 
 ## `map`  *(advanced · Advanced · v1.0)*
@@ -3802,6 +4459,29 @@ Responsive widget that inspects the current layout context and picks a child bas
 | `breakpoints` | `object` | no | — | Map of breakpoint name → Widget (e.g., `{ "sm": ..., "md": ... }`). |
 | `defaultChild` | `Widget` | no | — | Rendered when no breakpoint matches. |
 
+### Examples
+
+#### `breakpoint`
+
+```json
+{
+  "type": "mediaQuery",
+  "condition": {
+    "minWidth": 600
+  },
+  "then": {
+    "type": "text",
+    "text": "wide layout"
+  },
+  "else": {
+    "type": "text",
+    "text": "narrow layout"
+  }
+}
+```
+
+Shows: `layout`
+
 ---
 
 ## `menu`  *(navigation · Core · v1.4)*
@@ -4020,6 +4700,45 @@ Specialized input for numeric values. Shared rows per §2.6.0; `value` is `numbe
 | `helperText` | `string` | no | — | Helper text shown below the field. |
 | `hint` | `string` | no | — | Legacy alias of `placeholder`. |
 
+### Examples
+
+#### `bound`
+
+```json
+{
+  "type": "numberField",
+  "label": "Amount",
+  "binding": "amount",
+  "min": 0,
+  "max": 10000,
+  "step": 0.5,
+  "decimalPlaces": 2,
+  "prefix": "$",
+  "thousandSeparator": true
+}
+```
+
+State:
+
+```json
+{"amount": 1250.5}
+```
+
+Shows: `1,250.50`
+
+#### `separator_string`
+
+```json
+{
+  "type": "numberField",
+  "label": "Count",
+  "value": 1234567,
+  "thousandSeparator": " "
+}
+```
+
+Shows: `1 234 567`
+
 ---
 
 ## `numberStepper`  *(input · Core)*
@@ -4044,6 +4763,48 @@ Incremental numeric input with plus/minus buttons. Shared rows per §2.6.0; `val
 | `change` | `Action` | no | — | Legacy alias of `onChange`. |
 | `color` | `Color` | no | — | Colour of the increment / decrement controls. |
 
+### Examples
+
+#### `bound`
+
+```json
+{
+  "type": "numberStepper",
+  "label": "Seats",
+  "binding": "seats",
+  "min": 1,
+  "max": 8,
+  "step": 1
+}
+```
+
+State:
+
+```json
+{"seats": 2}
+```
+
+Shows: `Seats` · `2`
+
+#### `starts_at_min`
+
+```json
+{
+  "type": "numberStepper",
+  "label": "Guests",
+  "binding": "guests",
+  "min": 1
+}
+```
+
+State:
+
+```json
+{}
+```
+
+Shows: `1`
+
 ---
 
 ## `offlineFallback`  *(utility · Core)*
@@ -4063,6 +4824,35 @@ Swaps between an online widget and an offline fallback based on connectivity tra
 | `showRetry` | `boolean` | no | true | Whether to show a retry affordance. |
 | `onRetry` | `Action` | no | — | Fired when the user taps retry. |
 | `isOnline` | `boolean \| binding` | no | — | Explicit connectivity override. |
+
+### Examples
+
+#### `online`
+
+```json
+{
+  "type": "offlineFallback",
+  "isOnline": "{{online}}",
+  "online": {
+    "type": "text",
+    "text": "Live data"
+  },
+  "offline": {
+    "type": "text",
+    "text": "You are offline"
+  },
+  "message": "No connection",
+  "showRetry": true
+}
+```
+
+State:
+
+```json
+{"online": true}
+```
+
+Shows: `Live data`
 
 ---
 
@@ -4322,6 +5112,22 @@ Presents a prompt for one or more client capabilities (e.g., clipboard, filesyst
 | `onAllow` | `Action` | no | — | Fired when the user grants (all / partial per `allowPartial`). |
 | `onDeny` | `Action` | no | — | Fired when the user denies. |
 
+### Examples
+
+#### `inline`
+
+```json
+{
+  "type": "permissionPrompt",
+  "permissionType": "camera",
+  "style": "inline",
+  "title": "Camera access",
+  "description": "Needed to scan a code."
+}
+```
+
+Shows: `Camera access`
+
 ---
 
 ## `placeholder`  *(display · Core)*
@@ -4341,6 +5147,29 @@ Empty placeholder widget with optional dimensions and color.
 | `color` | `Color` | no | — | Fill color. |
 | `strokeWidth` | `number` | no | — | Line stroke width. |
 | `child` | `Widget` | no | — | Optional child. |
+
+### Examples
+
+#### `with_child`
+
+```json
+{
+  "type": "placeholder",
+  "fallbackWidth": 240,
+  "fallbackHeight": 80,
+  "color": "#9ca3af",
+  "strokeWidth": 2,
+  "child": {
+    "type": "center",
+    "child": {
+      "type": "text",
+      "text": "placeholder child"
+    }
+  }
+}
+```
+
+Shows: `placeholder child`
 
 ---
 
@@ -4467,6 +5296,49 @@ Positions a child within a `stack` using offsets.
 | `top` | `Dimension` | no | — | Distance from the parent stack's top edge. |
 | `width` | `Dimension` | no | — | Measured from real documents (2026-08-04): number, `{value, unit}`, a dimension string or a binding. |
 
+### Examples
+
+#### `corners`
+
+```json
+{
+  "type": "sizedBox",
+  "width": 320,
+  "height": 160,
+  "child": {
+    "type": "stack",
+    "children": [
+      {
+        "type": "box",
+        "color": "#e5e7eb",
+        "width": 320,
+        "height": 160
+      },
+      {
+        "type": "positioned",
+        "top": 12,
+        "left": 12,
+        "child": {
+          "type": "text",
+          "text": "top-left"
+        }
+      },
+      {
+        "type": "positioned",
+        "bottom": 12,
+        "right": 12,
+        "child": {
+          "type": "text",
+          "text": "bottom-right"
+        }
+      }
+    ]
+  }
+}
+```
+
+Shows: `top-left` · `bottom-right`
+
 ---
 
 ## `progressBar`  *(display · Core)*
@@ -4559,6 +5431,51 @@ Single radio button. The group's selected value is bound via `groupValue` (or th
 | `change` | `Action` | no | — | Legacy alias of `onChange`. |
 | `fillColor` | `Color` | no | — | Area fill color. |
 
+### Examples
+
+#### `group_value`
+
+```json
+{
+  "type": "linear",
+  "direction": "vertical",
+  "children": [
+    {
+      "type": "radio",
+      "value": "s",
+      "groupValue": "{{size}}",
+      "label": "Small",
+      "onChange": {
+        "type": "state",
+        "action": "set",
+        "binding": "size",
+        "value": "s"
+      }
+    },
+    {
+      "type": "radio",
+      "value": "m",
+      "groupValue": "{{size}}",
+      "label": "Medium",
+      "onChange": {
+        "type": "state",
+        "action": "set",
+        "binding": "size",
+        "value": "m"
+      }
+    }
+  ]
+}
+```
+
+State:
+
+```json
+{"size": "m"}
+```
+
+Shows: `Small` · `Medium`
+
 ---
 
 ## `radioGroup`  *(input · Core)*
@@ -4621,6 +5538,26 @@ Range selection with two thumbs. Shared rows per §2.6.0; `value` is an object `
 | `divisions` | `number` | no | — | Number of discrete steps. |
 | `change` | `Action` | no | — | Legacy alias of `onChange`. |
 
+### Examples
+
+#### `bound`
+
+```json
+{
+  "type": "rangeSlider",
+  "binding": "price",
+  "min": 0,
+  "max": 100,
+  "divisions": 20
+}
+```
+
+State:
+
+```json
+{"price": {"start": 20, "end": 60}}
+```
+
 ---
 
 ## `rating`  *(input · Core)*
@@ -4645,6 +5582,25 @@ Discrete rating control (e.g., star rating). Shared rows per §2.6.0; `value` is
 | `icon` | `IconRef` | no | star | Icon for each unit. Any `IconRef` form. |
 | `color` | `Color` | no | — | Icon color. |
 | `change` | `Action` | no | — | Legacy alias of `onChange`. |
+
+### Examples
+
+#### `bound`
+
+```json
+{
+  "type": "rating",
+  "binding": "stars",
+  "max": 5,
+  "color": "#f59e0b"
+}
+```
+
+State:
+
+```json
+{"stars": 3}
+```
 
 ---
 
@@ -4954,6 +5910,74 @@ The runtime MUST provide a shared scroll controller to both the scroll bar and i
 | `child` | `Widget` | no | — | Scrollable child. Required when `children` is omitted. |
 | `children` | `array<Widget>` | no | — | Multiple widgets; runtime wraps them in a linear column. Mutually exclusive with `child`. |
 
+### Examples
+
+#### `always_visible`
+
+```json
+{
+  "type": "sizedBox",
+  "height": 120,
+  "child": {
+    "type": "scrollBar",
+    "thumbVisibility": true,
+    "thickness": 6,
+    "radius": 3,
+    "child": {
+      "type": "singleChildScrollView",
+      "child": {
+        "type": "linear",
+        "direction": "vertical",
+        "children": [
+          {
+            "type": "text",
+            "text": "line 1"
+          },
+          {
+            "type": "text",
+            "text": "line 2"
+          },
+          {
+            "type": "text",
+            "text": "line 3"
+          },
+          {
+            "type": "text",
+            "text": "line 4"
+          },
+          {
+            "type": "text",
+            "text": "line 5"
+          },
+          {
+            "type": "text",
+            "text": "line 6"
+          },
+          {
+            "type": "text",
+            "text": "line 7"
+          },
+          {
+            "type": "text",
+            "text": "line 8"
+          },
+          {
+            "type": "text",
+            "text": "line 9"
+          },
+          {
+            "type": "text",
+            "text": "line 10"
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
+Shows: `line 1`
+
 ---
 
 ## `scrollView`  *(scroll · Core)*
@@ -5183,6 +6207,33 @@ Dialog presenting a list of options.
 | `onClose` | `Action` | no | — | Fired when the dialog is dismissed without an option being selected. |
 | `backgroundColor` | `Color` | no | — | Legacy alias of `color`. |
 | `elevation` | `Dimension` | no | — | Shadow depth of the dialog surface. |
+
+### Examples
+
+#### `options`
+
+```json
+{
+  "type": "simpleDialog",
+  "title": "Choose a plan",
+  "options": [
+    {
+      "label": "Basic",
+      "value": "basic"
+    },
+    {
+      "label": "Pro",
+      "value": "pro"
+    }
+  ],
+  "onSelect": {
+    "type": "state",
+    "action": "set",
+    "binding": "plan",
+    "value": "{{event.value}}"
+  }
+}
+```
 
 ---
 
@@ -5952,6 +7003,28 @@ Time input. Shared rows per §2.6.0; `value` is a time string (e.g., `"14:30"`).
 | `use24HourFormat` | `boolean` | no | false | 24-hour clock. The default follows what this field has drawn since it shipped; `timePicker` defaults the other way, and unifying them would change every screen that never set the property.  |
 | `mode` | `string` | no | spinner | `spinner`, `input`, `dial`. |
 
+### Examples
+
+#### `bound`
+
+```json
+{
+  "type": "timeField",
+  "label": "Opens at",
+  "binding": "opens",
+  "use24HourFormat": true,
+  "mode": "input"
+}
+```
+
+State:
+
+```json
+{"opens": "09:30"}
+```
+
+Shows: `Opens at` · `09:30`
+
 ---
 
 ## `timePicker`  *(input · Core)*
@@ -5975,6 +7048,27 @@ Standalone time picker surface. Shared rows per §2.6.0; `value` is a time strin
 | `icon` | `IconRef` | no | — | Icon shown. Any `IconRef` form. |
 | `timeFormat` | `string` | no | — | Display pattern for the time portion. Display only. |
 | `variant` | `string` | no | — | `elevated`, `filled`, `outlined`, `text`, `icon`. |
+
+### Examples
+
+#### `bound`
+
+```json
+{
+  "type": "timePicker",
+  "label": "Time",
+  "binding": "at",
+  "use24HourFormat": true
+}
+```
+
+State:
+
+```json
+{"at": "14:00"}
+```
+
+Shows: `Time` · `14:00`
 
 ---
 
@@ -6206,6 +7300,26 @@ Instantiates a named template (see §9.6).
 | `params` | `object` | no | — | Parameter values; merged with the template's declared defaults. |
 | `slots` | `object` | no | — | Widget subtrees keyed by slot name. |
 
+### Examples
+
+#### `template`
+
+```json
+{
+  "type": "use",
+  "template": "card",
+  "params": {
+    "title": "User"
+  },
+  "slots": {
+    "body": {
+      "type": "text",
+      "text": "Hello"
+    }
+  }
+}
+```
+
 ---
 
 ## `verticalDivider`  *(display · Core)*
@@ -6223,6 +7337,39 @@ Vertical separator, typically used in horizontal layouts.
 | `color` | `Color` | no | — | Line color. |
 | `indent` | `number` | no | — | Top indent. |
 | `endIndent` | `number` | no | — | Bottom indent. |
+
+### Examples
+
+#### `styled`
+
+```json
+{
+  "type": "sizedBox",
+  "height": 40,
+  "child": {
+    "type": "linear",
+    "direction": "horizontal",
+    "children": [
+      {
+        "type": "text",
+        "text": "left"
+      },
+      {
+        "type": "verticalDivider",
+        "width": 24,
+        "thickness": 2,
+        "color": "#2563eb"
+      },
+      {
+        "type": "text",
+        "text": "right"
+      }
+    ]
+  }
+}
+```
+
+Shows: `left` · `right`
 
 ---
 
@@ -6252,6 +7399,20 @@ and still reach its own server.
 | `loading` | `Widget` | no | — | Rendered while the source resolves. Absent = a generic progress indicator. |
 | `onError` | `Action` | no | — | Fired with `{{event.error}}` when resolution fails. Failure is scoped to this view — sibling views and the embedding page continue to render (§2.13.1). |
 | `theme` | `string` | no | inherit | `inherit` (default) renders the embedded definition under the embedder's theme so a composed screen looks like one product. `own` honours the embedded definition's own theme — appropriate when embedding a full third-party application rather than a summary tile.  |
+
+### Examples
+
+#### `inline_source`
+
+```json
+{
+  "type": "view",
+  "source": {
+    "type": "text",
+    "text": "inline view"
+  }
+}
+```
 
 ---
 
@@ -6417,4 +7578,86 @@ Flow layout that wraps children to the next line when they exceed available widt
 | `children` | `array<Widget>` | yes | — | Children to wrap. |
 | `crossAxisAlignment` | `string` | no | — | Legacy alias of `alignment`. |
 | `textDirection` | `string` | no | — | Resolution direction for `start`/`end` alignment. |
+
+### Examples
+
+#### `chips`
+
+```json
+{
+  "type": "wrap",
+  "spacing": 8,
+  "runSpacing": 8,
+  "children": [
+    {
+      "type": "box",
+      "color": "#7c3aed",
+      "padding": {
+        "all": 8
+      },
+      "child": {
+        "type": "text",
+        "text": "item 1"
+      }
+    },
+    {
+      "type": "box",
+      "color": "#7c3aed",
+      "padding": {
+        "all": 8
+      },
+      "child": {
+        "type": "text",
+        "text": "item 2"
+      }
+    },
+    {
+      "type": "box",
+      "color": "#7c3aed",
+      "padding": {
+        "all": 8
+      },
+      "child": {
+        "type": "text",
+        "text": "item 3"
+      }
+    },
+    {
+      "type": "box",
+      "color": "#7c3aed",
+      "padding": {
+        "all": 8
+      },
+      "child": {
+        "type": "text",
+        "text": "item 4"
+      }
+    },
+    {
+      "type": "box",
+      "color": "#7c3aed",
+      "padding": {
+        "all": 8
+      },
+      "child": {
+        "type": "text",
+        "text": "item 5"
+      }
+    },
+    {
+      "type": "box",
+      "color": "#7c3aed",
+      "padding": {
+        "all": 8
+      },
+      "child": {
+        "type": "text",
+        "text": "item 6"
+      }
+    }
+  ]
+}
+```
+
+Shows: `item 1` · `item 6`
 

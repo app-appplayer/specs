@@ -30,3 +30,16 @@ properties:
     enum: [elevated, filled, outlined, text, icon]
     description: "`elevated`, `filled`, `outlined`, `text`, `icon`."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: bound
+    dsl: |
+      {
+        "type": "timePicker",
+        "label": "Time",
+        "binding": "at",
+        "use24HourFormat": true
+      }
+    state: |
+      {"at": "14:00"}
+    shows: ["Time", "14:00"]

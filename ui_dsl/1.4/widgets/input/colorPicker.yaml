@@ -29,3 +29,17 @@ properties:
     default: false
     description: "Show recent colors."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: bound
+    dsl: |
+      {
+        "type": "colorPicker",
+        "label": "Accent",
+        "binding": "accent",
+        "pickerType": "palette",
+        "showLabel": true
+      }
+    state: |
+      {"accent": "#2563eb"}
+    shows: ["Accent"]

@@ -30,3 +30,17 @@ properties:
     enum: [elevated, filled, outlined, text, icon]
     description: "`elevated`, `filled`, `outlined`, `text`, `icon`."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: bound
+    dsl: |
+      {
+        "type": "datePicker",
+        "label": "Day",
+        "binding": "day",
+        "firstDate": "2026-01-01",
+        "lastDate": "2027-12-31"
+      }
+    state: |
+      {"day": "2026-12-01"}
+    shows: ["Day", "2026-12-01"]

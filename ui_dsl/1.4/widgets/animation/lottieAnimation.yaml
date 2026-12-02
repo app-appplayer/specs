@@ -36,3 +36,15 @@ properties:
     type: Dimension
     description: "Measured from real documents (2026-08-04): number, `{value, unit}`, a dimension string or a binding."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: network
+    dsl: |
+      {
+        "type": "lottieAnimation",
+        "src": "https://example.com/anim.json",
+        "width": 120,
+        "height": 120,
+        "loop": true,
+        "autoPlay": true
+      }

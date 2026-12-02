@@ -22,3 +22,28 @@ properties:
     default: "start"
     description: "`start`, `center`, `end`."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: row
+    dsl: |
+      {
+        "type": "flow",
+        "direction": "horizontal",
+        "spacing": 8,
+        "alignment": "start",
+        "children": [
+          {
+            "type": "text",
+            "text": "one"
+          },
+          {
+            "type": "text",
+            "text": "two"
+          },
+          {
+            "type": "text",
+            "text": "three"
+          }
+        ]
+      }
+    shows: ["one", "three"]

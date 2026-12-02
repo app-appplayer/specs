@@ -35,3 +35,27 @@ properties:
     type: Dimension
     description: "Shadow depth of the dialog surface."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: options
+    dsl: |
+      {
+        "type": "simpleDialog",
+        "title": "Choose a plan",
+        "options": [
+          {
+            "label": "Basic",
+            "value": "basic"
+          },
+          {
+            "label": "Pro",
+            "value": "pro"
+          }
+        ],
+        "onSelect": {
+          "type": "state",
+          "action": "set",
+          "binding": "plan",
+          "value": "{{event.value}}"
+        }
+      }

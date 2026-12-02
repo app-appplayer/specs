@@ -21,3 +21,21 @@ properties:
     required: true
     description: "Child widget."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: scale_down
+    dsl: |
+      {
+        "type": "sizedBox",
+        "width": 120,
+        "height": 40,
+        "child": {
+          "type": "fittedBox",
+          "fit": "scaleDown",
+          "child": {
+            "type": "text",
+            "text": "a long label that scales"
+          }
+        }
+      }
+    shows: ["a long label that scales"]

@@ -42,3 +42,20 @@ properties:
     type: "object"
     description: "`{ label, hint, role, live }` — mirrors §13."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: live_region
+    dsl: |
+      {
+        "type": "accessibleWrapper",
+        "liveRegion": "polite",
+        "announceOnChange": true,
+        "watchPath": "status",
+        "child": {
+          "type": "text",
+          "text": "Status: {{status}}"
+        }
+      }
+    state: |
+      {"status": "ready"}
+    shows: ["Status: ready"]

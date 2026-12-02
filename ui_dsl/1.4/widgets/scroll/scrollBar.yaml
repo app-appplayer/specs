@@ -25,3 +25,67 @@ properties:
     type: "array<Widget>"
     description: "Multiple widgets; runtime wraps them in a linear column. Mutually exclusive with `child`."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: always_visible
+    dsl: |
+      {
+        "type": "sizedBox",
+        "height": 120,
+        "child": {
+          "type": "scrollBar",
+          "thumbVisibility": true,
+          "thickness": 6,
+          "radius": 3,
+          "child": {
+            "type": "singleChildScrollView",
+            "child": {
+              "type": "linear",
+              "direction": "vertical",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "line 1"
+                },
+                {
+                  "type": "text",
+                  "text": "line 2"
+                },
+                {
+                  "type": "text",
+                  "text": "line 3"
+                },
+                {
+                  "type": "text",
+                  "text": "line 4"
+                },
+                {
+                  "type": "text",
+                  "text": "line 5"
+                },
+                {
+                  "type": "text",
+                  "text": "line 6"
+                },
+                {
+                  "type": "text",
+                  "text": "line 7"
+                },
+                {
+                  "type": "text",
+                  "text": "line 8"
+                },
+                {
+                  "type": "text",
+                  "text": "line 9"
+                },
+                {
+                  "type": "text",
+                  "text": "line 10"
+                }
+              ]
+            }
+          }
+        }
+      }
+    shows: ["line 1"]

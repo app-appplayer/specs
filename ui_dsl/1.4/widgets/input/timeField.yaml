@@ -27,3 +27,17 @@ properties:
     default: "spinner"
     description: "`spinner`, `input`, `dial`."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: bound
+    dsl: |
+      {
+        "type": "timeField",
+        "label": "Opens at",
+        "binding": "opens",
+        "use24HourFormat": true,
+        "mode": "input"
+      }
+    state: |
+      {"opens": "09:30"}
+    shows: ["Opens at", "09:30"]

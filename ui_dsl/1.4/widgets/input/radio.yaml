@@ -40,3 +40,40 @@ properties:
     type: Color
     description: "Area fill color."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: group_value
+    dsl: |
+      {
+        "type": "linear",
+        "direction": "vertical",
+        "children": [
+          {
+            "type": "radio",
+            "value": "s",
+            "groupValue": "{{size}}",
+            "label": "Small",
+            "onChange": {
+              "type": "state",
+              "action": "set",
+              "binding": "size",
+              "value": "s"
+            }
+          },
+          {
+            "type": "radio",
+            "value": "m",
+            "groupValue": "{{size}}",
+            "label": "Medium",
+            "onChange": {
+              "type": "state",
+              "action": "set",
+              "binding": "size",
+              "value": "m"
+            }
+          }
+        ]
+      }
+    state: |
+      {"size": "m"}
+    shows: ["Small", "Medium"]

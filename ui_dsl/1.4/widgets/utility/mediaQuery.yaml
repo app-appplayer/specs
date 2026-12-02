@@ -20,3 +20,22 @@ properties:
     type: "Widget"
     description: "Rendered when no breakpoint matches."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: breakpoint
+    dsl: |
+      {
+        "type": "mediaQuery",
+        "condition": {
+          "minWidth": 600
+        },
+        "then": {
+          "type": "text",
+          "text": "wide layout"
+        },
+        "else": {
+          "type": "text",
+          "text": "narrow layout"
+        }
+      }
+    shows: ["layout"]

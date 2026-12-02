@@ -15,3 +15,26 @@ properties:
     required: true
     description: "Child widget."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: buttons_same_width
+    dsl: |
+      {
+        "type": "intrinsicWidth",
+        "child": {
+          "type": "linear",
+          "direction": "vertical",
+          "crossAxisAlignment": "stretch",
+          "children": [
+            {
+              "type": "button",
+              "label": "OK"
+            },
+            {
+              "type": "button",
+              "label": "Cancel order"
+            }
+          ]
+        }
+      }
+    shows: ["OK", "Cancel order"]

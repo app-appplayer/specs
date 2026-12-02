@@ -51,3 +51,30 @@ properties:
     type: "string"
     description: "Legacy alias of `placeholder`."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: bound
+    dsl: |
+      {
+        "type": "numberField",
+        "label": "Amount",
+        "binding": "amount",
+        "min": 0,
+        "max": 10000,
+        "step": 0.5,
+        "decimalPlaces": 2,
+        "prefix": "$",
+        "thousandSeparator": true
+      }
+    state: |
+      {"amount": 1250.5}
+    shows: ["1,250.50"]
+  - name: separator_string
+    dsl: |
+      {
+        "type": "numberField",
+        "label": "Count",
+        "value": 1234567,
+        "thousandSeparator": " "
+      }
+    shows: ["1 234 567"]

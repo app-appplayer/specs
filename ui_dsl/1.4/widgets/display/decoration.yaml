@@ -50,3 +50,27 @@ properties:
     type: "array<Widget>"
     description: Multiple widgets; runtime wraps them in a linear column.
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: rounded
+    dsl: |
+      {
+        "type": "decoration",
+        "color": "#eef2ff",
+        "borderRadius": 12,
+        "border": {
+          "color": "#6366f1",
+          "width": 2
+        },
+        "child": {
+          "type": "padding",
+          "padding": {
+            "all": 16
+          },
+          "child": {
+            "type": "text",
+            "text": "decorated"
+          }
+        }
+      }
+    shows: ["decorated"]

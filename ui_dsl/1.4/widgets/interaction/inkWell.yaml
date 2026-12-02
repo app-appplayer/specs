@@ -69,3 +69,29 @@ properties:
     type: Action
     description: "Fired on a double tap."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: tap
+    dsl: |
+      {
+        "type": "inkWell",
+        "borderRadius": 8,
+        "splashColor": "#93c5fd",
+        "onTap": {
+          "type": "state",
+          "action": "set",
+          "binding": "tapped",
+          "value": true
+        },
+        "child": {
+          "type": "padding",
+          "padding": {
+            "all": 12
+          },
+          "child": {
+            "type": "text",
+            "text": "tap me"
+          }
+        }
+      }
+    shows: ["tap me"]

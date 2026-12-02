@@ -31,3 +31,15 @@ properties:
     type: Action
     description: "Legacy alias of `onChange`."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: bound
+    dsl: |
+      {
+        "type": "rating",
+        "binding": "stars",
+        "max": 5,
+        "color": "#f59e0b"
+      }
+    state: |
+      {"stars": 3}

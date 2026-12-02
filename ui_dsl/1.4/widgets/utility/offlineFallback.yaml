@@ -27,3 +27,24 @@ properties:
     type: "boolean | binding"
     description: "Explicit connectivity override."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: online
+    dsl: |
+      {
+        "type": "offlineFallback",
+        "isOnline": "{{online}}",
+        "online": {
+          "type": "text",
+          "text": "Live data"
+        },
+        "offline": {
+          "type": "text",
+          "text": "You are offline"
+        },
+        "message": "No connection",
+        "showRetry": true
+      }
+    state: |
+      {"online": true}
+    shows: ["Live data"]

@@ -18,3 +18,26 @@ properties:
     type: Alignment
     description: "Where the sized child sits inside the available space."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: half_width
+    dsl: |
+      {
+        "type": "sizedBox",
+        "width": 400,
+        "height": 80,
+        "child": {
+          "type": "fractionallySized",
+          "widthFactor": 0.5,
+          "heightFactor": 1.0,
+          "child": {
+            "type": "box",
+            "color": "#f59e0b",
+            "child": {
+              "type": "text",
+              "text": "half the width"
+            }
+          }
+        }
+      }
+    shows: ["half the width"]

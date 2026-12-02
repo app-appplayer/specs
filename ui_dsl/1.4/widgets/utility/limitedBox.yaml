@@ -20,3 +20,21 @@ properties:
     required: true
     description: "Bounded child."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: capped
+    dsl: |
+      {
+        "type": "limitedBox",
+        "maxWidth": 200,
+        "maxHeight": 60,
+        "child": {
+          "type": "box",
+          "color": "#e2e8f0",
+          "child": {
+            "type": "text",
+            "text": "at most 200 wide"
+          }
+        }
+      }
+    shows: ["at most 200 wide"]

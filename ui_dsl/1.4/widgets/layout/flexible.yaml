@@ -19,3 +19,39 @@ properties:
     required: true
     description: "Child widget."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: loose_and_tight
+    dsl: |
+      {
+        "type": "linear",
+        "direction": "horizontal",
+        "children": [
+          {
+            "type": "flexible",
+            "flex": 1,
+            "child": {
+              "type": "box",
+              "color": "#2563eb",
+              "child": {
+                "type": "text",
+                "text": "flex 1 loose"
+              }
+            }
+          },
+          {
+            "type": "flexible",
+            "flex": 2,
+            "fit": "tight",
+            "child": {
+              "type": "box",
+              "color": "#16a34a",
+              "child": {
+                "type": "text",
+                "text": "flex 2 tight"
+              }
+            }
+          }
+        ]
+      }
+    shows: ["flex 1 loose", "flex 2 tight"]

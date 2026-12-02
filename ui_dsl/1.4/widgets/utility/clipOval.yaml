@@ -12,3 +12,24 @@ properties:
     required: true
     description: "Clipped child."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: avatar
+    dsl: |
+      {
+        "type": "clipOval",
+        "child": {
+          "type": "box",
+          "color": "#f97316",
+          "width": 64,
+          "height": 64,
+          "child": {
+            "type": "center",
+            "child": {
+              "type": "text",
+              "text": "JS"
+            }
+          }
+        }
+      }
+    shows: ["JS"]

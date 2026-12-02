@@ -18,3 +18,23 @@ properties:
     required: true
     description: "Clipped child."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: rounded
+    dsl: |
+      {
+        "type": "clipRRect",
+        "borderRadius": 16,
+        "child": {
+          "type": "box",
+          "color": "#10b981",
+          "padding": {
+            "all": 16
+          },
+          "child": {
+            "type": "text",
+            "text": "rounded"
+          }
+        }
+      }
+    shows: ["rounded"]

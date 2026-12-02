@@ -29,3 +29,18 @@ properties:
     type: "string"
     description: "Locale identifier."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: bound
+    dsl: |
+      {
+        "type": "dateField",
+        "label": "Due date",
+        "binding": "due",
+        "firstDate": "2026-01-01",
+        "lastDate": "2027-12-31",
+        "mode": "both"
+      }
+    state: |
+      {"due": "2026-12-24"}
+    shows: ["Due date", "2026-12-24"]

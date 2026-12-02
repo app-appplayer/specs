@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Every widget ships an example, with the state it is drawn with (widgets/README.md · §6.13.2)
+
+The 44 widget yamls without an example now carry one that exercises their
+properties. An example may give `state` (the page's initial state) and
+`shows` (text a runtime MUST put on screen when it draws the example with
+that state); input widgets bind their value through `state`. §6.13.2: a
+widget whose behaviour the host does not supply keeps its declared
+`width` / `height` as empty space.
+
 ### `numberField.thousandSeparator` · `numberStepper` start value (§2.6.12 · §2.6.21)
 
 `thousandSeparator` is `string | boolean`: a string is the separator, `true`

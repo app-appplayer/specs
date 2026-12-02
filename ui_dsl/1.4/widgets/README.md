@@ -157,6 +157,23 @@ examples:
 
 Positive examples (no `expect` field) MUST pass schema validation and runtime render tests. Negative examples MUST fail schema validation with the specified `error_path` (JSON Pointer into the validator output).
 
+A positive example MAY carry the state it is drawn with and what it must show:
+
+```yaml
+examples:
+  - name: bound
+    dsl: |
+      { "type": "numberStepper", "binding": "seats", "min": 1 }
+    state: |
+      { "seats": 2 }
+    shows: ["2"]
+```
+
+- `state` — JSON object, the page's initial state for this example. Without it a runtime test seeds each bound path with sample rows.
+- `shows` — strings a runtime MUST put on screen as visible text when the example is drawn with `state`. Each entry is matched as a substring of some visible text.
+
+Every widget yaml carries at least one positive example. An example exercises the widget's own properties, and an input widget's example binds its value through `state`.
+
 ## Shared contracts
 
 Some contracts span multiple widgets (e.g., §2.6.0 input widget binding). Declare them once in `_common.yaml` and reference via `include`:

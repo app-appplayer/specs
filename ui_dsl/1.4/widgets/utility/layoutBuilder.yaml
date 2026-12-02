@@ -14,3 +14,24 @@ properties:
     type: "Widget"
     description: "Fallback when no breakpoint matches. Legacy alias: `child`."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: breakpoints
+    dsl: |
+      {
+        "type": "layoutBuilder",
+        "breakpoints": {
+          "medium": 600
+        },
+        "layouts": {
+          "medium": {
+            "type": "text",
+            "text": "medium layout"
+          }
+        },
+        "default": {
+          "type": "text",
+          "text": "default layout"
+        }
+      }
+    shows: ["layout"]

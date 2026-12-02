@@ -40,3 +40,81 @@ properties:
     type: "string"
     description: "Resolution direction for `start`/`end` alignment."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: chips
+    dsl: |
+      {
+        "type": "wrap",
+        "spacing": 8,
+        "runSpacing": 8,
+        "children": [
+          {
+            "type": "box",
+            "color": "#7c3aed",
+            "padding": {
+              "all": 8
+            },
+            "child": {
+              "type": "text",
+              "text": "item 1"
+            }
+          },
+          {
+            "type": "box",
+            "color": "#7c3aed",
+            "padding": {
+              "all": 8
+            },
+            "child": {
+              "type": "text",
+              "text": "item 2"
+            }
+          },
+          {
+            "type": "box",
+            "color": "#7c3aed",
+            "padding": {
+              "all": 8
+            },
+            "child": {
+              "type": "text",
+              "text": "item 3"
+            }
+          },
+          {
+            "type": "box",
+            "color": "#7c3aed",
+            "padding": {
+              "all": 8
+            },
+            "child": {
+              "type": "text",
+              "text": "item 4"
+            }
+          },
+          {
+            "type": "box",
+            "color": "#7c3aed",
+            "padding": {
+              "all": 8
+            },
+            "child": {
+              "type": "text",
+              "text": "item 5"
+            }
+          },
+          {
+            "type": "box",
+            "color": "#7c3aed",
+            "padding": {
+              "all": 8
+            },
+            "child": {
+              "type": "text",
+              "text": "item 6"
+            }
+          }
+        ]
+      }
+    shows: ["item 1", "item 6"]

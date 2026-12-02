@@ -29,3 +29,42 @@ properties:
     type: Dimension
     description: "Measured from real documents (2026-08-04): number, `{value, unit}`, a dimension string or a binding."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: corners
+    dsl: |
+      {
+        "type": "sizedBox",
+        "width": 320,
+        "height": 160,
+        "child": {
+          "type": "stack",
+          "children": [
+            {
+              "type": "box",
+              "color": "#e5e7eb",
+              "width": 320,
+              "height": 160
+            },
+            {
+              "type": "positioned",
+              "top": 12,
+              "left": 12,
+              "child": {
+                "type": "text",
+                "text": "top-left"
+              }
+            },
+            {
+              "type": "positioned",
+              "bottom": 12,
+              "right": 12,
+              "child": {
+                "type": "text",
+                "text": "bottom-right"
+              }
+            }
+          ]
+        }
+      }
+    shows: ["top-left", "bottom-right"]

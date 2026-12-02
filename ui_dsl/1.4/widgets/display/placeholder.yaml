@@ -21,3 +21,22 @@ properties:
     type: "Widget"
     description: "Optional child."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: with_child
+    dsl: |
+      {
+        "type": "placeholder",
+        "fallbackWidth": 240,
+        "fallbackHeight": 80,
+        "color": "#9ca3af",
+        "strokeWidth": 2,
+        "child": {
+          "type": "center",
+          "child": {
+            "type": "text",
+            "text": "placeholder child"
+          }
+        }
+      }
+    shows: ["placeholder child"]

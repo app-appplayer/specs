@@ -24,3 +24,29 @@ properties:
     type: "number"
     description: "Trailing indent."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: styled
+    dsl: |
+      {
+        "type": "linear",
+        "direction": "vertical",
+        "children": [
+          {
+            "type": "text",
+            "text": "above"
+          },
+          {
+            "type": "divider",
+            "thickness": 3,
+            "color": "#dc2626",
+            "indent": 24,
+            "endIndent": 24
+          },
+          {
+            "type": "text",
+            "text": "below"
+          }
+        ]
+      }
+    shows: ["above", "below"]

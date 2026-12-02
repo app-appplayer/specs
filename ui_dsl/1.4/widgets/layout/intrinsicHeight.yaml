@@ -9,3 +9,34 @@ properties:
     required: true
     description: "Child widget."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: equal_columns
+    dsl: |
+      {
+        "type": "intrinsicHeight",
+        "child": {
+          "type": "linear",
+          "direction": "horizontal",
+          "crossAxisAlignment": "stretch",
+          "children": [
+            {
+              "type": "box",
+              "color": "#e0f2fe",
+              "child": {
+                "type": "text",
+                "text": "short"
+              }
+            },
+            {
+              "type": "box",
+              "color": "#fef3c7",
+              "child": {
+                "type": "text",
+                "text": "a longer column\nwith two lines"
+              }
+            }
+          ]
+        }
+      }
+    shows: ["short", "a longer column"]

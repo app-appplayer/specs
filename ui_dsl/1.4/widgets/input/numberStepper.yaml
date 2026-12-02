@@ -28,3 +28,29 @@ properties:
     type: Color
     description: "Colour of the increment / decrement controls."
 # examples migrated verbatim from prose JSON fences.
+
+examples:
+  - name: bound
+    dsl: |
+      {
+        "type": "numberStepper",
+        "label": "Seats",
+        "binding": "seats",
+        "min": 1,
+        "max": 8,
+        "step": 1
+      }
+    state: |
+      {"seats": 2}
+    shows: ["Seats", "2"]
+  - name: starts_at_min
+    dsl: |
+      {
+        "type": "numberStepper",
+        "label": "Guests",
+        "binding": "guests",
+        "min": 1
+      }
+    state: |
+      {}
+    shows: ["1"]
