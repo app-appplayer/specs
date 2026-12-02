@@ -10703,10 +10703,10 @@
           ]
         },
         "value": {
-          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
           "anyOf": [
             {
-              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
               "anyOf": [
                 {
                   "type": "string"
@@ -10792,7 +10792,7 @@
               },
               "minProperties": 1,
               "additionalProperties": {
-                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
                 "anyOf": [
                   {
                     "type": "string"
@@ -11034,10 +11034,10 @@
           ]
         },
         "value": {
-          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
           "anyOf": [
             {
-              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
               "anyOf": [
                 {
                   "type": "string"
@@ -11123,7 +11123,7 @@
               },
               "minProperties": 1,
               "additionalProperties": {
-                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
                 "anyOf": [
                   {
                     "type": "string"
@@ -12976,10 +12976,10 @@
           ]
         },
         "value": {
-          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
           "anyOf": [
             {
-              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
               "anyOf": [
                 {
                   "type": "string"
@@ -13065,7 +13065,7 @@
               },
               "minProperties": 1,
               "additionalProperties": {
-                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
                 "anyOf": [
                   {
                     "type": "string"
@@ -13388,10 +13388,10 @@
           ]
         },
         "value": {
-          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
           "anyOf": [
             {
-              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
               "anyOf": [
                 {
                   "type": "string"
@@ -13477,7 +13477,7 @@
               },
               "minProperties": 1,
               "additionalProperties": {
-                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
                 "anyOf": [
                   {
                     "type": "string"
@@ -15121,10 +15121,10 @@
           ]
         },
         "value": {
-          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
           "anyOf": [
             {
-              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
               "anyOf": [
                 {
                   "type": "string"
@@ -15210,7 +15210,7 @@
               },
               "minProperties": 1,
               "additionalProperties": {
-                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
                 "anyOf": [
                   {
                     "type": "string"
@@ -15634,10 +15634,10 @@
           ]
         },
         "value": {
-          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
           "anyOf": [
             {
-              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
               "anyOf": [
                 {
                   "type": "string"
@@ -15723,7 +15723,7 @@
               },
               "minProperties": 1,
               "additionalProperties": {
-                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
                 "anyOf": [
                   {
                     "type": "string"
@@ -16142,10 +16142,10 @@
           ]
         },
         "value": {
-          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
           "anyOf": [
             {
-              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
               "anyOf": [
                 {
                   "type": "string"
@@ -16231,7 +16231,7 @@
               },
               "minProperties": 1,
               "additionalProperties": {
-                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
                 "anyOf": [
                   {
                     "type": "string"
@@ -16663,10 +16663,10 @@
           ]
         },
         "value": {
-          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
           "anyOf": [
             {
-              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
               "anyOf": [
                 {
                   "type": "string"
@@ -16752,7 +16752,7 @@
               },
               "minProperties": 1,
               "additionalProperties": {
-                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
                 "anyOf": [
                   {
                     "type": "string"
@@ -19809,10 +19809,10 @@
           ]
         },
         "value": {
-          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
           "anyOf": [
             {
-              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
               "anyOf": [
                 {
                   "type": "string"
@@ -19898,7 +19898,7 @@
               },
               "minProperties": 1,
               "additionalProperties": {
-                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
                 "anyOf": [
                   {
                     "type": "string"
@@ -35250,10 +35250,10 @@
           ]
         },
         "value": {
-          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
           "anyOf": [
             {
-              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
               "anyOf": [
                 {
                   "type": "string"
@@ -35339,7 +35339,7 @@
               },
               "minProperties": 1,
               "additionalProperties": {
-                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
                 "anyOf": [
                   {
                     "type": "string"
@@ -36617,10 +36617,10 @@
           ]
         },
         "value": {
-          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
           "anyOf": [
             {
-              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
               "anyOf": [
                 {
                   "type": "string"
@@ -36706,7 +36706,7 @@
               },
               "minProperties": 1,
               "additionalProperties": {
-                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
                 "anyOf": [
                   {
                     "type": "string"
@@ -37485,10 +37485,10 @@
           ]
         },
         "value": {
-          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
           "anyOf": [
             {
-              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
               "anyOf": [
                 {
                   "type": "string"
@@ -37574,7 +37574,7 @@
               },
               "minProperties": 1,
               "additionalProperties": {
-                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
                 "anyOf": [
                   {
                     "type": "string"
@@ -38587,10 +38587,10 @@
           ]
         },
         "value": {
-          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
           "anyOf": [
             {
-              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
               "anyOf": [
                 {
                   "type": "string"
@@ -38676,7 +38676,7 @@
               },
               "minProperties": 1,
               "additionalProperties": {
-                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
                 "anyOf": [
                   {
                     "type": "string"
@@ -43157,10 +43157,10 @@
           ]
         },
         "value": {
-          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
           "anyOf": [
             {
-              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
               "anyOf": [
                 {
                   "type": "string"
@@ -43246,7 +43246,7 @@
               },
               "minProperties": 1,
               "additionalProperties": {
-                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
                 "anyOf": [
                   {
                     "type": "string"
@@ -43570,10 +43570,10 @@
           ]
         },
         "value": {
-          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
           "anyOf": [
             {
-              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
               "anyOf": [
                 {
                   "type": "string"
@@ -43659,7 +43659,7 @@
               },
               "minProperties": 1,
               "additionalProperties": {
-                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
                 "anyOf": [
                   {
                     "type": "string"
@@ -44230,10 +44230,10 @@
           ]
         },
         "value": {
-          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
           "anyOf": [
             {
-              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
               "anyOf": [
                 {
                   "type": "string"
@@ -44319,7 +44319,7 @@
               },
               "minProperties": 1,
               "additionalProperties": {
-                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
                 "anyOf": [
                   {
                     "type": "string"
@@ -47394,10 +47394,10 @@
           ]
         },
         "value": {
-          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
           "anyOf": [
             {
-              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
               "anyOf": [
                 {
                   "type": "string"
@@ -47483,7 +47483,7 @@
               },
               "minProperties": 1,
               "additionalProperties": {
-                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
                 "anyOf": [
                   {
                     "type": "string"
@@ -47809,10 +47809,10 @@
           ]
         },
         "value": {
-          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
           "anyOf": [
             {
-              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
               "anyOf": [
                 {
                   "type": "string"
@@ -47898,7 +47898,7 @@
               },
               "minProperties": 1,
               "additionalProperties": {
-                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
                 "anyOf": [
                   {
                     "type": "string"
@@ -52526,10 +52526,10 @@
           ]
         },
         "value": {
-          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
           "anyOf": [
             {
-              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
               "anyOf": [
                 {
                   "type": "string"
@@ -52615,7 +52615,7 @@
               },
               "minProperties": 1,
               "additionalProperties": {
-                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
                 "anyOf": [
                   {
                     "type": "string"
@@ -56635,10 +56635,10 @@
           ]
         },
         "value": {
-          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
           "anyOf": [
             {
-              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
               "anyOf": [
                 {
                   "type": "string"
@@ -56724,7 +56724,7 @@
               },
               "minProperties": 1,
               "additionalProperties": {
-                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
                 "anyOf": [
                   {
                     "type": "string"
@@ -57076,10 +57076,10 @@
           ]
         },
         "value": {
-          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
           "anyOf": [
             {
-              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
               "anyOf": [
                 {
                   "type": "string"
@@ -57165,7 +57165,7 @@
               },
               "minProperties": 1,
               "additionalProperties": {
-                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
                 "anyOf": [
                   {
                     "type": "string"
@@ -57771,10 +57771,10 @@
           ]
         },
         "value": {
-          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
           "anyOf": [
             {
-              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
               "anyOf": [
                 {
                   "type": "string"
@@ -57860,7 +57860,7 @@
               },
               "minProperties": 1,
               "additionalProperties": {
-                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
                 "anyOf": [
                   {
                     "type": "string"
@@ -60545,10 +60545,10 @@
           ]
         },
         "value": {
-          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+          "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
           "anyOf": [
             {
-              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+              "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
               "anyOf": [
                 {
                   "type": "string"
@@ -60634,7 +60634,7 @@
               },
               "minProperties": 1,
               "additionalProperties": {
-                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set.",
+                "description": "One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value.",
                 "anyOf": [
                   {
                     "type": "string"

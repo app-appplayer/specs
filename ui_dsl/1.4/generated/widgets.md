@@ -1365,7 +1365,7 @@ Boolean checkbox. Shared rows per §2.6.0; `value` is `boolean`.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `label` | `string` | no | — | Optional label. |
@@ -1397,7 +1397,7 @@ Multi-selection checkbox group. Shared rows per §2.6.0; `binding` holds an `arr
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `label` | `string` | no | — | Field label shown beside or above the control. |
@@ -1619,7 +1619,7 @@ Color selection. Shared rows per §2.6.0; `value` is a hex color string.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `label` | `string` | no | — | Field label shown beside or above the control. |
@@ -1673,7 +1673,7 @@ without clearing the text. Those are one widget's job.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `label` | `string` | no | — | Field label shown beside or above the control. |
@@ -1965,7 +1965,7 @@ Date input with calendar/text entry modes. Shared rows per §2.6.0; `value` is a
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `errorText` | `string` | no | — | Error message shown under the field. Overrides validation output. |
@@ -2012,7 +2012,7 @@ Standalone date picker surface. Shared rows per §2.6.0; `value` is an ISO date 
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `initialDate` | `string` | no | — | Date the picker opens on when the bound value is empty (ISO 8601). |
@@ -2059,7 +2059,7 @@ Date range selection. Exception to §2.6.0: instead of a single `binding`, the r
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value. |
 | `enabled` | `boolean` | no | true | Whether the picker accepts user input. |
 | `onChange` | `Action` | no | — | Fired when the range changes. Receives `{{event.value}}` as `{ start, end }`. |
 | `errorText` | `string` | no | — | Error message shown under the field. Overrides validation output. |
@@ -2104,7 +2104,7 @@ lost. One widget, one instant, one binding.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `label` | `string` | no | — | Field label shown beside or above the control. |
@@ -2581,7 +2581,7 @@ sending it is an ordinary `tool` action.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path the selection is written to. Receives an array of `{name, size, mimeType, bytes?, path?}` — `bytes` is a base64 `data:` URI usable directly as an `AssetRef`, `path` is present only where the host has a filesystem. Empty array when the user cancels.  |
-| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value. |
 | `enabled` | `boolean` | no | true | Whether the picker can be opened. |
 | `onChange` | `Action` | no | — | Fired after a selection lands in state. |
 | `dragDrop` | `boolean` | no | true | Accept files dropped onto the control where the host supports it. Never the only affordance — the picker button stays. |
@@ -4553,7 +4553,7 @@ runtime.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `label` | `string` | no | — | Field label shown beside or above the control. |
@@ -4683,7 +4683,7 @@ Specialized input for numeric values. Shared rows per §2.6.0; `value` is `numbe
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `error` | `string` | no | — | Error message shown under the field. |
@@ -4753,7 +4753,7 @@ Incremental numeric input with plus/minus buttons. Shared rows per §2.6.0; `val
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `size` | `string` | no | — | Control size preset. Defaults to `medium`. |
@@ -4910,7 +4910,7 @@ that intent. None of the three can be recovered by the author.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `length` | `number` | no | 6 | Number of cells. |
@@ -5481,7 +5481,7 @@ Single-selection radio group. Shared rows per §2.6.0.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `label` | `string` | no | — | Field label shown beside or above the control. |
@@ -5517,7 +5517,7 @@ Range selection with two thumbs. Shared rows per §2.6.0; `value` is an object `
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `labels` | `array<string>` | no | — | Labels shown above the two thumbs. |
@@ -5563,7 +5563,7 @@ Discrete rating control (e.g., star rating). Shared rows per §2.6.0; `value` is
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `allowHalf` | `boolean` | no | — | Allow half-unit ratings. |
@@ -6056,7 +6056,7 @@ Segmented selection, styled as tabs or buttons. Shared rows per §2.6.0.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `label` | `string` | no | — | Field label shown beside or above the control. |
@@ -6093,7 +6093,7 @@ Single-value dropdown selection. Shared rows per §2.6.0.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `disabledHint` | `string` | no | — | Text shown in place of the value while the control is disabled. |
@@ -6600,7 +6600,7 @@ Step-by-step wizard. Shared `binding` / `value` / `enabled` / `onChange` per §2
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `margin` | `EdgeInsets` | no | — | Space outside the surface. |
@@ -6986,7 +6986,7 @@ Time input. Shared rows per §2.6.0; `value` is a time string (e.g., `"14:30"`).
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `errorText` | `string` | no | — | Error message shown under the field. Overrides validation output. |
@@ -7030,7 +7030,7 @@ Standalone time picker surface. Shared rows per §2.6.0; `value` is a time strin
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `initialTime` | `string` | no | — | Time the picker opens on when the bound value is empty (`HH:mm`). |
@@ -7121,7 +7121,7 @@ Binary on/off control. Shared `binding` / `value` / `enabled` / `onChange` per �
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path bound two-way to the widget value (§2.6.0). Runtime reads/writes this path without requiring an explicit onChange. |
-| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `change` | `Action` | no | — | Legacy alias of `onChange`. |
@@ -7465,7 +7465,7 @@ all.
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `binding` | `string` | no | — | State path receiving the transcript. |
-| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set. |
+| `value` | `string \| number \| boolean \| object \| array` | no | — | One-way initial/display value (§2.6.0). Literal or `{{path}}`; used when `binding` is not set or the bound path holds no value. |
 | `enabled` | `boolean` | no | true | Whether the widget accepts user input (§2.6.0). Default `true`. |
 | `onChange` | `Action` | no | — | Fired when the widget value changes (§2.6.0). Event payload exposes `event.value`. |
 | `language` | `string` | no | — | BCP 47 tag. Omitted uses the host locale. |

@@ -833,13 +833,13 @@ Every input widget in §2.6 (those that accept user-changeable values) MUST foll
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
 | `binding` | string | no | — | State path bound two-way to the widget's value. When set, the runtime reads the current value from the path and writes user input back to the same path without requiring an explicit `onChange` action. |
-| `value` | (widget-specific) | no | — | One-way initial/display value. May be a literal or `{{path}}` expression. Used when `binding` is not set. |
+| `value` | (widget-specific) | no | — | One-way initial/display value. May be a literal or `{{path}}` expression. Used when `binding` is not set, and while the bound path holds no value. |
 | `enabled` | boolean | no | `true` | Whether the widget accepts user input. |
 | `onChange` | Action | no | — | Fired when the widget's value changes. Inside handler `params`, the new value is available as `{{event.value}}`. |
 
 **Precedence.** When both `binding` and `value`+`onChange` are present, the explicit `value`+`onChange` take precedence over the `binding` shorthand. This lets authors opt out for custom flows (e.g., debounced writes, side-effecting tools) while keeping the shorthand as the default.
 
-**Missing state.** If `binding` resolves to a state path that does not yet exist, the runtime treats the current value as the widget's documented default and proceeds to write on first change.
+**Missing state.** If `binding` resolves to a state path that does not yet exist, the runtime shows the declared `value`, or the widget's documented default when no `value` is declared, and writes the path on the first change.
 
 **Conformance.** Runtimes MUST support `binding` on every input widget §2.6.3–§2.6.22 that has a user-changeable value, with the following exceptions:
 

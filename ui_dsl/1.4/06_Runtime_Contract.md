@@ -443,9 +443,7 @@ MUST route the individual failure to the widget's declared error path
 The screen is not the diagnostic channel. A box reading "video not supported"
 is the substitution §6.12.4 already forbids for assets, and it is forbidden here
 for the same reason: the author asked for an effect, and the layout is not where
-the runtime's limits are reported. The widget keeps the space it declares
-(`width`, `height`) and draws nothing in it, so the page lays out the same
-whether or not the host supplies the behaviour.
+the runtime's limits are reported.
 
 ### 6.13.3 A host-provided capability is the normal case (informative)
 

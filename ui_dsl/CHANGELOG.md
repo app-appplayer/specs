@@ -7,15 +7,20 @@
 The 44 widget yamls without an example now carry one that exercises their
 properties. An example may give `state` (the page's initial state) and
 `shows` (text a runtime MUST put on screen when it draws the example with
-that state); input widgets bind their value through `state`. §6.13.2: a
-widget whose behaviour the host does not supply keeps its declared
-`width` / `height` as empty space.
+that state); input widgets bind their value through `state`.
+
+### Input widget missing state (§2.6.0)
+
+When the bound path holds no value, an input widget shows its declared
+`value`, or its documented default when none is declared. The `value` row
+says the same.
 
 ### `numberField.thousandSeparator` · `numberStepper` start value (§2.6.12 · §2.6.21)
 
 `thousandSeparator` is `string | boolean`: a string is the separator, `true`
-groups with `,`, `false` disables grouping. A `numberStepper` with no bound
-value and no `value` starts at `min`, or at `0` without one. The generated
+groups with `,`, `false` disables grouping. A `numberStepper`'s documented
+default is `min`, or `0` without one, so with no bound value and no `value`
+it starts there. The generated
 widget reference and prompt card list every type a property accepts
 (`boolean | string`), not only the first.
 
