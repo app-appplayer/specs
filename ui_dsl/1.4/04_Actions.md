@@ -659,6 +659,20 @@ A system-level notification displayed outside the app UI. Distinct from §4.9 `n
 }
 ```
 
+`message` is accepted for `body`, and `severity` (`info` · `success` · `warning` · `error`) MAY accompany it.
+
+The runtime hands the notification to the host's notification port. **The host owns the platform** — the operating system's permission, how the notification looks, and whether the person has turned this app's notifications off. The runtime knows nothing of which app the document belongs to; a host that runs several apps binds a port to each.
+
+| Outcome | Envelope |
+|---------|----------|
+| the host posted it | `{"success": true, "data": {"shown": true}}` |
+| the operating system's notification permission is refused | `error.code = "NOTIFICATION_PERMISSION_DENIED"` |
+| the person turned this app's notifications off | `error.code = "NOTIFICATION_DISABLED"` |
+| the host could not post it for another reason | `error.code = "NOTIFICATION_FAILED"` |
+| no notification port | `error.code = "UNSUPPORTED"` |
+
+Success means the host posted it, not that the person read it. A runtime MUST NOT report success without a port: a document that reads success does not fall back to its in-app `notification` (§4.9), and the message reaches no one. The two refusals are separate codes because they are fixed in different places — one in the system settings, one in the app.
+
 ### 4.12.10 client.storage
 
 ```json

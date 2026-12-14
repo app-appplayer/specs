@@ -182,6 +182,8 @@ Every `client.*` action returns one of the two shapes below. Callbacks see the i
 
 Common error codes: `PERMISSION_DENIED`, `CANCELED` (user-cancelled dialog), `NOT_FOUND`, `TIMEOUT`, `UNSUPPORTED`, `INVALID_PATH`.
 
+`client.notification` adds `NOTIFICATION_PERMISSION_DENIED`, `NOTIFICATION_DISABLED` and `NOTIFICATION_FAILED`, and answers `UNSUPPORTED` on a host with no notification port ([`04_Actions.md`](04_Actions.md) §4.12.9).
+
 ## 8.3 `client://` Resource Protocol
 
 The `client://` URI scheme exposes client-side resources declaratively (e.g., as `image.src` or as a `resource` action target).
