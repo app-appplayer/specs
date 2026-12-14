@@ -69,6 +69,10 @@ non-`auto` rung wins:
 4. Width derived from `MediaQuery.sizeOf(context)` and the boundaries
    above.
 
+The pins are the documents' `responsive.formFactor` (`auto` — the default —
+passes to the next rung). A runtime never covers a host-supplied scope with
+one derived from width.
+
 `{{runtime.formFactor}}` resolves to the active class label
 (`"compact"` / `"medium"` / `"expanded"` / `"large"` / `"extraLarge"` /
 `"embedded"`). The legacy `{{runtime.breakpoint}}` binding name is

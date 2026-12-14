@@ -1,0 +1,14 @@
+name: ResponsiveConfig
+description: |
+  Responsive settings of a document (14_Responsive_Events.md §14.1.3). `formFactor` pins the class responsive values and widgets use; `auto` (default) leaves it to the next rung — the application pin for a page, then the host, then the width.
+definition:
+  {
+    "type": "object",
+    "properties": {
+      "formFactor": {
+        "enum": ["auto", "compact", "medium", "expanded", "large", "extraLarge", "embedded"],
+        "default": "auto"
+      }
+    },
+    "additionalProperties": false
+  }

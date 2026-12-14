@@ -50,6 +50,9 @@
     "theme": {
       "$ref": "https://specs.makemind.com/mcp_ui_dsl/1.4/theme.schema.json"
     },
+    "responsive": {
+      "$ref": "#/$defs/ResponsiveConfig"
+    },
     "navigation": {
       "$ref": "#/$defs/NavigationConfig"
     },
@@ -1038,6 +1041,25 @@
         "name"
       ],
       "additionalProperties": false
+    },
+    "ResponsiveConfig": {
+      "type": "object",
+      "properties": {
+        "formFactor": {
+          "enum": [
+            "auto",
+            "compact",
+            "medium",
+            "expanded",
+            "large",
+            "extraLarge",
+            "embedded"
+          ],
+          "default": "auto"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Responsive settings of a document (14_Responsive_Events.md §14.1.3). `formFactor` pins the class responsive values and widgets use; `auto` (default) leaves it to the next rung — the application pin for a page, then the host, then the width."
     },
     "RouteTransition": {
       "type": "object",

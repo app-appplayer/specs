@@ -27,6 +27,9 @@ definition:
       "themeOverride": {
         "$ref": "https://specs.makemind.com/mcp_ui_dsl/1.4/theme.schema.json"
       },
+      "responsive": {
+        "$ref": "#/$defs/ResponsiveConfig"
+      },
       "state": {
         "$ref": "#/$defs/StateBlock"
       },

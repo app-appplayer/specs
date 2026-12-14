@@ -55,6 +55,20 @@ In `system` mode the runtime MUST track host brightness and switch schemes witho
 
 `theme.mode` may be bound to application state (`{{app.themeMode}}`); changes trigger theme recomputation and re-render.
 
+**Precedence.** The mode is resolved by one rule, used for every color token
+and for the ambient scheme alike:
+
+1. A host pin — an authoring tool previewing a document in a chosen scheme.
+   Hosts only; a document cannot set it.
+2. State `theme.mode`.
+3. The declared `theme.mode`.
+4. When the result is `system`: the host's brightness. A host that is itself
+   the system for the documents it runs (a player with its own light/dark
+   setting) supplies it; otherwise the platform's.
+
+A document that declares `light` or `dark` keeps that scheme whatever the
+host's brightness; only a host pin overrides it.
+
 ---
 
 ## 5.3 Color (Material 3)
