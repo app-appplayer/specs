@@ -58,16 +58,15 @@ In `system` mode the runtime MUST track host brightness and switch schemes witho
 **Precedence.** The mode is resolved by one rule, used for every color token
 and for the ambient scheme alike:
 
-1. A host pin — an authoring tool previewing a document in a chosen scheme.
-   Hosts only; a document cannot set it.
-2. State `theme.mode`.
-3. The declared `theme.mode`.
-4. When the result is `system`: the host's brightness. A host that is itself
+1. State `theme.mode`.
+2. The declared `theme.mode`.
+3. When the result is `system`: the host's brightness. A host that is itself
    the system for the documents it runs (a player with its own light/dark
-   setting) supplies it; otherwise the platform's.
+   setting — an authoring tool's preview toggle is the same) supplies it;
+   otherwise the platform's.
 
 A document that declares `light` or `dark` keeps that scheme whatever the
-host's brightness; only a host pin overrides it.
+host's brightness, exactly as it will on a device.
 
 ---
 
