@@ -57,6 +57,9 @@ definition:
       "responsive": {
         "$ref": "#/$defs/ResponsiveConfig"
       },
+      "breakpoints": {
+        "$ref": "#/$defs/Breakpoints"
+      },
       "navigation": {
         "$ref": "#/$defs/NavigationConfig"
       },

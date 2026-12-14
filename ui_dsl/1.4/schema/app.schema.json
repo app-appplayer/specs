@@ -53,6 +53,9 @@
     "responsive": {
       "$ref": "#/$defs/ResponsiveConfig"
     },
+    "breakpoints": {
+      "$ref": "#/$defs/Breakpoints"
+    },
     "navigation": {
       "$ref": "#/$defs/NavigationConfig"
     },
@@ -350,6 +353,29 @@
         }
       ],
       "description": "Per-corner radius value. A bare number applies uniformly to all\nfour corners; the object form lets each corner take an independent\nradius. `all` is a shorthand for setting every corner at once and\nis overridden by individual corner keys.\n\nCorner names are **directional** (RTL-aware) per Material 3:\n\n- `topStart` — top corner on the leading edge (top-left in LTR,\n  top-right in RTL).\n- `topEnd` — top corner on the trailing edge.\n- `bottomStart` / `bottomEnd` — same convention on the bottom row.\n\nThis is the cross-schema canonical for any \"per-corner radius\"\nshape — referenced by `theme.Shape` (M3 shape token sizes) and by\nthe `BoxDecoration.borderRadius` widget property."
+    },
+    "Breakpoints": {
+      "type": "object",
+      "properties": {
+        "compact": {
+          "type": "number"
+        },
+        "medium": {
+          "type": "number"
+        },
+        "expanded": {
+          "type": "number"
+        },
+        "large": {
+          "type": "number"
+        },
+        "extraLarge": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": {
+        "type": "number"
+      }
     },
     "BundleId": {
       "type": "string",

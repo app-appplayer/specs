@@ -39,7 +39,10 @@ end so each pixel maps to exactly one class.
 An application MAY override the four numeric boundaries via
 `theme.breakpoints` (§5.7 of the Theme spec) or an application-level
 `breakpoints` field. The class names themselves are fixed — only the dp
-thresholds may move.
+thresholds may move. Each value is the width (logical px) at which that
+class starts; a boundary left out keeps its default. When both are given,
+the application-level `breakpoints` wins per boundary over
+`theme.breakpoints`.
 
 ```json
 {
