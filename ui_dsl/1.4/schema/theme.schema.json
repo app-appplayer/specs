@@ -5,10 +5,18 @@
   "type": "object",
   "properties": {
     "mode": {
-      "enum": [
-        "light",
-        "dark",
-        "system"
+      "anyOf": [
+        {
+          "enum": [
+            "light",
+            "dark",
+            "system"
+          ]
+        },
+        {
+          "type": "string",
+          "pattern": "^\\{\\{.*\\}\\}$"
+        }
       ],
       "default": "system"
     },

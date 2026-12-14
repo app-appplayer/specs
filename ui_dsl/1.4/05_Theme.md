@@ -53,7 +53,7 @@ All tokens resolve through the `theme.*` binding prefix (§ 5.13).
 
 In `system` mode the runtime MUST track host brightness and switch schemes without re-rendering the application shell. Desktop = system appearance, mobile = device dark-mode toggle, web = `prefers-color-scheme`.
 
-`theme.mode` may be bound to application state (`{{app.themeMode}}`); changes trigger theme recomputation and re-render.
+`theme.mode` may be bound to application state (`{{app.themeMode}}`); changes trigger theme recomputation and re-render. A bound mode takes the declared mode's place below; a value other than `light`, `dark` or `system` (including none yet) is treated as `system`.
 
 **Precedence.** The mode is resolved by one rule, used for every color token
 and for the ambient scheme alike:
