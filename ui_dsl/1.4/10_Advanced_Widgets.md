@@ -40,6 +40,10 @@ All examples use canonical names only. Binding expressions (`{{...}}`) follow [`
 | `kanban` | Cards in columns, moved by dragging | v1.4 |
 | `gantt` | Tasks on a time axis with dependencies | v1.4 |
 | `spreadsheet` | Editable cell grid with optional formulas | v1.4 |
+| `trend` | Live measured values against time, with history, alarms and cursors | v1.4 |
+| `linearGauge` | Straight-scale analog indicator with limits | v1.4 |
+| `xyPlot` | One numeric quantity against another | v1.4 |
+| `spectrum` | Frequency spectrum and waterfall of a sampled signal | v1.4 |
 
 ## 10.2 `chart` *(since v1.0)*
 
@@ -90,6 +94,8 @@ Data visualization widget with multiple chart types.
 | `options.points` | enum | `all` (line) · `none` (area) | `all`, `none`, `last` |
 | `options.referenceLines` | object[] | `[]` | `{ value, label?, color?, dashed? }` |
 | `options.referenceBands` | object[] | `[]` | `{ from, to, label?, color? }` |
+| `options.padding` · `options.frame` · `options.axisLabel` · `options.xAxis` · `options.strokeWidth` | | | Layout, axes and numbers (§10.2.2) |
+| `data.datasets[].strokeWidth` | number | `options.strokeWidth` | Line width of the dataset |
 | `width` | number | null | Fixed width (logical pixels) |
 | `height` | number | null | Fixed height (logical pixels) |
 
@@ -134,6 +140,147 @@ These apply to `line`, `area` and `bar`; other chart types ignore them.
   }
 }
 ```
+
+### 10.2.2 Plot layout, axes and numbers
+
+`chart`, `graph`, `trend` (§10.33), `xyPlot` (§10.35) and `spectrum` (§10.36)
+lay out their plot the same way. `chart` reads these keys from `options`; the
+other widgets read them as top-level properties.
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `padding` | number \| `{ top?, right?, bottom?, left? }` \| `"auto"` | Space between the widget edge and the plot area. `"auto"` reserves exactly what the drawn labels need: the widest value label on a side that has one, the label height under an x axis that has labels, and the stroke and marker size elsewhere. A number or a side set by the document is used as given. |
+| `frame` | `false` \| `{ border?, background?, padding? }` | The panel around a `chart`. `border` (boolean), `background` (Color, or `"none"`) and `padding` (number) each replace one part; `false` draws no border, no background and no inner padding. |
+| `axisLabel` | `{ size?, color? }` | Axis label text. `size` is in logical pixels before the platform text scale. |
+| `strokeWidth` | number | Line width of a series (`chart`: `options.strokeWidth`, or per dataset). |
+| `xAxis` | Axis | The horizontal axis. |
+| `yAxis` | Axis | The value axis (§10.2.1 keys plus the keys below). |
+
+**Axis** is `{ min?, max?, minSpan?, unit?, step?, ticks?, scale?, format?, labels?, labelEvery? }`.
+
+- **Ticks.** `step` puts a tick at every multiple of `step` inside the range.
+  Without `step`, `ticks` asks for about that many intervals and the runtime
+  picks a step of 1, 2 or 5 times a power of ten (a "nice" step). With neither,
+  `trend`, `xyPlot` and `spectrum` choose a nice step that leaves at least
+  40 logical pixels between ticks; `chart` and `graph` divide the range into
+  five equal parts, as they always have.
+- **Scale.** `scale` is `linear` (default) or `log` (base 10, positive values
+  only; values at or below zero are not drawn). `bar` ignores `log`.
+- **Format.** `format` is `{ decimals?, prefix?, grouping? }`. `decimals` fixes
+  the digits after the point; omitted, a value is written with the fewest
+  digits that tell neighbouring ticks apart. `prefix: "si"` writes
+  `1500` as `1.5k` and `0.002` as `2m` (k, M, G, T and m, µ, n, p).
+  `grouping: true` separates thousands with the locale's separator.
+  Readouts (legend values, cursors, gauges) without `decimals` write at
+  most two digits after the point, without trailing zeros.
+- **Labels.** `labels` is `auto` (default), `all` or `none`. `auto` leaves out
+  any label that would overlap the one before it, so a 120-point series with a
+  label on every point still reads. `labelEvery: n` draws every n-th label.
+- **Text scale.** Axis labels follow the platform text scale (§13), like any
+  other text.
+- **Small plots.** Padding never takes more than half of the width or the
+  height; a padding that would is reduced in proportion, and labels that no
+  longer fit are left out. A plot of any positive size draws its data.
+
+Defaults that are not set keep the drawing a document had before these keys
+existed, except that overlapping x labels are no longer drawn on top of each
+other and labels follow the text scale.
+
+### 10.2.3 Measure
+
+A **measure** describes one measured quantity once, so every widget that shows
+it agrees on its unit, range and limits. A node that serves readings usually
+serves its measures as state and binds them (`"measure": "{{meta.co2}}"`).
+
+```json
+{
+  "unit": "ppm",
+  "min": 0, "max": 5000,
+  "decimals": 0,
+  "normal": { "from": 400, "to": 1000 },
+  "limits": { "high": 1000, "highHigh": 2000 },
+  "deadband": 50
+}
+```
+
+| Key | Description |
+|-----|-------------|
+| `unit` | Unit written after values. |
+| `min` · `max` | The instrument's range; fixes the value axis ends. |
+| `decimals` | Digits after the point for readouts and axis labels. |
+| `normal` | `{ from, to }`: the normal operating band, drawn muted. |
+| `limits` | `{ lowLow?, low?, high?, highHigh? }`: alarm limits. |
+| `deadband` | A level clears only once the value is back inside the limit by this amount. |
+
+`graph`, `trend` series, `gauge` and `linearGauge` take a `measure`. A property
+the widget sets itself (`unit`, `yAxis.min`, …) wins over the measure.
+
+### 10.2.4 Alarm levels
+
+A value is at level `highHigh` above `highHigh`, `high` above `high`, `low`
+below `low`, `lowLow` below `lowLow`, and `normal` otherwise. A level is
+entered as soon as the value crosses the limit and left only when the value is
+back by `deadband`, so a value hovering on a limit does not flicker.
+
+Widgets follow the high-performance HMI convention: normal readings are drawn
+in neutral tones, `high`/`low` in the theme `warning` colour, `highHigh`/
+`lowLow` in `error`. Limits are drawn as reference lines in the same colours.
+A widget with `onLimit` fires it when its level changes, with
+`event.level`, `event.previous`, `event.value` and, for `trend`,
+`event.series`.
+
+### 10.2.5 Quality and staleness
+
+A sample is a number, or `{ t?, v, q? }`:
+
+- `t` — time, as epoch milliseconds or an ISO 8601 string.
+- `v` — the value.
+- `q` — `good` (default), `uncertain` or `bad`, the three classes OPC UA uses.
+
+A `bad` sample is not drawn: the line breaks around it. An `uncertain` sample is
+drawn dashed (line) or hollow (marker). A readout of an `uncertain` value is
+marked with `?`; a `bad` one shows `—`.
+
+`staleAfter` (seconds) marks a reading as **stale** when its time — the
+sample's `t`, the widget's `timestamp`, or else the moment the runtime received
+the value — is older than that. A stale reading is drawn dimmed with a
+`stale` mark. A stale reading is still the last known value; it is never
+shown as current.
+
+### 10.2.6 Faithful drawing
+
+A plot MUST NOT show a shape the data does not have:
+
+- **Joins** follow §10.2.1 (`monotone` adds no peak).
+- **Reduction.** When a series has more samples than the plot has pixel
+  columns, the runtime reduces it before drawing. The default reduction keeps
+  the first, last, minimum and maximum sample of every pixel column
+  (`minmax`), so a one-sample spike stays visible. `lttb`
+  (largest-triangle-three-buckets) keeps the visual shape with fewer points
+  and MAY drop a spike; `none` draws every sample.
+- **Gaps.** Two samples further apart in time than `gapAfter` are not joined.
+- **Clipping.** Values outside a fixed range are clipped and the plot edge they
+  leave is marked, so a clipped peak is not read as a flat top.
+
+### 10.2.7 Reading, summary and performance
+
+- **Semantics.** A plot exposes a text summary to assistive technology: its
+  title or label, then per series the last value with unit, the minimum and
+  maximum over the visible window, the direction of the trend over the window
+  (`rising`, `falling`, `steady`), the alarm level and whether it is stale.
+- **Summary state.** `summaryTo` names a state path. The runtime writes the same
+  summary there as an object (`{ series: [{ label, last, min, max, avg, trend,
+  level, stale, unit }] }`), at most once per second, so an action or an agent
+  can read what the plot shows without reading pixels.
+- **Performance.** A runtime SHOULD draw a `trend` of 10 000 samples per series
+  at 30 updates a second without dropping frames on a mid-range phone. It MUST
+  reduce (§10.2.6) before drawing, so the drawing cost depends on the plot
+  width, not on the number of samples.
+
+The rules in §10.2.2–§10.2.7 come with test vectors in
+[`conformance/plot.yaml`](conformance/plot.yaml): tick steps, number formats,
+alarm levels with deadband, reductions and spectra. A runtime claiming these
+widgets MUST produce the listed results.
 
 ## 10.3 `table` *(since v1.0)*
 
@@ -454,6 +601,17 @@ Radial gauge for a value within a range.
 | `labelFormat` | string | `{value}%` | Label pattern; `{value}` is the reading |
 | `startAngle` | number | -220 | Start angle in degrees |
 | `sweepAngle` | number | 260 | Sweep span in degrees |
+| `measure` | Measure | — | Unit, range, decimals, normal band and limits (§10.2.3) |
+| `unit` · `decimals` | | measure | Readout format; `{value}` in `labelFormat` is written with `decimals` |
+| `normal` · `limits` · `deadband` | | measure | Normal band and alarm limits, drawn on the dial (§10.2.3, §10.2.4) |
+| `setpoint` | number | — | Target, drawn as a marker on the dial |
+| `ticks` | `{ step?, minor? }` | — | Scale marks every `step`, with `minor` marks between |
+| `quality` · `timestamp` · `staleAfter` | | — | §10.2.5 |
+| `onLimit` | Action | — | §10.2.4 |
+
+A gauge with none of the keys above draws as it did before them. With
+`limits` and no `segments`, the value arc is neutral and turns to the level's
+colour at a limit (§10.2.4).
 
 ## 10.10 `heatmap` *(since v1.0)*
 
@@ -561,7 +719,7 @@ Time-series / numeric data graph (line, bar, area, scatter) drawn on a single se
 |----------|------|---------|-------------|
 | `data` | `Point[]` \| binding | required | Array of `{ x, y }` points (or `{ label, value }`). |
 | `chartType` | enum | `line` | `line`, `bar`, `area`, `scatter`. Legacy alias: `type` (kept for backward compatibility; avoid — collides with the widget-type discriminator). |
-| `width` | number | `300` | Render width in logical px. |
+| `width` | number \| `"fill"` | `300` | Render width in logical px; `"fill"` takes the parent's width. |
 | `height` | number | `200` | Render height. |
 | `showGrid` | boolean | `true` | Draw background grid. |
 | `showLabels` | boolean | `true` | Draw axis labels. |
@@ -575,8 +733,10 @@ Time-series / numeric data graph (line, bar, area, scatter) drawn on a single se
 | `pointRadius` | number | `4` | Marker radius; `0` draws none |
 | `referenceLines` | object[] | `[]` | `{ value, label?, color?, dashed? }` |
 | `referenceBands` | object[] | `[]` | `{ from, to, label?, color? }` |
+| `measure` | Measure | — | §10.2.3 |
+| `padding` · `axisLabel` · `xAxis` | | | §10.2.2 |
 
-The value axis, joins, markers and references follow §10.2.1; `graph` carries
+A point may also be a sample `{ t?, v, q? }` (§10.2.5). The value axis, joins, markers and references follow §10.2.1; `graph` carries
 them as top-level properties where `chart` carries them in `options`.
 `scatter` draws markers only.
 
@@ -1250,3 +1410,176 @@ Distinct from `dataTable`, which presents **records**: a table's unit is a row w
 | `frozenRows` / `frozenColumns` | number | `0` | Panes pinned while scrolling |
 
 Events: `onChange` (`{ row, column, value, previous }`), `onCellSelect`.
+
+## 10.33 `trend` *(since v1.4)*
+
+Live and recent values of measured quantities against time — the trend view of
+an instrument, data logger or HMI. Where `graph` draws a list it is given,
+`trend` keeps its own time-ordered buffer. A document binds the current value
+and the runtime collects the history.
+
+```json
+{
+  "type": "trend",
+  "window": 600,
+  "series": [
+    {
+      "label": "CO2",
+      "value": "{{co2}}",
+      "data": "{{co2History}}",
+      "measure": "{{meta.co2}}",
+      "curve": "monotone"
+    },
+    { "label": "Temp", "value": "{{temp}}", "axis": "right", "measure": "{{meta.temp}}" }
+  ],
+  "legend": { "values": ["last", "min", "max"] },
+  "staleAfter": 30
+}
+```
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `series` | `TrendSeries[]` | required | The plotted quantities (below). |
+| `window` | number | `600` | Seconds of time across the plot. |
+| `capacity` | number | `10000` | Samples kept per series; the oldest are dropped first. |
+| `interval` | number | `1` | Seconds between bare-number samples in `data` (they end at the newest time). |
+| `mode` | enum | `roll` | `roll` scrolls left as time passes; `sweep` redraws from the left edge each window, like an oscilloscope. |
+| `yAxis` · `yAxisRight` | Axis | auto | Left and right value axes (§10.2.2). A right axis is drawn only when a series uses it. |
+| `xAxis` | Axis | — | `format`: `relative` (default, "-5 min"), `clock` ("14:05:30") or `elapsed`; `labels`. |
+| `padding` · `axisLabel` | §10.2.2 | `auto` · `{ size: 12 }` | Layout. |
+| `showGrid` · `gridColor` · `labelColor` | | `true` · theme | Grid and label colours. |
+| `width` · `height` | number | fill · `200` | Size. Without `width` the trend fills its parent's width. |
+| `referenceLines` · `referenceBands` | §10.2.1 | `[]` | On the left axis. |
+| `markers` | object[] | `[]` | Vertical event lines `{ t, label?, color? }`. |
+| `gapAfter` | number | `5 × interval` | Seconds; two stored samples further apart break the line (§10.2.6). A held reading (above) is not a gap; staleness is shown by `staleAfter`. |
+| `staleAfter` | number | — | Seconds; §10.2.5. |
+| `reduction` | enum | `minmax` | `minmax`, `lttb`, `none` (§10.2.6). |
+| `legend` | object | `{ position: "top", values: ["last"] }` | `position`: `top`, `bottom`, `none`. `values`: any of `last`, `min`, `max`, `avg`, `rms`, `pp` (peak to peak), over the visible window. |
+| `cursor` | enum | `single` | `single`: a tap shows the time and every series' value there. `dual`: two cursors with the time and value differences between them. `none`. |
+| `zoom` | boolean | `true` | In `roll` mode: pinch to zoom time, drag to pan, double tap to return. While the view is away from the newest time a "Live" control returns to it. |
+| `trigger` | object | — | `{ series?, level, edge?, position? }`: in `sweep` mode, start each sweep where series `series` (index, default `0`) crosses `level` on the `edge` (`rising` default, `falling`); `position` (0–1, default `0.1`) is where the crossing sits. Without a crossing the sweep runs free. |
+| `persistence` | number | `0` | In `sweep` mode, the number of earlier sweeps drawn faded behind the current one. |
+| `paused` | boolean | `false` | Freeze the view; samples keep being collected. |
+| `summaryTo` | string | — | State path for the summary (§10.2.7). |
+| `onLimit` | Action | — | §10.2.4. |
+
+**TrendSeries** is `{ label?, value?, time?, quality?, data?, measure?, axis?, role?, color?, strokeWidth?, curve?, points?, pointRadius? }`.
+
+- `value` is the current reading. The runtime appends a sample each time
+  `value`, `time` or `quality` changes, with time `time` (if bound) or the time
+  it received the change. A reading that does not change is **held**: the
+  line continues flat from the last sample to the present, and a held stretch
+  is never a gap. A node that wants every reading recorded binds `time`.
+- `data` is history: samples (§10.2.5), or bare numbers spaced `interval`
+  apart. It seeds the buffer and, when it changes, replaces the samples it
+  covers. A series may have `data` only (the node sends the buffer), `value`
+  only (the runtime collects), or both.
+- `axis` is `left` (default) or `right`.
+- `points` defaults to `last` (the newest reading); `strokeWidth` to 2.
+- `role: "reference"` draws the series muted, as a comparison trace; it is left
+  out of the legend values, the summary and alarms.
+- `measure` supplies unit, range, limits and normal band (§10.2.3). With a
+  measure, the series' alarm limits are drawn and `onLimit` fires.
+
+The buffer belongs to the widget. It survives rebuilds of the page and is
+dropped when the widget leaves the screen; a node that wants history to survive
+navigation serves it as `data`.
+
+## 10.34 `linearGauge` *(since v1.4)*
+
+A straight scale with a pointer: the analog indicator of a high-performance HMI
+(ISA-101). Normal readings are neutral; colour appears only at a limit.
+
+```json
+{
+  "type": "linearGauge",
+  "value": "{{co2}}",
+  "measure": "{{meta.co2}}",
+  "label": "CO2",
+  "setpoint": 800
+}
+```
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `value` | number | required | Current reading. |
+| `min` · `max` | number | measure, else `0` · `100` | Scale ends. |
+| `measure` | Measure | — | §10.2.3. |
+| `unit` · `decimals` | | measure | Readout format. |
+| `normal` · `limits` · `deadband` | | measure | §10.2.3. |
+| `setpoint` | number | — | Target, drawn as a marker on the scale. |
+| `orientation` | enum | `horizontal` | `horizontal` or `vertical`. |
+| `label` | string | — | Name shown with the readout. |
+| `showValue` · `showScale` | boolean | `true` | Readout and scale labels. |
+| `thickness` | number | `12` | Bar thickness. |
+| `width` · `height` | number | fill · auto | Size. |
+| `quality` · `timestamp` · `staleAfter` | | — | §10.2.5. |
+| `onLimit` | Action | — | §10.2.4. |
+
+## 10.35 `xyPlot` *(since v1.4)*
+
+One quantity against another — a characteristic curve, a calibration curve, a
+Lissajous figure. Both axes are numeric.
+
+```json
+{
+  "type": "xyPlot",
+  "series": [
+    { "label": "Measured", "data": "{{curve}}", "points": "all" },
+    { "label": "Model", "data": "{{model}}", "role": "reference" }
+  ],
+  "xAxis": { "unit": "V" },
+  "yAxis": { "unit": "A", "scale": "log" }
+}
+```
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `series` | object[] | required | `{ label?, data, color?, line?, points?, pointRadius?, strokeWidth?, curve?, role? }`. `data` is `{ x, y }` objects or `[x, y]` pairs, drawn in the given order. `line` (default `true`) joins them; `curve` is `linear` or `step`. |
+| `xAxis` · `yAxis` | Axis | auto | §10.2.2, including `scale: "log"`. |
+| `padding` · `axisLabel` · `showGrid` · `gridColor` · `labelColor` | | `auto` · `{ size: 12 }` · `true` | Layout. |
+| `referenceLines` · `referenceBands` | | `[]` | On the y axis (§10.2.1). |
+| `markers` | object[] | `[]` | Vertical lines `{ x, label?, color? }`. |
+| `legend` | object | `{ position: "top" }` | `position`: `top`, `bottom`, `none`. |
+| `cursor` | enum | `single` | `single`, `dual`, `none`: the nearest point's x and y. |
+| `zoom` | boolean | `true` | Pinch and drag on both axes; double tap returns. |
+| `width` · `height` | number | fill · `240` | Size. |
+| `summaryTo` | string | — | §10.2.7. |
+
+## 10.36 `spectrum` *(since v1.4)*
+
+Frequency content of a sampled signal: magnitude against frequency, optionally
+with a waterfall of recent spectra.
+
+```json
+{
+  "type": "spectrum",
+  "samples": "{{vibration.block}}",
+  "sampleRate": 1000,
+  "window": "hann",
+  "peaks": 3,
+  "view": "both"
+}
+```
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `samples` | number[] | — | Time-domain block. The runtime applies `window`, zero-pads to the next power of two and computes the magnitude spectrum. |
+| `sampleRate` | number | required with `samples` | Samples per second. |
+| `bins` | number[] | — | A spectrum computed elsewhere: magnitudes from 0 Hz, `binWidth` Hz apart. Used instead of `samples`. |
+| `binWidth` | number | required with `bins` | Hz per bin. |
+| `window` | enum | `hann` | `hann`, `hamming`, `blackman`, `rectangular`. |
+| `magnitude` | enum | `db` | `db` (20·log10, relative to `reference`) or `linear`. |
+| `reference` | number | `1` | 0 dB value. |
+| `averaging` | number | `1` | Exponential average over this many blocks. |
+| `xAxis` · `yAxis` | Axis | auto | Frequency axis (`scale: "log"` allowed) and magnitude axis. |
+| `peaks` | number | `0` | Label the highest peaks with frequency and magnitude. |
+| `view` | enum | `spectrum` | `spectrum`, `waterfall` or `both`. |
+| `waterfallRows` | number | `60` | Spectra kept in the waterfall, newest on top. |
+| `colorRange` | `{ low, high }` | theme | Waterfall colours. |
+| `padding` · `axisLabel` · `showGrid` · `gridColor` · `labelColor` | | `auto` · `{ size: 12 }` · `true` | Layout. |
+| `width` · `height` | number | fill · `240` | Size. |
+| `summaryTo` | string | — | Summary: `{ peaks: [{ frequency, magnitude }] }`. |
+
+A spectrum of an exact sine of frequency *f* sampled at *fs* peaks in the bin
+nearest *f*; the vectors in `conformance/plot.yaml` fix the expected bins.

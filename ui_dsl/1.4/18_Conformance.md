@@ -299,13 +299,13 @@ Runtimes claiming the Advanced Profile MUST parse and render every widget in [`1
 
 Declaring a capability absent is not a failure of conformance. Faking it is.
 
-`chart`, `table`, `dataTable`, `map`, `mediaPlayer`, `calendar`, `timeline`, `gauge`, `heatmap`, `tree`, `graph`, `networkGraph`, `codeEditor`, `terminal`, `fileExplorer`, `markdown`, `webView`, `signature`, `canvas`, `lightbox`, `qrCode`, `barcode`, `pdfViewer`, `diffViewer`, `richTextEditor`, `splitter`, `resizable`, `kanban`, `gantt`, `spreadsheet`.
+`chart`, `table`, `dataTable`, `map`, `mediaPlayer`, `calendar`, `timeline`, `gauge`, `heatmap`, `tree`, `graph`, `networkGraph`, `codeEditor`, `terminal`, `fileExplorer`, `markdown`, `webView`, `signature`, `canvas`, `lightbox`, `qrCode`, `barcode`, `pdfViewer`, `diffViewer`, `richTextEditor`, `splitter`, `resizable`, `kanban`, `gantt`, `spreadsheet`, `trend`, `linearGauge`, `xyPlot`, `spectrum`.
 
 The list is the §10.1 catalog. It had drifted — `canvas` and `lightbox` were in the catalog and gated in §18.5.2 but absent here, so a reader checking only this section saw a shorter obligation than the one §18.5.1 states.
 
 ### 18.5.2 Version-Gated Widgets
 
-- `qrCode`, `barcode`, `pdfViewer`, `diffViewer`, `richTextEditor`, `splitter`, `resizable`, `kanban`, `gantt`, `spreadsheet` — required only for runtimes claiming Advanced at **v1.4+**. A runtime claiming Advanced at v1.0–v1.3 MAY omit them.
+- `qrCode`, `barcode`, `pdfViewer`, `diffViewer`, `richTextEditor`, `splitter`, `resizable`, `kanban`, `gantt`, `spreadsheet`, `trend`, `linearGauge`, `xyPlot`, `spectrum` — required only for runtimes claiming Advanced at **v1.4+**. A runtime claiming Advanced at v1.0–v1.3 MAY omit them.
 - `canvas` — required only for runtimes claiming Advanced at v1.3+ (see [`10_Advanced_Widgets.md`](10_Advanced_Widgets.md) §10.3). A runtime claiming Advanced at v1.0 / v1.1 / v1.2 MAY omit `canvas`.
 
 Note: `opacity` and `transform` *(since v1.3)* are Core-Profile animation widgets, not Advanced — see §18.2.1 and [`16_Animations.md`](16_Animations.md) §16.11.

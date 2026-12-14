@@ -1,6 +1,7 @@
 name: Point
 description: |
-  One plotted point. `{x, y}` for a series, `{label, value}` for a category.
+  One plotted point. `{x, y}` for a series, `{label, value}` for a category,
+  or a sample `{t?, v, q?}` (§10.2.5): time, value and quality.
 
   Keys the runtime reads are declared with their types; a document may carry
   further keys, which the runtime ignores rather than refusing — an item shape
@@ -22,6 +23,15 @@ definition:
       },
       "color": {
         "$ref": "#/$defs/Color"
+      },
+      "t": {
+        "type": ["number", "string"]
+      },
+      "v": {
+        "type": ["number", "null"]
+      },
+      "q": {
+        "enum": ["good", "uncertain", "bad"]
       }
     },
     "additionalProperties": true

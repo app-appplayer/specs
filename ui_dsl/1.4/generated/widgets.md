@@ -88,6 +88,7 @@ Run `dart run tools/spec_codegen/bin/spec_codegen.dart` to regenerate.
 | `lightbox` | advanced | Advanced | v1.3 | — |
 | `limitedBox` | utility | Core | — | — |
 | `linear` | layout | Core | — | `row`, `column` |
+| `linearGauge` | advanced | Advanced | v1.4 | — |
 | `link` | navigation | Core | v1.4 | `navLink` |
 | `list` | list | Core | — | `listView`, `listview` |
 | `listItem` | list | Core | — | `listTile`, `list-tile` |
@@ -138,6 +139,7 @@ Run `dart run tools/spec_codegen/bin/spec_codegen.dart` to regenerate.
 | `slider` | input | Core | — | — |
 | `snackBar` | dialog | Core | — | `toast` |
 | `spacer` | layout | Core | — | — |
+| `spectrum` | advanced | Advanced | v1.4 | — |
 | `splitter` | layout | Advanced | v1.4 | — |
 | `spreadsheet` | advanced | Advanced | v1.4 | — |
 | `stack` | layout | Core | — | — |
@@ -156,6 +158,7 @@ Run `dart run tools/spec_codegen/bin/spec_codegen.dart` to regenerate.
 | `tooltip` | display | Core | — | — |
 | `transform` | animation | Core | v1.3 | — |
 | `tree` | advanced | Advanced | v1.0 | `treeView` |
+| `trend` | advanced | Advanced | v1.4 | — |
 | `use` | utility | Core | — | — |
 | `verticalDivider` | display | Core | — | — |
 | `view` | utility | Composition | v1.4 | — |
@@ -163,6 +166,7 @@ Run `dart run tools/spec_codegen/bin/spec_codegen.dart` to regenerate.
 | `voiceInput` | input | Client | v1.4 | — |
 | `webView` | advanced | Advanced | v1.0 | — |
 | `wrap` | layout | Core | — | — |
+| `xyPlot` | advanced | Advanced | v1.4 | — |
 
 ---
 
@@ -1286,6 +1290,7 @@ Data visualization widget with multiple chart types.
 | `data.datasets[].curve` | `string` | no | — | How this dataset's points are joined (`line` · `area`). Overrides `options.curve`. |
 | `data.datasets[].points` | `string` | no | — | Which point markers this dataset draws (`line` · `area`). Overrides `options.points`. |
 | `data.datasets[].pointRadius` | `number` | no | — | Marker radius in logical pixels. `0` draws no markers. |
+| `data.datasets[].strokeWidth` | `number` | no | — | Line width of this dataset. Overrides `options.strokeWidth`. |
 | `options` | `object` | no | {} | Rendering options |
 | `options.responsive` | `boolean` | no | true | Resize with container |
 | `options.animation.duration` | `number` | no | 1000 | Animation duration (ms) |
@@ -1298,6 +1303,15 @@ Data visualization widget with multiple chart types.
 | `options.points` | `string` | no | — | Which point markers are drawn (`line` · `area`). Omitted: `all` for `line`, `none` for `area`. |
 | `options.referenceLines` | `array<object>` | no | — | Horizontal lines at fixed values (`line` · `area` · `bar`): `{ value, label?, color?, dashed? }`. `dashed` defaults to `true`. A line outside the axis range is not drawn. |
 | `options.referenceBands` | `array<object>` | no | — | Shaded value ranges behind the data (`line` · `area` · `bar`): `{ from, to, label?, color? }`. The part outside the axis range is not drawn. |
+| `options.yAxis.step` | `number` | no | — | A tick at every multiple of `step` (§10.2.2). |
+| `options.yAxis.ticks` | `number` | no | — | About this many intervals, at a nice step (§10.2.2). Omitted with no `step`: five equal parts. |
+| `options.yAxis.scale` | `string` | no | linear | Value scale; `bar` ignores `log`. |
+| `options.yAxis.format` | `object` | no | — | `{ decimals?, prefix?: "si", grouping? }` for value labels (§10.2.2). |
+| `options.xAxis` | `object` | no | — | `{ labels?: auto | all | none, labelEvery? }`. `auto` leaves out labels that would overlap. |
+| `options.padding` | `number \| object \| string` | no | — | Plot padding: a number, `{ top?, right?, bottom?, left? }` or `"auto"` (§10.2.2). Omitted: 40 with labels, 20 without, never more than a quarter of the shorter side. |
+| `options.frame` | `boolean \| object` | no | — | `{ border?, background?, padding? }`, or `false` for no border, background or inner padding (§10.2.2). |
+| `options.axisLabel` | `object` | no | — | `{ size?, color? }` for axis labels; size defaults to 10. |
+| `options.strokeWidth` | `number` | no | 2 | Line width of every dataset. |
 | `width` | `number` | no | — | Fixed width (logical pixels) |
 | `height` | `number` | no | — | Fixed height (logical pixels) |
 | `backgroundColor` | `Color` | no | — | Legacy alias of `color`. |
@@ -2974,6 +2988,23 @@ Radial gauge for a value within a range.
 | `labelFormat` | `string` | no | {value}% | Label pattern; `{value}` is replaced by the reading. The default carries the per-cent sign because that is what every gauge written so far has been drawing — a gauge of something else writes its own pattern.  |
 | `startAngle` | `number` | no | -220 | Start angle in degrees, measured the way the painter does: `-220` with a sweep of `260` is the open-bottom dial these gauges have always drawn.  |
 | `sweepAngle` | `number` | no | 260 | Sweep span in degrees. |
+| `measure` | `object` | no | — | Unit, range, decimals, normal band and limits (§10.2.3). |
+| `unit` | `string` | no | — | Unit after the value in the label. |
+| `decimals` | `number` | no | — | Digits after the point for `{value}`. |
+| `normal` | `object` | no | — | `{ from, to }` normal band drawn on the dial. |
+| `limits` | `object` | no | — | `{ lowLow?, low?, high?, highHigh? }` alarm limits (§10.2.4). |
+| `deadband` | `number` | no | — | Hysteresis for leaving a level. |
+| `setpoint` | `number` | no | — | Target marker on the dial. |
+| `ticks` | `object` | no | — | `{ step?, minor? }` scale marks. |
+| `quality` | `string` | no | good | Quality of the reading (§10.2.5). |
+| `timestamp` | `number \| string` | no | — | Time of the reading (epoch ms or ISO 8601). |
+| `staleAfter` | `number` | no | — | Seconds after which the reading is shown as stale. |
+
+### Events
+
+| Name | Payload | Aliases |
+|---|---|---|
+| `onLimit` | `level: string`, `previous: string`, `value: number` | — |
 
 ### Examples
 
@@ -3054,9 +3085,9 @@ Time-series / numeric data graph (line, bar, area, scatter) drawn on a single se
 | `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
 | `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
 | `labelColor` | `Color` | no | — | Colour applied to the label text. |
-| `data` | `array<Point> \| array<number>` | yes | — | Points as `{ x, y }` or `{ label, value }`, or bare numbers when the x axis is just the position in the list — which is what a sparkline fed from a rolling buffer carries.  |
+| `data` | `array<any>` | yes | — | Points as `{ x, y }`, `{ label, value }` or samples `{ t?, v, q? }` (§10.2.5), or bare numbers when the x axis is just the position in the list — which is what a sparkline fed from a rolling buffer carries.  |
 | `chartType` | `string` | no | line | Chart style. Legacy alias `type` is retained for backward compatibility but avoid it — it collides with the widget-type discriminator. |
-| `width` | `number` | no | 300 | Render width in logical px. |
+| `width` | `number \| string` | no | 300 | Render width in logical px; `"fill"` takes the parent's width. |
 | `height` | `number` | no | 200 | Render height. |
 | `showGrid` | `boolean` | no | true | Draw background grid. |
 | `showLabels` | `boolean` | no | true | Draw axis labels. |
@@ -3070,6 +3101,10 @@ Time-series / numeric data graph (line, bar, area, scatter) drawn on a single se
 | `pointRadius` | `number` | no | 4 | Marker radius in logical pixels. `0` draws no markers. |
 | `referenceLines` | `array<object>` | no | — | Horizontal lines at fixed values `{ value, label?, color?, dashed? }`, as in §10.2.1. |
 | `referenceBands` | `array<object>` | no | — | Shaded value ranges `{ from, to, label?, color? }`, as in §10.2.1. |
+| `measure` | `object` | no | — | Unit, range, decimals, normal band and limits (§10.2.3). |
+| `padding` | `number \| object \| string` | no | — | Plot padding (§10.2.2). Omitted: 40 with labels, 20 without, never more than a quarter of the shorter side. |
+| `axisLabel` | `object` | no | — | `{ size?, color? }` for axis labels; size defaults to 10. |
+| `xAxis` | `object` | no | — | `{ labels?: auto | all | none, labelEvery? }` (§10.2.2). |
 
 ### Examples
 
@@ -4030,6 +4065,69 @@ Main-axis sizing: when at least one child is `expanded` / `flexible` / `spacer` 
   ]
 }
 ```
+
+---
+
+## `linearGauge`  *(advanced · Advanced · v1.4)*
+
+A straight scale with a pointer: the analog indicator of a high-performance
+HMI (ISA-101). Normal readings are neutral; colour appears only at a limit
+(§10.34, §10.2.3–§10.2.5).
+
+### Properties
+
+| Property | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
+| `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
+| `value` | `number` | yes | — | Current reading. |
+| `min` | `number` | no | — | Scale start; the measure's `min`, else 0. |
+| `max` | `number` | no | — | Scale end; the measure's `max`, else 100. |
+| `measure` | `object` | no | — | Unit, range, decimals, normal band and limits (§10.2.3). |
+| `unit` | `string` | no | — | Unit after the readout. |
+| `decimals` | `number` | no | — | Digits after the point in the readout. |
+| `normal` | `object` | no | — | `{ from, to }` normal band. |
+| `limits` | `object` | no | — | `{ lowLow?, low?, high?, highHigh? }`. |
+| `deadband` | `number` | no | — | Hysteresis for leaving a level. |
+| `setpoint` | `number` | no | — | Target marker on the scale. |
+| `orientation` | `string` | no | horizontal | Scale direction. |
+| `label` | `string` | no | — | Name shown with the readout. |
+| `showValue` | `boolean` | no | true | Show the readout. |
+| `showScale` | `boolean` | no | true | Show scale labels. |
+| `thickness` | `number` | no | 12 | Bar thickness. |
+| `width` | `number` | no | — | Width; omitted fills the parent (horizontal). |
+| `height` | `number` | no | — | Height; omitted is the content height (horizontal) or 200 (vertical). |
+| `quality` | `string` | no | good | Quality of the reading (§10.2.5). |
+| `timestamp` | `number \| string` | no | — | Time of the reading (epoch ms or ISO 8601). |
+| `staleAfter` | `number` | no | — | Seconds after which the reading is shown as stale. |
+
+### Events
+
+| Name | Payload | Aliases |
+|---|---|---|
+| `onLimit` | `level: string`, `previous: string`, `value: number` | — |
+
+### Examples
+
+#### `co2_indicator`
+
+```json
+{
+  "type": "linearGauge",
+  "value": "{{co2}}",
+  "label": "CO2",
+  "measure": { "unit": "ppm", "min": 0, "max": 2000, "normal": { "from": 400, "to": 1000 }, "limits": { "high": 1000, "highHigh": 1500 } },
+  "setpoint": 800
+}
+```
+
+State:
+
+```json
+{"co2": 820}
+```
+
+Shows: `CO2` · `820 ppm`
 
 ---
 
@@ -6404,6 +6502,63 @@ Flexible empty space inside a `linear` parent.
 
 ---
 
+## `spectrum`  *(advanced · Advanced · v1.4)*
+
+Frequency content of a sampled signal: magnitude against frequency, with an
+optional waterfall of recent spectra (§10.36). The runtime windows the block,
+zero-pads it to a power of two and computes the magnitude spectrum, or draws
+bins computed elsewhere.
+
+### Properties
+
+| Property | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
+| `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
+| `samples` | `array<number>` | no | — | Time-domain block. |
+| `sampleRate` | `number` | no | — | Samples per second; required with `samples`. |
+| `bins` | `array<number>` | no | — | Precomputed magnitudes from 0 Hz, `binWidth` apart. |
+| `binWidth` | `number` | no | — | Hz per bin; required with `bins`. |
+| `window` | `string` | no | hann | Window applied before the transform. |
+| `magnitude` | `string` | no | db | Magnitude scale. |
+| `reference` | `number` | no | 1 | Value drawn as 0 dB. |
+| `averaging` | `number` | no | 1 | Exponential average over this many blocks. |
+| `xAxis` | `object` | no | — | Frequency axis (§10.2.2); `scale: "log"` allowed. |
+| `yAxis` | `object` | no | — | Magnitude axis (§10.2.2). |
+| `peaks` | `number` | no | 0 | Label the highest peaks. |
+| `view` | `string` | no | spectrum | What is drawn. |
+| `waterfallRows` | `number` | no | 60 | Spectra kept in the waterfall. |
+| `colorRange` | `object` | no | — | `{ low, high }` waterfall colours. |
+| `padding` | `number \| object \| string` | no | auto | Plot padding. |
+| `axisLabel` | `object` | no | — | `{ size?, color? }`; size defaults to 12. |
+| `showGrid` | `boolean` | no | true | Draw the grid. |
+| `gridColor` | `Color` | no | — | Grid colour. |
+| `labelColor` | `Color` | no | — | Label colour. |
+| `width` | `number` | no | — | Width; omitted fills the parent. |
+| `height` | `number` | no | 240 | Height. |
+| `summaryTo` | `string` | no | — | State path for `{ peaks: [{ frequency, magnitude }] }`. |
+
+### Examples
+
+#### `vibration_block`
+
+```json
+{
+  "type": "spectrum",
+  "samples": "{{block}}",
+  "sampleRate": 1000,
+  "peaks": 1
+}
+```
+
+State:
+
+```json
+{"block": [0, 0.59, 0.95, 0.95, 0.59, 0, -0.59, -0.95, -0.95, -0.59, 0, 0.59, 0.95, 0.95, 0.59, 0, -0.59, -0.95, -0.95, -0.59]}
+```
+
+---
+
 ## `splitter`  *(layout · Advanced · v1.4)*
 
 Panes separated by draggable gutters.
@@ -7278,6 +7433,80 @@ Hierarchical tree view with expandable nodes.
 
 ---
 
+## `trend`  *(advanced · Advanced · v1.4)*
+
+Live and recent values of measured quantities against time — the trend view
+of an instrument, data logger or HMI. Where `graph` draws a list it is
+given, `trend` keeps its own time-ordered buffer: a document binds the
+current value and the runtime collects the history (§10.33). Layout, axes,
+measures, alarm levels, quality, reduction and summary follow §10.2.2–§10.2.7.
+
+### Properties
+
+| Property | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
+| `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
+| `series` | `array<object>` | yes | — | `{ label?, value?, time?, quality?, data?, measure?, axis?, role?, color?, strokeWidth?, curve?, points?, pointRadius? }`. Each change of `value`, `time` or `quality` appends a sample; an unchanged reading is held flat to the present and is not a gap. `data` is history (samples or bare numbers `interval` apart). `axis`: `left` · `right`. `role: "reference"` draws a muted comparison trace.  |
+| `window` | `number` | no | 600 | Seconds of time across the plot. |
+| `capacity` | `number` | no | 10000 | Samples kept per series; the oldest are dropped first. |
+| `interval` | `number` | no | 1 | Seconds between bare-number samples in `data`. |
+| `mode` | `string` | no | roll | `roll` scrolls as time passes; `sweep` redraws from the left edge each window. |
+| `yAxis` | `object` | no | — | Left value axis (§10.2.2). |
+| `yAxisRight` | `object` | no | — | Right value axis, drawn when a series uses it. |
+| `xAxis` | `object` | no | — | Time axis: `format` `relative` · `clock` · `elapsed`, `labels`. |
+| `padding` | `number \| object \| string` | no | auto | Plot padding (§10.2.2). |
+| `axisLabel` | `object` | no | — | `{ size?, color? }`; size defaults to 12. |
+| `showGrid` | `boolean` | no | true | Draw the grid. |
+| `gridColor` | `Color` | no | — | Grid colour. |
+| `labelColor` | `Color` | no | — | Label colour. |
+| `width` | `number` | no | — | Width; omitted fills the parent's width. |
+| `height` | `number` | no | 200 | Height. |
+| `referenceLines` | `array<object>` | no | — | `{ value, label?, color?, dashed? }` on the left axis. |
+| `referenceBands` | `array<object>` | no | — | `{ from, to, label?, color? }` on the left axis. |
+| `markers` | `array<object>` | no | — | Vertical event lines `{ t, label?, color? }`. |
+| `gapAfter` | `number` | no | — | Seconds; two stored samples further apart break the line. A held reading is not a gap. Default 5 × interval. |
+| `staleAfter` | `number` | no | — | Seconds after which the newest sample is shown as stale. |
+| `reduction` | `string` | no | minmax | How a series denser than the plot is reduced (§10.2.6). |
+| `legend` | `object` | no | — | `{ position?: top | bottom | none, values?: [last, min, max, avg, rms, pp] }`. |
+| `cursor` | `string` | no | single | Tap readout; `dual` adds the differences between two cursors. |
+| `zoom` | `boolean` | no | true | Pinch and drag the time axis; double tap or Live returns. |
+| `trigger` | `object` | no | — | `{ series?, level, edge?, position? }` — sweep start at a level crossing. |
+| `persistence` | `number` | no | 0 | Earlier sweeps drawn faded in `sweep` mode. |
+| `paused` | `boolean` | no | false | Freeze the view while samples keep being collected. |
+| `summaryTo` | `string` | no | — | State path for the plot summary (§10.2.7). |
+
+### Events
+
+| Name | Payload | Aliases |
+|---|---|---|
+| `onLimit` | `series: number`, `level: string`, `previous: string`, `value: number` | — |
+
+### Examples
+
+#### `live_co2_and_temperature`
+
+```json
+{
+  "type": "trend",
+  "window": 600,
+  "series": [
+    { "label": "CO2", "value": "{{co2}}", "measure": "{{meta.co2}}", "curve": "monotone" },
+    { "label": "Temp", "value": "{{temp}}", "axis": "right", "measure": "{{meta.temp}}" }
+  ],
+  "legend": { "values": ["last", "min", "max"] },
+  "staleAfter": 30
+}
+```
+
+State:
+
+```json
+{"co2": 820, "temp": 23.5, "meta": {"co2": {"unit": "ppm", "min": 0, "max": 5000, "normal": {"from": 400, "to": 1000}, "limits": {"high": 1000, "highHigh": 2000}, "deadband": 50}, "temp": {"unit": "°C", "min": 0, "max": 50, "decimals": 1}}}
+```
+
+---
+
 ## `use`  *(utility · Core)*
 
 Instantiates a named template (see §9.6).
@@ -7652,4 +7881,55 @@ Flow layout that wraps children to the next line when they exceed available widt
 ```
 
 Shows: `item 1` · `item 6`
+
+---
+
+## `xyPlot`  *(advanced · Advanced · v1.4)*
+
+One quantity against another — a characteristic curve, a calibration curve,
+a Lissajous figure. Both axes are numeric and either may be logarithmic
+(§10.35, §10.2.2).
+
+### Properties
+
+| Property | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `click` | `Action` | no | — | Action fired when the widget is tapped. Runtime wraps the widget in a gesture surface and dispatches the action on tap. Widget-local activation surfaces (`button.onTap`, `iconButton.onTap`, `richText.spans[].onTap`, …) remain canonical for those widgets and are NOT replaced by `click`; `click` is the universal fallback for widgets that have no dedicated activation slot.  |
+| `tooltip` | `string` | no | — | Hover / long-press tooltip text. Runtime wraps the widget in a `Tooltip` surface.  |
+| `series` | `array<object>` | yes | — | `{ label?, data, color?, line?, points?, pointRadius?, strokeWidth?, curve?, role? }`; `data` is `{ x, y }` objects or `[x, y]` pairs. |
+| `xAxis` | `object` | no | — | Horizontal axis (§10.2.2). |
+| `yAxis` | `object` | no | — | Vertical axis (§10.2.2). |
+| `padding` | `number \| object \| string` | no | auto | Plot padding. |
+| `axisLabel` | `object` | no | — | `{ size?, color? }`; size defaults to 12. |
+| `showGrid` | `boolean` | no | true | Draw the grid. |
+| `gridColor` | `Color` | no | — | Grid colour. |
+| `labelColor` | `Color` | no | — | Label colour. |
+| `referenceLines` | `array<object>` | no | — | Horizontal lines on the y axis. |
+| `referenceBands` | `array<object>` | no | — | Shaded y ranges. |
+| `markers` | `array<object>` | no | — | Vertical lines `{ x, label?, color? }`. |
+| `legend` | `object` | no | — | `{ position?: top | bottom | none }`. |
+| `cursor` | `string` | no | single | Nearest-point readout. |
+| `zoom` | `boolean` | no | true | Pinch and drag on both axes; double tap returns. |
+| `width` | `number` | no | — | Width; omitted fills the parent. |
+| `height` | `number` | no | 240 | Height. |
+| `summaryTo` | `string` | no | — | State path for the plot summary (§10.2.7). |
+
+### Examples
+
+#### `diode_curve`
+
+```json
+{
+  "type": "xyPlot",
+  "series": [ { "label": "Measured", "data": "{{curve}}", "points": "all" } ],
+  "xAxis": { "unit": "V" },
+  "yAxis": { "unit": "A", "scale": "log", "format": { "prefix": "si" } }
+}
+```
+
+State:
+
+```json
+{"curve": [[0.1, 0.000001], [0.3, 0.00005], [0.5, 0.002], [0.6, 0.02], [0.7, 0.2]]}
+```
 

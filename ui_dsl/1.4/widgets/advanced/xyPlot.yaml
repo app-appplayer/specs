@@ -1,0 +1,78 @@
+type: xyPlot
+category: advanced
+profile: Advanced
+since: v1.4
+description: |
+  One quantity against another — a characteristic curve, a calibration curve,
+  a Lissajous figure. Both axes are numeric and either may be logarithmic
+  (§10.35, §10.2.2).
+properties:
+  series:
+    type: "array<object>"
+    required: true
+    description: "`{ label?, data, color?, line?, points?, pointRadius?, strokeWidth?, curve?, role? }`; `data` is `{ x, y }` objects or `[x, y]` pairs."
+  xAxis:
+    type: "object"
+    description: "Horizontal axis (§10.2.2)."
+  yAxis:
+    type: "object"
+    description: "Vertical axis (§10.2.2)."
+  padding:
+    type: "number | object | string"
+    default: "auto"
+    description: "Plot padding."
+  axisLabel:
+    type: "object"
+    description: "`{ size?, color? }`; size defaults to 12."
+  showGrid:
+    type: "boolean"
+    default: true
+    description: "Draw the grid."
+  gridColor:
+    type: "Color"
+    description: "Grid colour."
+  labelColor:
+    type: "Color"
+    description: "Label colour."
+  referenceLines:
+    type: "array<object>"
+    description: "Horizontal lines on the y axis."
+  referenceBands:
+    type: "array<object>"
+    description: "Shaded y ranges."
+  markers:
+    type: "array<object>"
+    description: "Vertical lines `{ x, label?, color? }`."
+  legend:
+    type: "object"
+    description: "`{ position?: top | bottom | none }`."
+  cursor:
+    type: "string"
+    enum: ["single", "dual", "none"]
+    default: "single"
+    description: "Nearest-point readout."
+  zoom:
+    type: "boolean"
+    default: true
+    description: "Pinch and drag on both axes; double tap returns."
+  width:
+    type: "number"
+    description: "Width; omitted fills the parent."
+  height:
+    type: "number"
+    default: 240
+    description: "Height."
+  summaryTo:
+    type: "string"
+    description: "State path for the plot summary (§10.2.7)."
+examples:
+  - name: diode_curve
+    state: |
+      {"curve": [[0.1, 0.000001], [0.3, 0.00005], [0.5, 0.002], [0.6, 0.02], [0.7, 0.2]]}
+    dsl: |
+      {
+        "type": "xyPlot",
+        "series": [ { "label": "Measured", "data": "{{curve}}", "points": "all" } ],
+        "xAxis": { "unit": "V" },
+        "yAxis": { "unit": "A", "scale": "log", "format": { "prefix": "si" } }
+      }

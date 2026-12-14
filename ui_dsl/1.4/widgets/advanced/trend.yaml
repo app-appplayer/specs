@@ -1,0 +1,140 @@
+type: trend
+category: advanced
+profile: Advanced
+since: v1.4
+description: |
+  Live and recent values of measured quantities against time — the trend view
+  of an instrument, data logger or HMI. Where `graph` draws a list it is
+  given, `trend` keeps its own time-ordered buffer: a document binds the
+  current value and the runtime collects the history (§10.33). Layout, axes,
+  measures, alarm levels, quality, reduction and summary follow §10.2.2–§10.2.7.
+properties:
+  series:
+    type: "array<object>"
+    required: true
+    description: |
+      `{ label?, value?, time?, quality?, data?, measure?, axis?, role?, color?,
+      strokeWidth?, curve?, points?, pointRadius? }`. Each change of `value`,
+      `time` or `quality` appends a sample; an unchanged reading is held flat
+      to the present and is not a gap. `data` is history (samples or bare numbers `interval`
+      apart). `axis`: `left` · `right`. `role: "reference"` draws a muted
+      comparison trace.
+  window:
+    type: "number"
+    default: 600
+    description: "Seconds of time across the plot."
+  capacity:
+    type: "number"
+    default: 10000
+    description: "Samples kept per series; the oldest are dropped first."
+  interval:
+    type: "number"
+    default: 1
+    description: "Seconds between bare-number samples in `data`."
+  mode:
+    type: "string"
+    enum: ["roll", "sweep"]
+    default: "roll"
+    description: "`roll` scrolls as time passes; `sweep` redraws from the left edge each window."
+  yAxis:
+    type: "object"
+    description: "Left value axis (§10.2.2)."
+  yAxisRight:
+    type: "object"
+    description: "Right value axis, drawn when a series uses it."
+  xAxis:
+    type: "object"
+    description: "Time axis: `format` `relative` · `clock` · `elapsed`, `labels`."
+  padding:
+    type: "number | object | string"
+    default: "auto"
+    description: "Plot padding (§10.2.2)."
+  axisLabel:
+    type: "object"
+    description: "`{ size?, color? }`; size defaults to 12."
+  showGrid:
+    type: "boolean"
+    default: true
+    description: "Draw the grid."
+  gridColor:
+    type: "Color"
+    description: "Grid colour."
+  labelColor:
+    type: "Color"
+    description: "Label colour."
+  width:
+    type: "number"
+    description: "Width; omitted fills the parent's width."
+  height:
+    type: "number"
+    default: 200
+    description: "Height."
+  referenceLines:
+    type: "array<object>"
+    description: "`{ value, label?, color?, dashed? }` on the left axis."
+  referenceBands:
+    type: "array<object>"
+    description: "`{ from, to, label?, color? }` on the left axis."
+  markers:
+    type: "array<object>"
+    description: "Vertical event lines `{ t, label?, color? }`."
+  gapAfter:
+    type: "number"
+    description: "Seconds; two stored samples further apart break the line. A held reading is not a gap. Default 5 × interval."
+  staleAfter:
+    type: "number"
+    description: "Seconds after which the newest sample is shown as stale."
+  reduction:
+    type: "string"
+    enum: ["minmax", "lttb", "none"]
+    default: "minmax"
+    description: "How a series denser than the plot is reduced (§10.2.6)."
+  legend:
+    type: "object"
+    description: "`{ position?: top | bottom | none, values?: [last, min, max, avg, rms, pp] }`."
+  cursor:
+    type: "string"
+    enum: ["single", "dual", "none"]
+    default: "single"
+    description: "Tap readout; `dual` adds the differences between two cursors."
+  zoom:
+    type: "boolean"
+    default: true
+    description: "Pinch and drag the time axis; double tap or Live returns."
+  trigger:
+    type: "object"
+    description: "`{ series?, level, edge?, position? }` — sweep start at a level crossing."
+  persistence:
+    type: "number"
+    default: 0
+    description: "Earlier sweeps drawn faded in `sweep` mode."
+  paused:
+    type: "boolean"
+    default: false
+    description: "Freeze the view while samples keep being collected."
+  summaryTo:
+    type: "string"
+    description: "State path for the plot summary (§10.2.7)."
+events:
+  onLimit:
+    description: "Fired when a series' alarm level changes (§10.2.4)."
+    payload:
+      series: number
+      level: string
+      previous: string
+      value: number
+examples:
+  - name: live_co2_and_temperature
+    state: |
+      {"co2": 820, "temp": 23.5, "meta": {"co2": {"unit": "ppm", "min": 0, "max": 5000, "normal": {"from": 400, "to": 1000}, "limits": {"high": 1000, "highHigh": 2000}, "deadband": 50}, "temp": {"unit": "°C", "min": 0, "max": 50, "decimals": 1}}}
+    dsl: |
+      {
+        "type": "trend",
+        "window": 600,
+        "series": [
+          { "label": "CO2", "value": "{{co2}}", "measure": "{{meta.co2}}", "curve": "monotone" },
+          { "label": "Temp", "value": "{{temp}}", "axis": "right", "measure": "{{meta.temp}}" }
+        ],
+        "legend": { "values": ["last", "min", "max"] },
+        "staleAfter": 30
+      }

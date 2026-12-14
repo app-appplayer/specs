@@ -9,10 +9,11 @@ properties:
     type: Color
     description: "Colour applied to the label text."
   data:
-    type: ["array<Point>", "array<number>"]
+    type: "array<any>"
     required: true
     description: |
-      Points as `{ x, y }` or `{ label, value }`, or bare numbers when the
+      Points as `{ x, y }`, `{ label, value }` or samples `{ t?, v, q? }`
+      (§10.2.5), or bare numbers when the
       x axis is just the position in the list — which is what a sparkline
       fed from a rolling buffer carries.
   chartType:
@@ -21,9 +22,9 @@ properties:
     default: "line"
     description: "Chart style. Legacy alias `type` is retained for backward compatibility but avoid it — it collides with the widget-type discriminator."
   width:
-    type: "number"
+    type: "number | string"
     default: 300
-    description: "Render width in logical px."
+    description: "Render width in logical px; `\"fill\"` takes the parent's width."
   height:
     type: "number"
     default: 200
@@ -73,6 +74,18 @@ properties:
   referenceBands:
     type: "array<object>"
     description: "Shaded value ranges `{ from, to, label?, color? }`, as in §10.2.1."
+  measure:
+    type: "object"
+    description: "Unit, range, decimals, normal band and limits (§10.2.3)."
+  padding:
+    type: "number | object | string"
+    description: "Plot padding (§10.2.2). Omitted: 40 with labels, 20 without, never more than a quarter of the shorter side."
+  axisLabel:
+    type: "object"
+    description: "`{ size?, color? }` for axis labels; size defaults to 10."
+  xAxis:
+    type: "object"
+    description: "`{ labels?: auto | all | none, labelEvery? }` (§10.2.2)."
 # examples migrated verbatim from prose JSON fences.
 examples:
   - name: prose_example_0

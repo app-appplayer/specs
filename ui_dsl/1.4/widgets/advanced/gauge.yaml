@@ -59,6 +59,48 @@ properties:
     type: "number"
     default: 260
     description: "Sweep span in degrees."
+  measure:
+    type: "object"
+    description: "Unit, range, decimals, normal band and limits (§10.2.3)."
+  unit:
+    type: "string"
+    description: "Unit after the value in the label."
+  decimals:
+    type: "number"
+    description: "Digits after the point for `{value}`."
+  normal:
+    type: "object"
+    description: "`{ from, to }` normal band drawn on the dial."
+  limits:
+    type: "object"
+    description: "`{ lowLow?, low?, high?, highHigh? }` alarm limits (§10.2.4)."
+  deadband:
+    type: "number"
+    description: "Hysteresis for leaving a level."
+  setpoint:
+    type: "number"
+    description: "Target marker on the dial."
+  ticks:
+    type: "object"
+    description: "`{ step?, minor? }` scale marks."
+  quality:
+    type: "string"
+    enum: ["good", "uncertain", "bad"]
+    default: "good"
+    description: "Quality of the reading (§10.2.5)."
+  timestamp:
+    type: "number | string"
+    description: "Time of the reading (epoch ms or ISO 8601)."
+  staleAfter:
+    type: "number"
+    description: "Seconds after which the reading is shown as stale."
+events:
+  onLimit:
+    description: "Fired when the alarm level changes (§10.2.4)."
+    payload:
+      level: string
+      previous: string
+      value: number
 # examples migrated verbatim from prose JSON fences.
 examples:
   - name: prose_example_0

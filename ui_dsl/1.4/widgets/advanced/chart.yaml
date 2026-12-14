@@ -59,6 +59,9 @@ properties:
   data.datasets[].pointRadius:
     type: "number"
     description: "Marker radius in logical pixels. `0` draws no markers."
+  data.datasets[].strokeWidth:
+    type: "number"
+    description: "Line width of this dataset. Overrides `options.strokeWidth`."
   options:
     type: "object"
     default: "{}"
@@ -103,6 +106,36 @@ properties:
   options.referenceBands:
     type: "array<object>"
     description: "Shaded value ranges behind the data (`line` · `area` · `bar`): `{ from, to, label?, color? }`. The part outside the axis range is not drawn."
+  options.yAxis.step:
+    type: "number"
+    description: "A tick at every multiple of `step` (§10.2.2)."
+  options.yAxis.ticks:
+    type: "number"
+    description: "About this many intervals, at a nice step (§10.2.2). Omitted with no `step`: five equal parts."
+  options.yAxis.scale:
+    type: "string"
+    enum: ["linear", "log"]
+    default: "linear"
+    description: "Value scale; `bar` ignores `log`."
+  options.yAxis.format:
+    type: "object"
+    description: "`{ decimals?, prefix?: \"si\", grouping? }` for value labels (§10.2.2)."
+  options.xAxis:
+    type: "object"
+    description: "`{ labels?: auto | all | none, labelEvery? }`. `auto` leaves out labels that would overlap."
+  options.padding:
+    type: "number | object | string"
+    description: "Plot padding: a number, `{ top?, right?, bottom?, left? }` or `\"auto\"` (§10.2.2). Omitted: 40 with labels, 20 without, never more than a quarter of the shorter side."
+  options.frame:
+    type: "boolean | object"
+    description: "`{ border?, background?, padding? }`, or `false` for no border, background or inner padding (§10.2.2)."
+  options.axisLabel:
+    type: "object"
+    description: "`{ size?, color? }` for axis labels; size defaults to 10."
+  options.strokeWidth:
+    type: "number"
+    default: 2
+    description: "Line width of every dataset."
   width:
     type: "number"
     default: null

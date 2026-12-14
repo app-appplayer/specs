@@ -23,7 +23,7 @@ Format per widget:
 - properties: `click?: Action`, `tooltip?: string`, `width?: Dimension`
 
 ### `chart` *(since v1.0)*
-- properties: `click?: Action`, `tooltip?: string`, `colors?: array<Color>`, `primaryColor?: Color`, `showGrid?: boolean`, `showLabels?: boolean`, `showLegend?: boolean`, `labelColor?: Color`, `chartType: string`, `data: object | array`, `data.datasets[].label?: string`, `data.datasets[].data: array<number>`, `data.datasets[].borderColor?: string`, `data.datasets[].backgroundColor?: string`, `data.datasets[].curve?: string`, `data.datasets[].points?: string`, `data.datasets[].pointRadius?: number`, `options?: object`, `options.responsive?: boolean`, `options.animation.duration?: number`, `options.legend.position?: string`, `options.yAxis.min?: number`, `options.yAxis.max?: number`, `options.yAxis.minSpan?: number`, `options.yAxis.unit?: string`, `options.curve?: string`, `options.points?: string`, `options.referenceLines?: array<object>`, `options.referenceBands?: array<object>`, `width?: number`, `height?: number`, `backgroundColor?: Color`, `gridColor?: Color`, `title?: string`
+- properties: `click?: Action`, `tooltip?: string`, `colors?: array<Color>`, `primaryColor?: Color`, `showGrid?: boolean`, `showLabels?: boolean`, `showLegend?: boolean`, `labelColor?: Color`, `chartType: string`, `data: object | array`, `data.datasets[].label?: string`, `data.datasets[].data: array<number>`, `data.datasets[].borderColor?: string`, `data.datasets[].backgroundColor?: string`, `data.datasets[].curve?: string`, `data.datasets[].points?: string`, `data.datasets[].pointRadius?: number`, `data.datasets[].strokeWidth?: number`, `options?: object`, `options.responsive?: boolean`, `options.animation.duration?: number`, `options.legend.position?: string`, `options.yAxis.min?: number`, `options.yAxis.max?: number`, `options.yAxis.minSpan?: number`, `options.yAxis.unit?: string`, `options.curve?: string`, `options.points?: string`, `options.referenceLines?: array<object>`, `options.referenceBands?: array<object>`, `options.yAxis.step?: number`, `options.yAxis.ticks?: number`, `options.yAxis.scale?: string`, `options.yAxis.format?: object`, `options.xAxis?: object`, `options.padding?: number | object | string`, `options.frame?: boolean | object`, `options.axisLabel?: object`, `options.strokeWidth?: number`, `width?: number`, `height?: number`, `backgroundColor?: Color`, `gridColor?: Color`, `title?: string`
 
 ### `codeEditor` *(since v1.0)*
 - aliases: `code`
@@ -45,10 +45,11 @@ Format per widget:
 
 ### `gauge` *(since v1.0)*
 - aliases: `meter`
-- properties: `click?: Action`, `tooltip?: string`, `value: number`, `min?: number`, `max?: number`, `segments?: array<Segment>`, `size?: number`, `strokeWidth?: number`, `backgroundColor?: Color`, `valueColor?: Color`, `showLabel?: boolean`, `labelFormat?: string`, `startAngle?: number`, `sweepAngle?: number`
+- properties: `click?: Action`, `tooltip?: string`, `value: number`, `min?: number`, `max?: number`, `segments?: array<Segment>`, `size?: number`, `strokeWidth?: number`, `backgroundColor?: Color`, `valueColor?: Color`, `showLabel?: boolean`, `labelFormat?: string`, `startAngle?: number`, `sweepAngle?: number`, `measure?: object`, `unit?: string`, `decimals?: number`, `normal?: object`, `limits?: object`, `deadband?: number`, `setpoint?: number`, `ticks?: object`, `quality?: string`, `timestamp?: number | string`, `staleAfter?: number`
+- events: `onLimit`
 
 ### `graph` *(since v1.0)*
-- properties: `click?: Action`, `tooltip?: string`, `labelColor?: Color`, `data: array<Point> | array<number>`, `chartType?: string`, `width?: number`, `height?: number`, `showGrid?: boolean`, `showLabels?: boolean`, `lineColor?: Color`, `fillColor?: Color`, `gridColor?: Color`, `strokeWidth?: number`, `yAxis?: object`, `curve?: string`, `points?: string`, `pointRadius?: number`, `referenceLines?: array<object>`, `referenceBands?: array<object>`
+- properties: `click?: Action`, `tooltip?: string`, `labelColor?: Color`, `data: array<any>`, `chartType?: string`, `width?: number | string`, `height?: number`, `showGrid?: boolean`, `showLabels?: boolean`, `lineColor?: Color`, `fillColor?: Color`, `gridColor?: Color`, `strokeWidth?: number`, `yAxis?: object`, `curve?: string`, `points?: string`, `pointRadius?: number`, `referenceLines?: array<object>`, `referenceBands?: array<object>`, `measure?: object`, `padding?: number | object | string`, `axisLabel?: object`, `xAxis?: object`
 
 ### `heatmap` *(since v1.0)*
 - properties: `click?: Action`, `tooltip?: string`, `cellGap?: Dimension`, `colorScheme?: string`, `columns?: number`, `maxValue?: number`, `minValue?: number`, `showLabels?: boolean`, `data: array | binding`, `columnLabels?: array<string>`, `rowLabels?: array<string>`, `cellSize?: number`, `colorRange?: { low, high }`, `colorRange.low?: Color`, `colorRange.high?: Color`, `showValues?: boolean`, `onCellTap?: Action`
@@ -59,6 +60,10 @@ Format per widget:
 
 ### `lightbox` *(since v1.3)*
 - properties: `click?: Action`, `tooltip?: string`, `images: array<AssetRef>`, `initialIndex?: number`, `allowZoom?: boolean`, `maxZoom?: number`, `allowSwipe?: boolean`, `backgroundColor?: Color`, `onIndexChanged?: Action`, `onClose?: Action`
+
+### `linearGauge` *(since v1.4)*
+- properties: `click?: Action`, `tooltip?: string`, `value: number`, `min?: number`, `max?: number`, `measure?: object`, `unit?: string`, `decimals?: number`, `normal?: object`, `limits?: object`, `deadband?: number`, `setpoint?: number`, `orientation?: string`, `label?: string`, `showValue?: boolean`, `showScale?: boolean`, `thickness?: number`, `width?: number`, `height?: number`, `quality?: string`, `timestamp?: number | string`, `staleAfter?: number`
+- events: `onLimit`
 
 ### `map` *(since v1.0)*
 - properties: `click?: Action`, `tooltip?: string`, `markerColor?: Color`, `showCoordinates?: boolean`, `showGrid?: boolean`, `height?: Dimension`, `interactive?: boolean`, `center?: { latitude, longitude }`, `latitude?: number`, `longitude?: number`, `zoom?: number`, `mapType?: string`, `markers?: array<Marker>`, `markers[].id: string`, `markers[].latitude: number`, `markers[].longitude: number`, `markers[].label?: string`, `markers[].icon?: string`, `markers[].color?: string`, `overlays?: array<Overlay>`, `overlays[].type: string`, `overlays[].points?: array<object{ latitude: number, longitude: number }>`, `overlays[].fillColor?: string`, `overlays[].strokeColor?: string`, `overlays[].strokeWidth?: number`, `onMarkerTap?: Action`, `onMapTap?: Action`, `backgroundColor?: Color`, `gridColor?: Color`, `width?: Dimension`
@@ -86,6 +91,9 @@ Format per widget:
 ### `signature` *(since v1.0)*
 - properties: `click?: Action`, `tooltip?: string`, `onSignatureStart?: Action`, `borderWidth?: Dimension`, `binding?: binding`, `penColor?: Color`, `penWidth?: number`, `width?: number`, `height?: number`, `backgroundColor?: Color`, `borderColor?: Color`, `showClearButton?: boolean`, `showGuide?: boolean`, `onSignatureEnd?: Action`, `onClear?: Action`
 
+### `spectrum` *(since v1.4)*
+- properties: `click?: Action`, `tooltip?: string`, `samples?: array<number>`, `sampleRate?: number`, `bins?: array<number>`, `binWidth?: number`, `window?: string`, `magnitude?: string`, `reference?: number`, `averaging?: number`, `xAxis?: object`, `yAxis?: object`, `peaks?: number`, `view?: string`, `waterfallRows?: number`, `colorRange?: object`, `padding?: number | object | string`, `axisLabel?: object`, `showGrid?: boolean`, `gridColor?: Color`, `labelColor?: Color`, `width?: number`, `height?: number`, `summaryTo?: string`
+
 ### `spreadsheet` *(since v1.4)*
 - properties: `click?: Action`, `tooltip?: string`, `data: array<array> | binding`, `columns?: array<object>`, `rowHeaders?: boolean`, `columnHeaders?: boolean`, `editable?: boolean`, `formulas?: boolean`, `frozenRows?: number`, `frozenColumns?: number`
 - events: `onChange`, `onCellSelect`
@@ -103,8 +111,15 @@ Format per widget:
 - aliases: `treeView`
 - properties: `click?: Action`, `tooltip?: string`, `checkable?: boolean`, `checkedKeys?: array<string> | binding`, `draggable?: boolean`, `data: array | binding`, `childrenKey?: string`, `indentation?: number`, `itemPadding?: EdgeInsets`, `itemTemplate?: Widget`, `expandable?: boolean`, `initiallyExpanded?: boolean`, `selectable?: boolean`, `showLines?: boolean`, `selectedColor?: Color`, `lineColor?: Color`, `width?: number`, `height?: number`, `onDrop?: Action`, `onNodeTap?: Action`, `onSelect?: Action`, `onExpand?: Action`, `onCollapse?: Action`
 
+### `trend` *(since v1.4)*
+- properties: `click?: Action`, `tooltip?: string`, `series: array<object>`, `window?: number`, `capacity?: number`, `interval?: number`, `mode?: string`, `yAxis?: object`, `yAxisRight?: object`, `xAxis?: object`, `padding?: number | object | string`, `axisLabel?: object`, `showGrid?: boolean`, `gridColor?: Color`, `labelColor?: Color`, `width?: number`, `height?: number`, `referenceLines?: array<object>`, `referenceBands?: array<object>`, `markers?: array<object>`, `gapAfter?: number`, `staleAfter?: number`, `reduction?: string`, `legend?: object`, `cursor?: string`, `zoom?: boolean`, `trigger?: object`, `persistence?: number`, `paused?: boolean`, `summaryTo?: string`
+- events: `onLimit`
+
 ### `webView` *(since v1.0)*
 - properties: `click?: Action`, `tooltip?: string`, `url?: string`, `html?: string`, `allowNavigation?: boolean`, `enableJavaScript?: boolean`, `enableZoom?: boolean`, `width?: number`, `height?: number`, `onPageStarted?: Action`, `onPageFinished?: Action`, `onError?: Action`, `backgroundColor?: Color`
+
+### `xyPlot` *(since v1.4)*
+- properties: `click?: Action`, `tooltip?: string`, `series: array<object>`, `xAxis?: object`, `yAxis?: object`, `padding?: number | object | string`, `axisLabel?: object`, `showGrid?: boolean`, `gridColor?: Color`, `labelColor?: Color`, `referenceLines?: array<object>`, `referenceBands?: array<object>`, `markers?: array<object>`, `legend?: object`, `cursor?: string`, `zoom?: boolean`, `width?: number`, `height?: number`, `summaryTo?: string`
 
 ## Animation
 

@@ -1,0 +1,100 @@
+type: spectrum
+category: advanced
+profile: Advanced
+since: v1.4
+description: |
+  Frequency content of a sampled signal: magnitude against frequency, with an
+  optional waterfall of recent spectra (§10.36). The runtime windows the block,
+  zero-pads it to a power of two and computes the magnitude spectrum, or draws
+  bins computed elsewhere.
+properties:
+  samples:
+    type: "array<number>"
+    description: "Time-domain block."
+  sampleRate:
+    type: "number"
+    description: "Samples per second; required with `samples`."
+  bins:
+    type: "array<number>"
+    description: "Precomputed magnitudes from 0 Hz, `binWidth` apart."
+  binWidth:
+    type: "number"
+    description: "Hz per bin; required with `bins`."
+  window:
+    type: "string"
+    enum: ["hann", "hamming", "blackman", "rectangular"]
+    default: "hann"
+    description: "Window applied before the transform."
+  magnitude:
+    type: "string"
+    enum: ["db", "linear"]
+    default: "db"
+    description: "Magnitude scale."
+  reference:
+    type: "number"
+    default: 1
+    description: "Value drawn as 0 dB."
+  averaging:
+    type: "number"
+    default: 1
+    description: "Exponential average over this many blocks."
+  xAxis:
+    type: "object"
+    description: "Frequency axis (§10.2.2); `scale: \"log\"` allowed."
+  yAxis:
+    type: "object"
+    description: "Magnitude axis (§10.2.2)."
+  peaks:
+    type: "number"
+    default: 0
+    description: "Label the highest peaks."
+  view:
+    type: "string"
+    enum: ["spectrum", "waterfall", "both"]
+    default: "spectrum"
+    description: "What is drawn."
+  waterfallRows:
+    type: "number"
+    default: 60
+    description: "Spectra kept in the waterfall."
+  colorRange:
+    type: "object"
+    description: "`{ low, high }` waterfall colours."
+  padding:
+    type: "number | object | string"
+    default: "auto"
+    description: "Plot padding."
+  axisLabel:
+    type: "object"
+    description: "`{ size?, color? }`; size defaults to 12."
+  showGrid:
+    type: "boolean"
+    default: true
+    description: "Draw the grid."
+  gridColor:
+    type: "Color"
+    description: "Grid colour."
+  labelColor:
+    type: "Color"
+    description: "Label colour."
+  width:
+    type: "number"
+    description: "Width; omitted fills the parent."
+  height:
+    type: "number"
+    default: 240
+    description: "Height."
+  summaryTo:
+    type: "string"
+    description: "State path for `{ peaks: [{ frequency, magnitude }] }`."
+examples:
+  - name: vibration_block
+    state: |
+      {"block": [0, 0.59, 0.95, 0.95, 0.59, 0, -0.59, -0.95, -0.95, -0.59, 0, 0.59, 0.95, 0.95, 0.59, 0, -0.59, -0.95, -0.95, -0.59]}
+    dsl: |
+      {
+        "type": "spectrum",
+        "samples": "{{block}}",
+        "sampleRate": 1000,
+        "peaks": 1
+      }

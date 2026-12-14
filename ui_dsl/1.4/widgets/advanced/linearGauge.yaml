@@ -1,0 +1,97 @@
+type: linearGauge
+category: advanced
+profile: Advanced
+since: v1.4
+description: |
+  A straight scale with a pointer: the analog indicator of a high-performance
+  HMI (ISA-101). Normal readings are neutral; colour appears only at a limit
+  (§10.34, §10.2.3–§10.2.5).
+properties:
+  value:
+    type: "number"
+    required: true
+    description: "Current reading."
+  min:
+    type: "number"
+    description: "Scale start; the measure's `min`, else 0."
+  max:
+    type: "number"
+    description: "Scale end; the measure's `max`, else 100."
+  measure:
+    type: "object"
+    description: "Unit, range, decimals, normal band and limits (§10.2.3)."
+  unit:
+    type: "string"
+    description: "Unit after the readout."
+  decimals:
+    type: "number"
+    description: "Digits after the point in the readout."
+  normal:
+    type: "object"
+    description: "`{ from, to }` normal band."
+  limits:
+    type: "object"
+    description: "`{ lowLow?, low?, high?, highHigh? }`."
+  deadband:
+    type: "number"
+    description: "Hysteresis for leaving a level."
+  setpoint:
+    type: "number"
+    description: "Target marker on the scale."
+  orientation:
+    type: "string"
+    enum: ["horizontal", "vertical"]
+    default: "horizontal"
+    description: "Scale direction."
+  label:
+    type: "string"
+    description: "Name shown with the readout."
+  showValue:
+    type: "boolean"
+    default: true
+    description: "Show the readout."
+  showScale:
+    type: "boolean"
+    default: true
+    description: "Show scale labels."
+  thickness:
+    type: "number"
+    default: 12
+    description: "Bar thickness."
+  width:
+    type: "number"
+    description: "Width; omitted fills the parent (horizontal)."
+  height:
+    type: "number"
+    description: "Height; omitted is the content height (horizontal) or 200 (vertical)."
+  quality:
+    type: "string"
+    enum: ["good", "uncertain", "bad"]
+    default: "good"
+    description: "Quality of the reading (§10.2.5)."
+  timestamp:
+    type: "number | string"
+    description: "Time of the reading (epoch ms or ISO 8601)."
+  staleAfter:
+    type: "number"
+    description: "Seconds after which the reading is shown as stale."
+events:
+  onLimit:
+    description: "Fired when the alarm level changes (§10.2.4)."
+    payload:
+      level: string
+      previous: string
+      value: number
+examples:
+  - name: co2_indicator
+    state: |
+      {"co2": 820}
+    dsl: |
+      {
+        "type": "linearGauge",
+        "value": "{{co2}}",
+        "label": "CO2",
+        "measure": { "unit": "ppm", "min": 0, "max": 2000, "normal": { "from": 400, "to": 1000 }, "limits": { "high": 1000, "highHigh": 1500 } },
+        "setpoint": 800
+      }
+    shows: ["CO2", "820 ppm"]

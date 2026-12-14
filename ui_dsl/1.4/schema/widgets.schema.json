@@ -1574,10 +1574,29 @@
         },
         "color": {
           "$ref": "#/$defs/Color"
+        },
+        "t": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "v": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "q": {
+          "enum": [
+            "good",
+            "uncertain",
+            "bad"
+          ]
         }
       },
       "additionalProperties": true,
-      "description": "One plotted point. `{x, y}` for a series, `{label, value}` for a category.\n\nKeys the runtime reads are declared with their types; a document may carry\nfurther keys, which the runtime ignores rather than refusing — an item shape\nthat rejected an unknown key would break every document that carries one for\nits own bookkeeping."
+      "description": "One plotted point. `{x, y}` for a series, `{label, value}` for a category,\nor a sample `{t?, v, q?}` (§10.2.5): time, value and quality.\n\nKeys the runtime reads are declared with their types; a document may carry\nfurther keys, which the runtime ignores rather than refusing — an item shape\nthat rejected an unknown key would break every document that carries one for\nits own bookkeeping."
     },
     "SnackBarAction": {
       "type": "object",
@@ -23011,6 +23030,562 @@
               "description": "Responsive object: one value per form factor (§14.2)."
             }
           ]
+        },
+        "measure": {
+          "description": "Unit, range, decimals, normal band and limits (§10.2.3).",
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "Unit, range, decimals, normal band and limits (§10.2.3).",
+              "additionalProperties": true
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "unit": {
+          "description": "Unit after the value in the label.",
+          "anyOf": [
+            {
+              "type": "string",
+              "description": "Unit after the value in the label."
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string",
+                "description": "Unit after the value in the label."
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "decimals": {
+          "description": "Digits after the point for `{value}`.",
+          "anyOf": [
+            {
+              "description": "Digits after the point for `{value}`.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "description": "Digits after the point for `{value}`."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Digits after the point for `{value}`.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "description": "Digits after the point for `{value}`."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "normal": {
+          "description": "`{ from, to }` normal band drawn on the dial.",
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "`{ from, to }` normal band drawn on the dial.",
+              "additionalProperties": true
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "limits": {
+          "description": "`{ lowLow?, low?, high?, highHigh? }` alarm limits (§10.2.4).",
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "`{ lowLow?, low?, high?, highHigh? }` alarm limits (§10.2.4).",
+              "additionalProperties": true
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "deadband": {
+          "description": "Hysteresis for leaving a level.",
+          "anyOf": [
+            {
+              "description": "Hysteresis for leaving a level.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "description": "Hysteresis for leaving a level."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Hysteresis for leaving a level.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "description": "Hysteresis for leaving a level."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "setpoint": {
+          "description": "Target marker on the dial.",
+          "anyOf": [
+            {
+              "description": "Target marker on the dial.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "description": "Target marker on the dial."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Target marker on the dial.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "description": "Target marker on the dial."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "ticks": {
+          "description": "`{ step?, minor? }` scale marks.",
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "`{ step?, minor? }` scale marks.",
+              "additionalProperties": true
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "quality": {
+          "description": "Quality of the reading (§10.2.5).",
+          "anyOf": [
+            {
+              "description": "Quality of the reading (§10.2.5).",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "good",
+                    "uncertain",
+                    "bad"
+                  ],
+                  "default": "good",
+                  "description": "Quality of the reading (§10.2.5)."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression resolving to one of the declared values."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Quality of the reading (§10.2.5).",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "good",
+                      "uncertain",
+                      "bad"
+                    ],
+                    "default": "good",
+                    "description": "Quality of the reading (§10.2.5)."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression resolving to one of the declared values."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "timestamp": {
+          "description": "Time of the reading (epoch ms or ISO 8601).",
+          "anyOf": [
+            {
+              "description": "Time of the reading (epoch ms or ISO 8601).",
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^\\{\\{.*\\}\\}$",
+                      "description": "Binding expression."
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "number"
+                        },
+                        "unit": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "description": "Dimension object: `{value, unit}`."
+                    }
+                  ]
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Time of the reading (epoch ms or ISO 8601).",
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^\\{\\{.*\\}\\}$",
+                        "description": "Binding expression."
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": "number"
+                          },
+                          "unit": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ],
+                        "description": "Dimension object: `{value, unit}`."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "staleAfter": {
+          "description": "Seconds after which the reading is shown as stale.",
+          "anyOf": [
+            {
+              "description": "Seconds after which the reading is shown as stale.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "description": "Seconds after which the reading is shown as stale."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Seconds after which the reading is shown as stale.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "description": "Seconds after which the reading is shown as stale."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "onLimit": {
+          "$ref": "#/$defs/Action"
         }
       },
       "required": [
@@ -23260,69 +23835,27 @@
           ]
         },
         "data": {
-          "description": "Points as `{ x, y }` or `{ label, value }`, or bare numbers when the\nx axis is just the position in the list — which is what a sparkline\nfed from a rolling buffer carries.\n",
-          "anyOf": [
+          "description": "Points as `{ x, y }`, `{ label, value }` or samples `{ t?, v, q? }`\n(§10.2.5), or bare numbers when the\nx axis is just the position in the list — which is what a sparkline\nfed from a rolling buffer carries.\n",
+          "oneOf": [
             {
-              "oneOf": [
-                {
-                  "type": "array",
-                  "items": {
-                    "anyOf": [
-                      {
-                        "$ref": "#/$defs/Point"
-                      },
-                      {
-                        "$ref": "#/$defs/Binding",
-                        "description": "Binding expression resolving to this value."
-                      }
-                    ]
+              "type": "array",
+              "items": {
+                "description": "any",
+                "anyOf": [
+                  {
+                    "description": "any"
+                  },
+                  {
+                    "$ref": "#/$defs/Binding",
+                    "description": "Binding expression resolving to this value."
                   }
-                },
-                {
-                  "type": "string",
-                  "pattern": "^\\{\\{.*\\}\\}$",
-                  "description": "Binding expression resolving to an array."
-                }
-              ]
+                ]
+              }
             },
             {
-              "oneOf": [
-                {
-                  "type": "array",
-                  "items": {
-                    "anyOf": [
-                      {
-                        "type": "number"
-                      },
-                      {
-                        "type": "string",
-                        "pattern": "^\\{\\{.*\\}\\}$",
-                        "description": "Binding expression."
-                      },
-                      {
-                        "type": "object",
-                        "properties": {
-                          "value": {
-                            "type": "number"
-                          },
-                          "unit": {
-                            "type": "string"
-                          }
-                        },
-                        "required": [
-                          "value"
-                        ],
-                        "description": "Dimension object: `{value, unit}`."
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "string",
-                  "pattern": "^\\{\\{.*\\}\\}$",
-                  "description": "Binding expression resolving to an array."
-                }
-              ]
+              "type": "string",
+              "pattern": "^\\{\\{.*\\}\\}$",
+              "description": "Binding expression resolving to an array."
             }
           ]
         },
@@ -23390,35 +23923,40 @@
           ]
         },
         "width": {
-          "description": "Render width in logical px.",
+          "description": "Render width in logical px; `\"fill\"` takes the parent's width.",
           "anyOf": [
             {
-              "description": "Render width in logical px.",
+              "description": "Render width in logical px; `\"fill\"` takes the parent's width.",
               "anyOf": [
                 {
-                  "type": "number",
-                  "default": 300,
-                  "description": "Render width in logical px."
-                },
-                {
-                  "type": "string",
-                  "pattern": "^\\{\\{.*\\}\\}$",
-                  "description": "Binding expression."
-                },
-                {
-                  "type": "object",
-                  "properties": {
-                    "value": {
+                  "anyOf": [
+                    {
                       "type": "number"
                     },
-                    "unit": {
-                      "type": "string"
+                    {
+                      "type": "string",
+                      "pattern": "^\\{\\{.*\\}\\}$",
+                      "description": "Binding expression."
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "number"
+                        },
+                        "unit": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "description": "Dimension object: `{value, unit}`."
                     }
-                  },
-                  "required": [
-                    "value"
-                  ],
-                  "description": "Dimension object: `{value, unit}`."
+                  ]
+                },
+                {
+                  "type": "string"
                 }
               ]
             },
@@ -23437,32 +23975,37 @@
               },
               "minProperties": 1,
               "additionalProperties": {
-                "description": "Render width in logical px.",
+                "description": "Render width in logical px; `\"fill\"` takes the parent's width.",
                 "anyOf": [
                   {
-                    "type": "number",
-                    "default": 300,
-                    "description": "Render width in logical px."
-                  },
-                  {
-                    "type": "string",
-                    "pattern": "^\\{\\{.*\\}\\}$",
-                    "description": "Binding expression."
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "value": {
+                    "anyOf": [
+                      {
                         "type": "number"
                       },
-                      "unit": {
-                        "type": "string"
+                      {
+                        "type": "string",
+                        "pattern": "^\\{\\{.*\\}\\}$",
+                        "description": "Binding expression."
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": "number"
+                          },
+                          "unit": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ],
+                        "description": "Dimension object: `{value, unit}`."
                       }
-                    },
-                    "required": [
-                      "value"
-                    ],
-                    "description": "Dimension object: `{value, unit}`."
+                    ]
+                  },
+                  {
+                    "type": "string"
                   }
                 ]
               },
@@ -24069,6 +24612,167 @@
               "type": "string",
               "pattern": "^\\{\\{.*\\}\\}$",
               "description": "Binding expression resolving to an array."
+            }
+          ]
+        },
+        "measure": {
+          "description": "Unit, range, decimals, normal band and limits (§10.2.3).",
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "Unit, range, decimals, normal band and limits (§10.2.3).",
+              "additionalProperties": true
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "padding": {
+          "description": "Plot padding (§10.2.2). Omitted: 40 with labels, 20 without, never more than a quarter of the shorter side.",
+          "anyOf": [
+            {
+              "description": "Plot padding (§10.2.2). Omitted: 40 with labels, 20 without, never more than a quarter of the shorter side.",
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^\\{\\{.*\\}\\}$",
+                      "description": "Binding expression."
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "number"
+                        },
+                        "unit": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "description": "Dimension object: `{value, unit}`."
+                    }
+                  ]
+                },
+                {
+                  "description": "object",
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "description": "object",
+                      "additionalProperties": true
+                    },
+                    {
+                      "$ref": "#/$defs/Binding",
+                      "description": "Binding expression resolving to this value."
+                    }
+                  ]
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Plot padding (§10.2.2). Omitted: 40 with labels, 20 without, never more than a quarter of the shorter side.",
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^\\{\\{.*\\}\\}$",
+                        "description": "Binding expression."
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": "number"
+                          },
+                          "unit": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ],
+                        "description": "Dimension object: `{value, unit}`."
+                      }
+                    ]
+                  },
+                  {
+                    "description": "object",
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "description": "object",
+                        "additionalProperties": true
+                      },
+                      {
+                        "$ref": "#/$defs/Binding",
+                        "description": "Binding expression resolving to this value."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "axisLabel": {
+          "description": "`{ size?, color? }` for axis labels; size defaults to 10.",
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "`{ size?, color? }` for axis labels; size defaults to 10.",
+              "additionalProperties": true
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "xAxis": {
+          "description": "`{ labels?: auto | all | none, labelEvery? }` (§10.2.2).",
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "`{ labels?: auto | all | none, labelEvery? }` (§10.2.2).",
+              "additionalProperties": true
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
             }
           ]
         }
@@ -30709,6 +31413,1199 @@
       "required": [
         "type",
         "children"
+      ],
+      "additionalProperties": true
+    },
+    "linearGauge": {
+      "type": "object",
+      "description": "A straight scale with a pointer: the analog indicator of a high-performance\nHMI (ISA-101). Normal readings are neutral; colour appears only at a limit\n(§10.34, §10.2.3–§10.2.5).",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "linearGauge"
+          ]
+        },
+        "click": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "tooltip": {
+          "description": "Hover / long-press tooltip text. Runtime wraps the widget in a\n`Tooltip` surface.\n",
+          "anyOf": [
+            {
+              "type": "string",
+              "description": "Hover / long-press tooltip text. Runtime wraps the widget in a\n`Tooltip` surface.\n"
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string",
+                "description": "Hover / long-press tooltip text. Runtime wraps the widget in a\n`Tooltip` surface.\n"
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "value": {
+          "description": "Current reading.",
+          "anyOf": [
+            {
+              "description": "Current reading.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "description": "Current reading."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Current reading.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "description": "Current reading."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "min": {
+          "description": "Scale start; the measure's `min`, else 0.",
+          "anyOf": [
+            {
+              "description": "Scale start; the measure's `min`, else 0.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "description": "Scale start; the measure's `min`, else 0."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Scale start; the measure's `min`, else 0.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "description": "Scale start; the measure's `min`, else 0."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "max": {
+          "description": "Scale end; the measure's `max`, else 100.",
+          "anyOf": [
+            {
+              "description": "Scale end; the measure's `max`, else 100.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "description": "Scale end; the measure's `max`, else 100."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Scale end; the measure's `max`, else 100.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "description": "Scale end; the measure's `max`, else 100."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "measure": {
+          "description": "Unit, range, decimals, normal band and limits (§10.2.3).",
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "Unit, range, decimals, normal band and limits (§10.2.3).",
+              "additionalProperties": true
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "unit": {
+          "description": "Unit after the readout.",
+          "anyOf": [
+            {
+              "type": "string",
+              "description": "Unit after the readout."
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string",
+                "description": "Unit after the readout."
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "decimals": {
+          "description": "Digits after the point in the readout.",
+          "anyOf": [
+            {
+              "description": "Digits after the point in the readout.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "description": "Digits after the point in the readout."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Digits after the point in the readout.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "description": "Digits after the point in the readout."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "normal": {
+          "description": "`{ from, to }` normal band.",
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "`{ from, to }` normal band.",
+              "additionalProperties": true
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "limits": {
+          "description": "`{ lowLow?, low?, high?, highHigh? }`.",
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "`{ lowLow?, low?, high?, highHigh? }`.",
+              "additionalProperties": true
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "deadband": {
+          "description": "Hysteresis for leaving a level.",
+          "anyOf": [
+            {
+              "description": "Hysteresis for leaving a level.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "description": "Hysteresis for leaving a level."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Hysteresis for leaving a level.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "description": "Hysteresis for leaving a level."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "setpoint": {
+          "description": "Target marker on the scale.",
+          "anyOf": [
+            {
+              "description": "Target marker on the scale.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "description": "Target marker on the scale."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Target marker on the scale.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "description": "Target marker on the scale."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "orientation": {
+          "description": "Scale direction.",
+          "anyOf": [
+            {
+              "description": "Scale direction.",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "horizontal",
+                    "vertical"
+                  ],
+                  "default": "horizontal",
+                  "description": "Scale direction."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression resolving to one of the declared values."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Scale direction.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "horizontal",
+                      "vertical"
+                    ],
+                    "default": "horizontal",
+                    "description": "Scale direction."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression resolving to one of the declared values."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "label": {
+          "description": "Name shown with the readout.",
+          "anyOf": [
+            {
+              "type": "string",
+              "description": "Name shown with the readout."
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string",
+                "description": "Name shown with the readout."
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "showValue": {
+          "description": "Show the readout.",
+          "anyOf": [
+            {
+              "type": "boolean",
+              "default": true,
+              "description": "Show the readout."
+            },
+            {
+              "type": "string",
+              "pattern": "^\\{\\{.*\\}\\}$",
+              "description": "Binding expression."
+            }
+          ]
+        },
+        "showScale": {
+          "description": "Show scale labels.",
+          "anyOf": [
+            {
+              "type": "boolean",
+              "default": true,
+              "description": "Show scale labels."
+            },
+            {
+              "type": "string",
+              "pattern": "^\\{\\{.*\\}\\}$",
+              "description": "Binding expression."
+            }
+          ]
+        },
+        "thickness": {
+          "description": "Bar thickness.",
+          "anyOf": [
+            {
+              "description": "Bar thickness.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "default": 12,
+                  "description": "Bar thickness."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Bar thickness.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "default": 12,
+                    "description": "Bar thickness."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "width": {
+          "description": "Width; omitted fills the parent (horizontal).",
+          "anyOf": [
+            {
+              "description": "Width; omitted fills the parent (horizontal).",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "description": "Width; omitted fills the parent (horizontal)."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Width; omitted fills the parent (horizontal).",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "description": "Width; omitted fills the parent (horizontal)."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "height": {
+          "description": "Height; omitted is the content height (horizontal) or 200 (vertical).",
+          "anyOf": [
+            {
+              "description": "Height; omitted is the content height (horizontal) or 200 (vertical).",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "description": "Height; omitted is the content height (horizontal) or 200 (vertical)."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Height; omitted is the content height (horizontal) or 200 (vertical).",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "description": "Height; omitted is the content height (horizontal) or 200 (vertical)."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "quality": {
+          "description": "Quality of the reading (§10.2.5).",
+          "anyOf": [
+            {
+              "description": "Quality of the reading (§10.2.5).",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "good",
+                    "uncertain",
+                    "bad"
+                  ],
+                  "default": "good",
+                  "description": "Quality of the reading (§10.2.5)."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression resolving to one of the declared values."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Quality of the reading (§10.2.5).",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "good",
+                      "uncertain",
+                      "bad"
+                    ],
+                    "default": "good",
+                    "description": "Quality of the reading (§10.2.5)."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression resolving to one of the declared values."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "timestamp": {
+          "description": "Time of the reading (epoch ms or ISO 8601).",
+          "anyOf": [
+            {
+              "description": "Time of the reading (epoch ms or ISO 8601).",
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^\\{\\{.*\\}\\}$",
+                      "description": "Binding expression."
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "number"
+                        },
+                        "unit": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "description": "Dimension object: `{value, unit}`."
+                    }
+                  ]
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Time of the reading (epoch ms or ISO 8601).",
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^\\{\\{.*\\}\\}$",
+                        "description": "Binding expression."
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": "number"
+                          },
+                          "unit": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ],
+                        "description": "Dimension object: `{value, unit}`."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "staleAfter": {
+          "description": "Seconds after which the reading is shown as stale.",
+          "anyOf": [
+            {
+              "description": "Seconds after which the reading is shown as stale.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "description": "Seconds after which the reading is shown as stale."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Seconds after which the reading is shown as stale.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "description": "Seconds after which the reading is shown as stale."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "onLimit": {
+          "$ref": "#/$defs/Action"
+        }
+      },
+      "required": [
+        "type",
+        "value"
       ],
       "additionalProperties": true
     },
@@ -51087,6 +52984,1280 @@
       ],
       "additionalProperties": true
     },
+    "spectrum": {
+      "type": "object",
+      "description": "Frequency content of a sampled signal: magnitude against frequency, with an\noptional waterfall of recent spectra (§10.36). The runtime windows the block,\nzero-pads it to a power of two and computes the magnitude spectrum, or draws\nbins computed elsewhere.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "spectrum"
+          ]
+        },
+        "click": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "tooltip": {
+          "description": "Hover / long-press tooltip text. Runtime wraps the widget in a\n`Tooltip` surface.\n",
+          "anyOf": [
+            {
+              "type": "string",
+              "description": "Hover / long-press tooltip text. Runtime wraps the widget in a\n`Tooltip` surface.\n"
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string",
+                "description": "Hover / long-press tooltip text. Runtime wraps the widget in a\n`Tooltip` surface.\n"
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "samples": {
+          "description": "Time-domain block.",
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              }
+            },
+            {
+              "type": "string",
+              "pattern": "^\\{\\{.*\\}\\}$",
+              "description": "Binding expression resolving to an array."
+            }
+          ]
+        },
+        "sampleRate": {
+          "description": "Samples per second; required with `samples`.",
+          "anyOf": [
+            {
+              "description": "Samples per second; required with `samples`.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "description": "Samples per second; required with `samples`."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Samples per second; required with `samples`.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "description": "Samples per second; required with `samples`."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "bins": {
+          "description": "Precomputed magnitudes from 0 Hz, `binWidth` apart.",
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              }
+            },
+            {
+              "type": "string",
+              "pattern": "^\\{\\{.*\\}\\}$",
+              "description": "Binding expression resolving to an array."
+            }
+          ]
+        },
+        "binWidth": {
+          "description": "Hz per bin; required with `bins`.",
+          "anyOf": [
+            {
+              "description": "Hz per bin; required with `bins`.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "description": "Hz per bin; required with `bins`."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Hz per bin; required with `bins`.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "description": "Hz per bin; required with `bins`."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "window": {
+          "description": "Window applied before the transform.",
+          "anyOf": [
+            {
+              "description": "Window applied before the transform.",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "hann",
+                    "hamming",
+                    "blackman",
+                    "rectangular"
+                  ],
+                  "default": "hann",
+                  "description": "Window applied before the transform."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression resolving to one of the declared values."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Window applied before the transform.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "hann",
+                      "hamming",
+                      "blackman",
+                      "rectangular"
+                    ],
+                    "default": "hann",
+                    "description": "Window applied before the transform."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression resolving to one of the declared values."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "magnitude": {
+          "description": "Magnitude scale.",
+          "anyOf": [
+            {
+              "description": "Magnitude scale.",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "db",
+                    "linear"
+                  ],
+                  "default": "db",
+                  "description": "Magnitude scale."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression resolving to one of the declared values."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Magnitude scale.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "db",
+                      "linear"
+                    ],
+                    "default": "db",
+                    "description": "Magnitude scale."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression resolving to one of the declared values."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "reference": {
+          "description": "Value drawn as 0 dB.",
+          "anyOf": [
+            {
+              "description": "Value drawn as 0 dB.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "default": 1,
+                  "description": "Value drawn as 0 dB."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Value drawn as 0 dB.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "default": 1,
+                    "description": "Value drawn as 0 dB."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "averaging": {
+          "description": "Exponential average over this many blocks.",
+          "anyOf": [
+            {
+              "description": "Exponential average over this many blocks.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "default": 1,
+                  "description": "Exponential average over this many blocks."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Exponential average over this many blocks.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "default": 1,
+                    "description": "Exponential average over this many blocks."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "xAxis": {
+          "description": "Frequency axis (§10.2.2); `scale: \"log\"` allowed.",
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "Frequency axis (§10.2.2); `scale: \"log\"` allowed.",
+              "additionalProperties": true
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "yAxis": {
+          "description": "Magnitude axis (§10.2.2).",
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "Magnitude axis (§10.2.2).",
+              "additionalProperties": true
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "peaks": {
+          "description": "Label the highest peaks.",
+          "anyOf": [
+            {
+              "description": "Label the highest peaks.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "default": 0,
+                  "description": "Label the highest peaks."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Label the highest peaks.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "default": 0,
+                    "description": "Label the highest peaks."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "view": {
+          "description": "What is drawn.",
+          "anyOf": [
+            {
+              "description": "What is drawn.",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "spectrum",
+                    "waterfall",
+                    "both"
+                  ],
+                  "default": "spectrum",
+                  "description": "What is drawn."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression resolving to one of the declared values."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "What is drawn.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "spectrum",
+                      "waterfall",
+                      "both"
+                    ],
+                    "default": "spectrum",
+                    "description": "What is drawn."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression resolving to one of the declared values."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "waterfallRows": {
+          "description": "Spectra kept in the waterfall.",
+          "anyOf": [
+            {
+              "description": "Spectra kept in the waterfall.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "default": 60,
+                  "description": "Spectra kept in the waterfall."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Spectra kept in the waterfall.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "default": 60,
+                    "description": "Spectra kept in the waterfall."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "colorRange": {
+          "description": "`{ low, high }` waterfall colours.",
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "`{ low, high }` waterfall colours.",
+              "additionalProperties": true
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "padding": {
+          "description": "Plot padding.",
+          "anyOf": [
+            {
+              "description": "Plot padding.",
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^\\{\\{.*\\}\\}$",
+                      "description": "Binding expression."
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "number"
+                        },
+                        "unit": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "description": "Dimension object: `{value, unit}`."
+                    }
+                  ]
+                },
+                {
+                  "description": "object",
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "description": "object",
+                      "additionalProperties": true
+                    },
+                    {
+                      "$ref": "#/$defs/Binding",
+                      "description": "Binding expression resolving to this value."
+                    }
+                  ]
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Plot padding.",
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^\\{\\{.*\\}\\}$",
+                        "description": "Binding expression."
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": "number"
+                          },
+                          "unit": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ],
+                        "description": "Dimension object: `{value, unit}`."
+                      }
+                    ]
+                  },
+                  {
+                    "description": "object",
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "description": "object",
+                        "additionalProperties": true
+                      },
+                      {
+                        "$ref": "#/$defs/Binding",
+                        "description": "Binding expression resolving to this value."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "axisLabel": {
+          "description": "`{ size?, color? }`; size defaults to 12.",
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "`{ size?, color? }`; size defaults to 12.",
+              "additionalProperties": true
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "showGrid": {
+          "description": "Draw the grid.",
+          "anyOf": [
+            {
+              "type": "boolean",
+              "default": true,
+              "description": "Draw the grid."
+            },
+            {
+              "type": "string",
+              "pattern": "^\\{\\{.*\\}\\}$",
+              "description": "Binding expression."
+            }
+          ]
+        },
+        "gridColor": {
+          "description": "Grid colour.",
+          "anyOf": [
+            {
+              "description": "Grid colour.",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Color",
+                  "description": "Grid colour."
+                },
+                {
+                  "$ref": "#/$defs/Binding",
+                  "description": "Binding expression resolving to this value."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Grid colour.",
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Color",
+                    "description": "Grid colour."
+                  },
+                  {
+                    "$ref": "#/$defs/Binding",
+                    "description": "Binding expression resolving to this value."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "labelColor": {
+          "description": "Label colour.",
+          "anyOf": [
+            {
+              "description": "Label colour.",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Color",
+                  "description": "Label colour."
+                },
+                {
+                  "$ref": "#/$defs/Binding",
+                  "description": "Binding expression resolving to this value."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Label colour.",
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Color",
+                    "description": "Label colour."
+                  },
+                  {
+                    "$ref": "#/$defs/Binding",
+                    "description": "Binding expression resolving to this value."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "width": {
+          "description": "Width; omitted fills the parent.",
+          "anyOf": [
+            {
+              "description": "Width; omitted fills the parent.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "description": "Width; omitted fills the parent."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Width; omitted fills the parent.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "description": "Width; omitted fills the parent."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "height": {
+          "description": "Height.",
+          "anyOf": [
+            {
+              "description": "Height.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "default": 240,
+                  "description": "Height."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Height.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "default": 240,
+                    "description": "Height."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "summaryTo": {
+          "description": "State path for `{ peaks: [{ frequency, magnitude }] }`.",
+          "anyOf": [
+            {
+              "type": "string",
+              "description": "State path for `{ peaks: [{ frequency, magnitude }] }`."
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string",
+                "description": "State path for `{ peaks: [{ frequency, magnitude }] }`."
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": true
+    },
     "splitter": {
       "type": "object",
       "description": "Panes separated by draggable gutters.\n\nDistinct from `resizable`, which resizes one box against the layout around\nit. This divides a fixed area between siblings: dragging a gutter takes\nspace from one pane and gives it to the next, so the total never changes.",
@@ -59612,6 +62783,1368 @@
       ],
       "additionalProperties": true
     },
+    "trend": {
+      "type": "object",
+      "description": "Live and recent values of measured quantities against time — the trend view\nof an instrument, data logger or HMI. Where `graph` draws a list it is\ngiven, `trend` keeps its own time-ordered buffer: a document binds the\ncurrent value and the runtime collects the history (§10.33). Layout, axes,\nmeasures, alarm levels, quality, reduction and summary follow §10.2.2–§10.2.7.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "trend"
+          ]
+        },
+        "click": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "tooltip": {
+          "description": "Hover / long-press tooltip text. Runtime wraps the widget in a\n`Tooltip` surface.\n",
+          "anyOf": [
+            {
+              "type": "string",
+              "description": "Hover / long-press tooltip text. Runtime wraps the widget in a\n`Tooltip` surface.\n"
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string",
+                "description": "Hover / long-press tooltip text. Runtime wraps the widget in a\n`Tooltip` surface.\n"
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "series": {
+          "description": "`{ label?, value?, time?, quality?, data?, measure?, axis?, role?, color?,\nstrokeWidth?, curve?, points?, pointRadius? }`. Each change of `value`,\n`time` or `quality` appends a sample; an unchanged reading is held flat\nto the present and is not a gap. `data` is history (samples or bare numbers `interval`\napart). `axis`: `left` · `right`. `role: \"reference\"` draws a muted\ncomparison trace.\n",
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "description": "object",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "description": "object",
+                    "additionalProperties": true
+                  },
+                  {
+                    "$ref": "#/$defs/Binding",
+                    "description": "Binding expression resolving to this value."
+                  }
+                ]
+              }
+            },
+            {
+              "type": "string",
+              "pattern": "^\\{\\{.*\\}\\}$",
+              "description": "Binding expression resolving to an array."
+            }
+          ]
+        },
+        "window": {
+          "description": "Seconds of time across the plot.",
+          "anyOf": [
+            {
+              "description": "Seconds of time across the plot.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "default": 600,
+                  "description": "Seconds of time across the plot."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Seconds of time across the plot.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "default": 600,
+                    "description": "Seconds of time across the plot."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "capacity": {
+          "description": "Samples kept per series; the oldest are dropped first.",
+          "anyOf": [
+            {
+              "description": "Samples kept per series; the oldest are dropped first.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "default": 10000,
+                  "description": "Samples kept per series; the oldest are dropped first."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Samples kept per series; the oldest are dropped first.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "default": 10000,
+                    "description": "Samples kept per series; the oldest are dropped first."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "interval": {
+          "description": "Seconds between bare-number samples in `data`.",
+          "anyOf": [
+            {
+              "description": "Seconds between bare-number samples in `data`.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "default": 1,
+                  "description": "Seconds between bare-number samples in `data`."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Seconds between bare-number samples in `data`.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "default": 1,
+                    "description": "Seconds between bare-number samples in `data`."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "mode": {
+          "description": "`roll` scrolls as time passes; `sweep` redraws from the left edge each window.",
+          "anyOf": [
+            {
+              "description": "`roll` scrolls as time passes; `sweep` redraws from the left edge each window.",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "roll",
+                    "sweep"
+                  ],
+                  "default": "roll",
+                  "description": "`roll` scrolls as time passes; `sweep` redraws from the left edge each window."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression resolving to one of the declared values."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "`roll` scrolls as time passes; `sweep` redraws from the left edge each window.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "roll",
+                      "sweep"
+                    ],
+                    "default": "roll",
+                    "description": "`roll` scrolls as time passes; `sweep` redraws from the left edge each window."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression resolving to one of the declared values."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "yAxis": {
+          "description": "Left value axis (§10.2.2).",
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "Left value axis (§10.2.2).",
+              "additionalProperties": true
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "yAxisRight": {
+          "description": "Right value axis, drawn when a series uses it.",
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "Right value axis, drawn when a series uses it.",
+              "additionalProperties": true
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "xAxis": {
+          "description": "Time axis: `format` `relative` · `clock` · `elapsed`, `labels`.",
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "Time axis: `format` `relative` · `clock` · `elapsed`, `labels`.",
+              "additionalProperties": true
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "padding": {
+          "description": "Plot padding (§10.2.2).",
+          "anyOf": [
+            {
+              "description": "Plot padding (§10.2.2).",
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^\\{\\{.*\\}\\}$",
+                      "description": "Binding expression."
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "number"
+                        },
+                        "unit": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "description": "Dimension object: `{value, unit}`."
+                    }
+                  ]
+                },
+                {
+                  "description": "object",
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "description": "object",
+                      "additionalProperties": true
+                    },
+                    {
+                      "$ref": "#/$defs/Binding",
+                      "description": "Binding expression resolving to this value."
+                    }
+                  ]
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Plot padding (§10.2.2).",
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^\\{\\{.*\\}\\}$",
+                        "description": "Binding expression."
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": "number"
+                          },
+                          "unit": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ],
+                        "description": "Dimension object: `{value, unit}`."
+                      }
+                    ]
+                  },
+                  {
+                    "description": "object",
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "description": "object",
+                        "additionalProperties": true
+                      },
+                      {
+                        "$ref": "#/$defs/Binding",
+                        "description": "Binding expression resolving to this value."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "axisLabel": {
+          "description": "`{ size?, color? }`; size defaults to 12.",
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "`{ size?, color? }`; size defaults to 12.",
+              "additionalProperties": true
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "showGrid": {
+          "description": "Draw the grid.",
+          "anyOf": [
+            {
+              "type": "boolean",
+              "default": true,
+              "description": "Draw the grid."
+            },
+            {
+              "type": "string",
+              "pattern": "^\\{\\{.*\\}\\}$",
+              "description": "Binding expression."
+            }
+          ]
+        },
+        "gridColor": {
+          "description": "Grid colour.",
+          "anyOf": [
+            {
+              "description": "Grid colour.",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Color",
+                  "description": "Grid colour."
+                },
+                {
+                  "$ref": "#/$defs/Binding",
+                  "description": "Binding expression resolving to this value."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Grid colour.",
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Color",
+                    "description": "Grid colour."
+                  },
+                  {
+                    "$ref": "#/$defs/Binding",
+                    "description": "Binding expression resolving to this value."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "labelColor": {
+          "description": "Label colour.",
+          "anyOf": [
+            {
+              "description": "Label colour.",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Color",
+                  "description": "Label colour."
+                },
+                {
+                  "$ref": "#/$defs/Binding",
+                  "description": "Binding expression resolving to this value."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Label colour.",
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Color",
+                    "description": "Label colour."
+                  },
+                  {
+                    "$ref": "#/$defs/Binding",
+                    "description": "Binding expression resolving to this value."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "width": {
+          "description": "Width; omitted fills the parent's width.",
+          "anyOf": [
+            {
+              "description": "Width; omitted fills the parent's width.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "description": "Width; omitted fills the parent's width."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Width; omitted fills the parent's width.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "description": "Width; omitted fills the parent's width."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "height": {
+          "description": "Height.",
+          "anyOf": [
+            {
+              "description": "Height.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "default": 200,
+                  "description": "Height."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Height.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "default": 200,
+                    "description": "Height."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "referenceLines": {
+          "description": "`{ value, label?, color?, dashed? }` on the left axis.",
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "description": "object",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "description": "object",
+                    "additionalProperties": true
+                  },
+                  {
+                    "$ref": "#/$defs/Binding",
+                    "description": "Binding expression resolving to this value."
+                  }
+                ]
+              }
+            },
+            {
+              "type": "string",
+              "pattern": "^\\{\\{.*\\}\\}$",
+              "description": "Binding expression resolving to an array."
+            }
+          ]
+        },
+        "referenceBands": {
+          "description": "`{ from, to, label?, color? }` on the left axis.",
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "description": "object",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "description": "object",
+                    "additionalProperties": true
+                  },
+                  {
+                    "$ref": "#/$defs/Binding",
+                    "description": "Binding expression resolving to this value."
+                  }
+                ]
+              }
+            },
+            {
+              "type": "string",
+              "pattern": "^\\{\\{.*\\}\\}$",
+              "description": "Binding expression resolving to an array."
+            }
+          ]
+        },
+        "markers": {
+          "description": "Vertical event lines `{ t, label?, color? }`.",
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "description": "object",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "description": "object",
+                    "additionalProperties": true
+                  },
+                  {
+                    "$ref": "#/$defs/Binding",
+                    "description": "Binding expression resolving to this value."
+                  }
+                ]
+              }
+            },
+            {
+              "type": "string",
+              "pattern": "^\\{\\{.*\\}\\}$",
+              "description": "Binding expression resolving to an array."
+            }
+          ]
+        },
+        "gapAfter": {
+          "description": "Seconds; two stored samples further apart break the line. A held reading is not a gap. Default 5 × interval.",
+          "anyOf": [
+            {
+              "description": "Seconds; two stored samples further apart break the line. A held reading is not a gap. Default 5 × interval.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "description": "Seconds; two stored samples further apart break the line. A held reading is not a gap. Default 5 × interval."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Seconds; two stored samples further apart break the line. A held reading is not a gap. Default 5 × interval.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "description": "Seconds; two stored samples further apart break the line. A held reading is not a gap. Default 5 × interval."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "staleAfter": {
+          "description": "Seconds after which the newest sample is shown as stale.",
+          "anyOf": [
+            {
+              "description": "Seconds after which the newest sample is shown as stale.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "description": "Seconds after which the newest sample is shown as stale."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Seconds after which the newest sample is shown as stale.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "description": "Seconds after which the newest sample is shown as stale."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "reduction": {
+          "description": "How a series denser than the plot is reduced (§10.2.6).",
+          "anyOf": [
+            {
+              "description": "How a series denser than the plot is reduced (§10.2.6).",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "minmax",
+                    "lttb",
+                    "none"
+                  ],
+                  "default": "minmax",
+                  "description": "How a series denser than the plot is reduced (§10.2.6)."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression resolving to one of the declared values."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "How a series denser than the plot is reduced (§10.2.6).",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "minmax",
+                      "lttb",
+                      "none"
+                    ],
+                    "default": "minmax",
+                    "description": "How a series denser than the plot is reduced (§10.2.6)."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression resolving to one of the declared values."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "legend": {
+          "description": "`{ position?: top | bottom | none, values?: [last, min, max, avg, rms, pp] }`.",
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "`{ position?: top | bottom | none, values?: [last, min, max, avg, rms, pp] }`.",
+              "additionalProperties": true
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "cursor": {
+          "description": "Tap readout; `dual` adds the differences between two cursors.",
+          "anyOf": [
+            {
+              "description": "Tap readout; `dual` adds the differences between two cursors.",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "single",
+                    "dual",
+                    "none"
+                  ],
+                  "default": "single",
+                  "description": "Tap readout; `dual` adds the differences between two cursors."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression resolving to one of the declared values."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Tap readout; `dual` adds the differences between two cursors.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "single",
+                      "dual",
+                      "none"
+                    ],
+                    "default": "single",
+                    "description": "Tap readout; `dual` adds the differences between two cursors."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression resolving to one of the declared values."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "zoom": {
+          "description": "Pinch and drag the time axis; double tap or Live returns.",
+          "anyOf": [
+            {
+              "type": "boolean",
+              "default": true,
+              "description": "Pinch and drag the time axis; double tap or Live returns."
+            },
+            {
+              "type": "string",
+              "pattern": "^\\{\\{.*\\}\\}$",
+              "description": "Binding expression."
+            }
+          ]
+        },
+        "trigger": {
+          "description": "`{ series?, level, edge?, position? }` — sweep start at a level crossing.",
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "`{ series?, level, edge?, position? }` — sweep start at a level crossing.",
+              "additionalProperties": true
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "persistence": {
+          "description": "Earlier sweeps drawn faded in `sweep` mode.",
+          "anyOf": [
+            {
+              "description": "Earlier sweeps drawn faded in `sweep` mode.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "default": 0,
+                  "description": "Earlier sweeps drawn faded in `sweep` mode."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Earlier sweeps drawn faded in `sweep` mode.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "default": 0,
+                    "description": "Earlier sweeps drawn faded in `sweep` mode."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "paused": {
+          "description": "Freeze the view while samples keep being collected.",
+          "anyOf": [
+            {
+              "type": "boolean",
+              "default": false,
+              "description": "Freeze the view while samples keep being collected."
+            },
+            {
+              "type": "string",
+              "pattern": "^\\{\\{.*\\}\\}$",
+              "description": "Binding expression."
+            }
+          ]
+        },
+        "summaryTo": {
+          "description": "State path for the plot summary (§10.2.7).",
+          "anyOf": [
+            {
+              "type": "string",
+              "description": "State path for the plot summary (§10.2.7)."
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string",
+                "description": "State path for the plot summary (§10.2.7)."
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "onLimit": {
+          "$ref": "#/$defs/Action"
+        }
+      },
+      "required": [
+        "type",
+        "series"
+      ],
+      "additionalProperties": true
+    },
     "use": {
       "type": "object",
       "description": "Instantiates a named template (see §9.6).",
@@ -61749,6 +66282,720 @@
       ],
       "additionalProperties": true
     },
+    "xyPlot": {
+      "type": "object",
+      "description": "One quantity against another — a characteristic curve, a calibration curve,\na Lissajous figure. Both axes are numeric and either may be logarithmic\n(§10.35, §10.2.2).",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "xyPlot"
+          ]
+        },
+        "click": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "tooltip": {
+          "description": "Hover / long-press tooltip text. Runtime wraps the widget in a\n`Tooltip` surface.\n",
+          "anyOf": [
+            {
+              "type": "string",
+              "description": "Hover / long-press tooltip text. Runtime wraps the widget in a\n`Tooltip` surface.\n"
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string",
+                "description": "Hover / long-press tooltip text. Runtime wraps the widget in a\n`Tooltip` surface.\n"
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "series": {
+          "description": "`{ label?, data, color?, line?, points?, pointRadius?, strokeWidth?, curve?, role? }`; `data` is `{ x, y }` objects or `[x, y]` pairs.",
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "description": "object",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "description": "object",
+                    "additionalProperties": true
+                  },
+                  {
+                    "$ref": "#/$defs/Binding",
+                    "description": "Binding expression resolving to this value."
+                  }
+                ]
+              }
+            },
+            {
+              "type": "string",
+              "pattern": "^\\{\\{.*\\}\\}$",
+              "description": "Binding expression resolving to an array."
+            }
+          ]
+        },
+        "xAxis": {
+          "description": "Horizontal axis (§10.2.2).",
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "Horizontal axis (§10.2.2).",
+              "additionalProperties": true
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "yAxis": {
+          "description": "Vertical axis (§10.2.2).",
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "Vertical axis (§10.2.2).",
+              "additionalProperties": true
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "padding": {
+          "description": "Plot padding.",
+          "anyOf": [
+            {
+              "description": "Plot padding.",
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^\\{\\{.*\\}\\}$",
+                      "description": "Binding expression."
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "number"
+                        },
+                        "unit": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "description": "Dimension object: `{value, unit}`."
+                    }
+                  ]
+                },
+                {
+                  "description": "object",
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "description": "object",
+                      "additionalProperties": true
+                    },
+                    {
+                      "$ref": "#/$defs/Binding",
+                      "description": "Binding expression resolving to this value."
+                    }
+                  ]
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Plot padding.",
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^\\{\\{.*\\}\\}$",
+                        "description": "Binding expression."
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": "number"
+                          },
+                          "unit": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ],
+                        "description": "Dimension object: `{value, unit}`."
+                      }
+                    ]
+                  },
+                  {
+                    "description": "object",
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "description": "object",
+                        "additionalProperties": true
+                      },
+                      {
+                        "$ref": "#/$defs/Binding",
+                        "description": "Binding expression resolving to this value."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "axisLabel": {
+          "description": "`{ size?, color? }`; size defaults to 12.",
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "`{ size?, color? }`; size defaults to 12.",
+              "additionalProperties": true
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "showGrid": {
+          "description": "Draw the grid.",
+          "anyOf": [
+            {
+              "type": "boolean",
+              "default": true,
+              "description": "Draw the grid."
+            },
+            {
+              "type": "string",
+              "pattern": "^\\{\\{.*\\}\\}$",
+              "description": "Binding expression."
+            }
+          ]
+        },
+        "gridColor": {
+          "description": "Grid colour.",
+          "anyOf": [
+            {
+              "description": "Grid colour.",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Color",
+                  "description": "Grid colour."
+                },
+                {
+                  "$ref": "#/$defs/Binding",
+                  "description": "Binding expression resolving to this value."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Grid colour.",
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Color",
+                    "description": "Grid colour."
+                  },
+                  {
+                    "$ref": "#/$defs/Binding",
+                    "description": "Binding expression resolving to this value."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "labelColor": {
+          "description": "Label colour.",
+          "anyOf": [
+            {
+              "description": "Label colour.",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Color",
+                  "description": "Label colour."
+                },
+                {
+                  "$ref": "#/$defs/Binding",
+                  "description": "Binding expression resolving to this value."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Label colour.",
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Color",
+                    "description": "Label colour."
+                  },
+                  {
+                    "$ref": "#/$defs/Binding",
+                    "description": "Binding expression resolving to this value."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "referenceLines": {
+          "description": "Horizontal lines on the y axis.",
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "description": "object",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "description": "object",
+                    "additionalProperties": true
+                  },
+                  {
+                    "$ref": "#/$defs/Binding",
+                    "description": "Binding expression resolving to this value."
+                  }
+                ]
+              }
+            },
+            {
+              "type": "string",
+              "pattern": "^\\{\\{.*\\}\\}$",
+              "description": "Binding expression resolving to an array."
+            }
+          ]
+        },
+        "referenceBands": {
+          "description": "Shaded y ranges.",
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "description": "object",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "description": "object",
+                    "additionalProperties": true
+                  },
+                  {
+                    "$ref": "#/$defs/Binding",
+                    "description": "Binding expression resolving to this value."
+                  }
+                ]
+              }
+            },
+            {
+              "type": "string",
+              "pattern": "^\\{\\{.*\\}\\}$",
+              "description": "Binding expression resolving to an array."
+            }
+          ]
+        },
+        "markers": {
+          "description": "Vertical lines `{ x, label?, color? }`.",
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "description": "object",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "description": "object",
+                    "additionalProperties": true
+                  },
+                  {
+                    "$ref": "#/$defs/Binding",
+                    "description": "Binding expression resolving to this value."
+                  }
+                ]
+              }
+            },
+            {
+              "type": "string",
+              "pattern": "^\\{\\{.*\\}\\}$",
+              "description": "Binding expression resolving to an array."
+            }
+          ]
+        },
+        "legend": {
+          "description": "`{ position?: top | bottom | none }`.",
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "`{ position?: top | bottom | none }`.",
+              "additionalProperties": true
+            },
+            {
+              "$ref": "#/$defs/Binding",
+              "description": "Binding expression resolving to this value."
+            }
+          ]
+        },
+        "cursor": {
+          "description": "Nearest-point readout.",
+          "anyOf": [
+            {
+              "description": "Nearest-point readout.",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "single",
+                    "dual",
+                    "none"
+                  ],
+                  "default": "single",
+                  "description": "Nearest-point readout."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression resolving to one of the declared values."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Nearest-point readout.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "single",
+                      "dual",
+                      "none"
+                    ],
+                    "default": "single",
+                    "description": "Nearest-point readout."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression resolving to one of the declared values."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "zoom": {
+          "description": "Pinch and drag on both axes; double tap returns.",
+          "anyOf": [
+            {
+              "type": "boolean",
+              "default": true,
+              "description": "Pinch and drag on both axes; double tap returns."
+            },
+            {
+              "type": "string",
+              "pattern": "^\\{\\{.*\\}\\}$",
+              "description": "Binding expression."
+            }
+          ]
+        },
+        "width": {
+          "description": "Width; omitted fills the parent.",
+          "anyOf": [
+            {
+              "description": "Width; omitted fills the parent.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "description": "Width; omitted fills the parent."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Width; omitted fills the parent.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "description": "Width; omitted fills the parent."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "height": {
+          "description": "Height.",
+          "anyOf": [
+            {
+              "description": "Height.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "default": 240,
+                  "description": "Height."
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "description": "Dimension object: `{value, unit}`."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Height.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "default": 240,
+                    "description": "Height."
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "description": "Dimension object: `{value, unit}`."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "summaryTo": {
+          "description": "State path for the plot summary (§10.2.7).",
+          "anyOf": [
+            {
+              "type": "string",
+              "description": "State path for the plot summary (§10.2.7)."
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string",
+                "description": "State path for the plot summary (§10.2.7)."
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "series"
+      ],
+      "additionalProperties": true
+    },
     "Widget": {
       "anyOf": [
         {
@@ -62001,6 +67248,9 @@
           "$ref": "#/$defs/linear"
         },
         {
+          "$ref": "#/$defs/linearGauge"
+        },
+        {
           "$ref": "#/$defs/link"
         },
         {
@@ -62151,6 +67401,9 @@
           "$ref": "#/$defs/spacer"
         },
         {
+          "$ref": "#/$defs/spectrum"
+        },
+        {
           "$ref": "#/$defs/splitter"
         },
         {
@@ -62205,6 +67458,9 @@
           "$ref": "#/$defs/tree"
         },
         {
+          "$ref": "#/$defs/trend"
+        },
+        {
           "$ref": "#/$defs/use"
         },
         {
@@ -62224,6 +67480,9 @@
         },
         {
           "$ref": "#/$defs/wrap"
+        },
+        {
+          "$ref": "#/$defs/xyPlot"
         }
       ]
     },

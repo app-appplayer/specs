@@ -120,7 +120,7 @@ Full widget catalog in [`02_Widgets.md`](02_Widgets.md). Names below are normati
 
 #### Advanced widgets (Advanced Profile — see [`10_Advanced_Widgets.md`](10_Advanced_Widgets.md))
 
-`chart`, `table`, `dataTable`, `map`, `mediaPlayer`, `calendar`, `timeline`, `gauge`, `heatmap`, `tree`, `graph`, `networkGraph`, `codeEditor`, `terminal`, `fileExplorer`, `markdown`, `webView`, `signature`, `lightbox`, `canvas` *(since v1.3)*, `qrCode` *(since v1.4)*, `barcode` *(since v1.4)*, `pdfViewer` *(since v1.4)*, `diffViewer` *(since v1.4)*, `richTextEditor` *(since v1.4)*, `splitter` *(since v1.4)*, `resizable` *(since v1.4)*, `kanban` *(since v1.4)*, `gantt` *(since v1.4)*, `spreadsheet` *(since v1.4)*
+`chart`, `table`, `dataTable`, `map`, `mediaPlayer`, `calendar`, `timeline`, `gauge`, `heatmap`, `tree`, `graph`, `networkGraph`, `codeEditor`, `terminal`, `fileExplorer`, `markdown`, `webView`, `signature`, `lightbox`, `canvas` *(since v1.3)*, `qrCode` *(since v1.4)*, `barcode` *(since v1.4)*, `pdfViewer` *(since v1.4)*, `diffViewer` *(since v1.4)*, `richTextEditor` *(since v1.4)*, `splitter` *(since v1.4)*, `resizable` *(since v1.4)*, `kanban` *(since v1.4)*, `gantt` *(since v1.4)*, `spreadsheet` *(since v1.4)*, `trend` *(since v1.4)*, `linearGauge` *(since v1.4)*, `xyPlot` *(since v1.4)*, `spectrum` *(since v1.4)*
 
 #### Animation widgets (Core Profile / v1.3)
 
