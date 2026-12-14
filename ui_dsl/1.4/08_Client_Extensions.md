@@ -117,7 +117,7 @@ Example — read a file with error handling:
 | Action | Permission | Purpose |
 |--------|------------|---------|
 | `client.getSystemInfo` | `system.info` | Return platform, architecture, memory, CPUs, hostname, etc. |
-| `client.clipboard` | `system.info` (read) / `system.notification`-class grant (write) per runtime policy | Read or write the system clipboard |
+| `client.clipboard` | `system.clipboard` | Read or write the system clipboard (`params.action`: `read` default, `write`). A read always prompts the user (§8.4.3) |
 | `client.exec` | `system.exec` | Execute a shell command (highest trust; MAY be refused) |
 | `client.notification` | `system.notification` | Display a system-level (OS) notification, distinct from in-app `notification` |
 
@@ -231,7 +231,7 @@ When a resource is unavailable, the runtime uses `fallback` if provided, otherwi
 
 ## 8.4 Permission System
 
-### 8.4.1 Permission Categories (7)
+### 8.4.1 Permission Categories (8)
 
 | Category | Grants |
 |----------|--------|
@@ -242,6 +242,7 @@ When a resource is unavailable, the runtime uses `fallback` if provided, otherwi
 | `system.info` | `client.getSystemInfo`, `client.env.*` binding reads |
 | `system.exec` | `client.exec` |
 | `system.notification` | `client.notification` |
+| `system.clipboard` | `client.clipboard` (read and write) |
 
 ### 8.4.2 Page-Level Permission Declaration
 
@@ -266,12 +267,18 @@ When a resource is unavailable, the runtime uses `fallback` if provided, otherwi
 
 ### 8.4.3 Trust Levels (4)
 
-| Level | Meaning |
-|-------|---------|
-| `untrusted` | No client actions permitted; display-only rendering |
-| `basic` | Standard read capabilities (`file.read`, `network.http`, `system.info`) |
-| `elevated` | Write capabilities (`file.write`, unrestricted-path file access) |
-| `full` | All permissions including `system.exec` (development only) |
+| Level | Meaning | Permissions it adds |
+|-------|---------|---------------------|
+| `untrusted` | No client actions permitted; display-only rendering | — |
+| `basic` | Passive access, plus clipboard reads the user confirms each time | `system.info`, `system.notification`, `system.clipboard` (read) |
+| `elevated` | Reaching the user's files and the network | `file.read`, `network.http`, `network.websocket`, `system.clipboard` (write) |
+| `full` | Changing the user's files and running commands (development only) | `file.write`, `system.exec` |
+
+Levels are cumulative: each level holds every permission of the levels below it. A permission name the runtime does not recognize requires `full`.
+
+The level is checked before the page's declared `permissions` (§8.4.2). Declarations and allowlists are written by the document's author, so they narrow what an app may do but do not stand in for the user's consent.
+
+A clipboard **read** MUST prompt the user on every invocation, regardless of trust level, the declaration's `requireConfirmation`, or a remembered decision, and its decision MUST NOT be stored. With no surface to prompt on, the read MUST be refused. The clipboard can hold anything the user last copied, including credentials, so a read is never granted on the author's word. A clipboard write needs `elevated` and is prompted only as its declaration asks.
 
 An application MAY declare a required `trustLevel`; escalating from a lower level requires an explicit user-consent prompt.
 
