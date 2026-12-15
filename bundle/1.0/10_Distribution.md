@@ -238,6 +238,11 @@ A bundle carries four versions. Each has one meaning and one place.
 | Bundle schema version | root `schemaVersion` | The version of this bundle spec the document conforms to ([01](01_Bundle_Schema.md)). | Bundle loaders |
 | Release number | `manifest.version` | The application's own release. | Hosts and the marketplace, for display and updates |
 
+A bundle submitted to the marketplace MUST carry both AppPlayer version
+fields. The baseline AppPlayer version is `0.1.0`; a bundle that uses
+nothing newer carries `0.1.0`. Outside the marketplace the fields are
+optional, and a bundle without them runs on every version.
+
 No version is copied into another: a UI definition's `version` is never
 read as an AppPlayer version or a release number, and the reverse.
 
