@@ -2,6 +2,29 @@
 
 ## [Unreleased]
 
+### `view.route` — an application and one of its pages (02 §2.13.1, 06 §6.11.5)
+
+`view` gains `route`: with an application source, the key in its `routes` of
+the page to show. The page is shown as the application shows it on its own —
+the application's theme and language as the layer with the page's own
+`theme` over it, the application's state and lifecycle, the page's initial
+state for keys the application's state does not hold, the page's lifecycle.
+A page carries no `i18n` block, so this is how a page of another origin shows
+its own text. Without `route` nothing changes: an application shows its
+dashboard, else its initial route (now stated in §2.13.1); a page or a widget
+shows itself. An unknown key, or `route` on a source that is not an
+application, fails the view to its `fallback`.
+
+A `navigation` action from inside an embedded application now moves within
+its view, among its own routes — a dashboard that sends a tap to a detail
+page shows the page in place; back returns, and back from where the view
+started leaves it. A move from an embedded scope is never performed on the
+embedder's navigation; one the view cannot take is reported to the action.
+
+A dashboard shown through `view` keeps what its application declared for
+it: `dashboard.onTap` (the whole card's tap; a part coded with its own tap
+keeps it) and `dashboard.refreshInterval`. Both were ignored inside a view.
+
 ### Theme and language over the layer chain (06 §6.11.5, 05 §5.2.1, 12 §12.10, 02 §2.13.1)
 
 An embedded document is a layer of its own. §6.11.5 states one rule for
