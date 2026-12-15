@@ -22,6 +22,15 @@ properties:
       What to render — an inline definition, a `ui://` URI on the current origin,
       a qualified `{ $ref, from }` reference to another origin, or a binding to a
       definition held in state. See §1.9.1.
+  route:
+    type: "string"
+    description: |
+      With an application source, the key in its `routes` of the page to
+      show — shown as part of the application: its theme, language, state and
+      lifecycle, with the page's own `theme` over the application's. Absent =
+      the application's dashboard, or its initial route. A key `routes` does
+      not hold, or a `route` on a source that is not an application, fails the
+      view to its `fallback` (§2.13.1).
   props:
     type: "object"
     description: |

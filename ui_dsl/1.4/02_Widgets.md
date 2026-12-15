@@ -2335,6 +2335,7 @@ Embeds a definition sourced from anywhere — including another MCP origin — a
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
 | `source` | [`DefinitionSource`](01_Core_Concepts.md#19-definitionsource-since-v14) | yes | — | What to render. Inline definition, a `ui://` URI on the current origin, a qualified `{ $ref, from }` reference to another origin, or a binding to a definition held in state. |
+| `route` | string | no | — | With an application source, the key in its `routes` of the page to show — that page shown as part of the application. Absent = the application's dashboard, or its first page. Accepts a binding. See below. |
 | `props` | object | no | `{}` | Values merged into the embedded definition's initial state. The **only** channel from embedder to embedded (§7.10). One-way. |
 | `fallback` | Widget | no | — | Rendered when the source cannot be resolved. Absent = a generic unavailable indicator. |
 | `loading` | Widget | no | — | Rendered while the source resolves. |
@@ -2342,11 +2343,23 @@ Embeds a definition sourced from anywhere — including another MCP origin — a
 | `theme` | `"own"` \| `"inherit"` | no | `"own"` | Whose theme comes first in the embedded subtree. See below. |
 | `i18n` | `"own"` \| `"inherit"` | no | `"own"` | Whose language comes first in the embedded subtree — active locale, translations, formats. See below. |
 
+**What is shown.** An application source shows its `dashboard.content` (§11.9); an application without a dashboard shows its `initialRoute`, or its first route when that is absent. A page source shows the page; a widget source shows the widget. A dashboard shown here keeps what the application declared for it: `dashboard.onTap` makes the whole card answer a tap — parts the application coded with their own tap keep it — and `dashboard.refreshInterval` re-evaluates the card at that interval. Neither declared, the card adds nothing of its own.
+
+**An application and one of its pages.** `route` names a page of an embedded application — a key of its `routes`, the same key `initialRoute` and `openApp.route` use. That page is shown as the application shows it when run on its own: the application's theme and language are the layer (§6.11.5), with the page's own `theme` over the application's; the application's state and lifecycle run, the page's initial state fills only keys the application's state does not hold, and the page's own lifecycle runs. A page carries no `i18n` block (§1.3) — its text lives in its application — so a page of another origin is embedded this way to show its own text. A `route` that names no key of `routes`, or a `route` on a source that is not an application, fails the view to its `fallback`.
+
+```json
+{ "type": "view",
+  "source": { "$ref": "ui://app", "from": { "connection": "{{conn.air}}" } },
+  "route": "/" }
+```
+
+**Moving inside an embedded application.** A `navigation` action from inside an embedded application — its dashboard or one of its pages — moves within the view, among that application's `routes`; the screen around the view stays where it is. Where a tap leads is the application's own choice (a dashboard may send one part of itself to a detail page, the whole of it, or nothing). `push` shows the page over what was shown, whose lifecycle pauses; `pop` and back return to it; `replace` and `pushAndClear` work as in the application itself. Back from what the view started on leaves the view. A move to a key the application's `routes` does not hold, and any move from an embedded page or widget other than `pop`, is reported to the action and performed nowhere — never on the embedder's navigation. `openApp`, `exitApp` and `openUrl` go to the host as they do anywhere.
+
 **Origin scope.** When `source` names an origin, that origin becomes the ambient origin for the embedded subtree — its `tool` calls, resource reads, subscriptions, state, storage, and permissions all scope to it. This is normative; see [`01_Core_Concepts.md`](01_Core_Concepts.md) §1.9.5, [`07_Security.md`](07_Security.md) §7.10, [`08_Client_Extensions.md`](08_Client_Extensions.md) §8.8.
 
 **Failure is per-view.** An unresolvable source renders that view's `fallback` and fires `onError`; sibling views and the embedding page render normally. A composed screen of four devices with one offline shows three live tiles and one fallback — never a blank page.
 
-**Theme and language.** The embedded definition is a layer of its own (§6.11.5). With `own` (default) it uses its own theme tokens and its own translations first and takes what it does not declare from the embedder — a tile with no theme looks like the screen around it, and a device's page with its own `i18n` block shows its own text instead of `!!key`. With `inherit` the embedder's values come first for this view's subtree, even where the embedded definition declares its own — the choice for summary tiles that must read as one product with the screen. A document that enforces its theme or language for everything it embeds (`theme.enforce`, `i18n.enforce`) does so without marking each view, and a view cannot opt out of a layer above that enforces.
+**Theme and language.** The embedded definition is a layer of its own (§6.11.5). With `own` (default) it uses its own theme tokens and its own translations first and takes what it does not declare from the embedder — a tile with no theme looks like the screen around it, and a device application with its own `i18n` block shows its own text instead of `!!key`. With `inherit` the embedder's values come first for this view's subtree, even where the embedded definition declares its own — the choice for summary tiles that must read as one product with the screen. A document that enforces its theme or language for everything it embeds (`theme.enforce`, `i18n.enforce`) does so without marking each view, and a view cannot opt out of a layer above that enforces.
 
 **Nesting.** An embedded definition may itself contain `view`. Runtimes MUST bound the depth and MUST detect origin cycles (A embedding B embedding A); on either, the offending `view` renders its `fallback`. See [`18_Conformance.md`](18_Conformance.md) §18.7.
 

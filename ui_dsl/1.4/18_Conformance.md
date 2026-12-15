@@ -360,7 +360,8 @@ Runtimes claiming the Composition Profile MUST:
 - Accept all four `DefinitionSource` forms (§1.9.1), including the qualified `{ $ref, from }` reference and the binding form.
 - Accept `Origin` of the form `{ "connection": <id> }`, resolving a binding inside it in the scope containing the source (§6.11.2).
 - **Reject** an `Origin` whose key they do not recognise, and reject a `from` naming a connection that does not exist — never falling back to the current origin (§6.11.2, §7.10.1 rule 6).
-- Implement the `view` widget with `source`, `props`, `fallback`, `loading`, `onError`, `theme` and `i18n` (§2.13.1).
+- Implement the `view` widget with `source`, `route`, `props`, `fallback`, `loading`, `onError`, `theme` and `i18n` (§2.13.1): an application shows its dashboard, else its initial route; with `route`, the named page shown within the application — its theme, language, state and lifecycle.
+- Keep navigation from inside an embedded application within its view, among its own routes, and never perform a navigation from an embedded scope on the embedder's navigation (§2.13.1).
 - Resolve theme and language over the layer chain — own first, then the layer above, enforcing layers before the layers below them (§6.11.5, §5.2.1, §12.10).
 - Accept a `DefinitionSource` anywhere `RouteValue` is accepted (§1.2.1).
 - Run each embedded definition in its own scope — own state tree, own subscription registry, own permission and storage identity (§6.11.3).

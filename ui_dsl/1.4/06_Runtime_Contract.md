@@ -295,6 +295,8 @@ chain, by one rule.
 | Enforcing layers stack | When several layers above enforce, the higher one wins. A `view` cannot release its subtree from an enforcing layer above its document. |
 | One frame | Theme and language (active locale, translations, number and date formats, text direction) use the same chain and the same enforcing rule. No item has a chain of its own. |
 
+An application embedded with a `route` (§2.13.1) is one layer: the page it shows takes the application's theme and language, and the page's own `theme` goes over the application's within that same layer.
+
 The host is the top layer. A host that offers its user "apply my settings
 everywhere" enforces its brightness or its locale through the runtime's host
 interface; otherwise its values are only the last fallback.

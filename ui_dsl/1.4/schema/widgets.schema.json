@@ -64743,6 +64743,35 @@
             }
           ]
         },
+        "route": {
+          "description": "With an application source, the key in its `routes` of the page to\nshow — shown as part of the application: its theme, language, state and\nlifecycle, with the page's own `theme` over the application's. Absent =\nthe application's dashboard, or its initial route. A key `routes` does\nnot hold, or a `route` on a source that is not an application, fails the\nview to its `fallback` (§2.13.1).\n",
+          "anyOf": [
+            {
+              "type": "string",
+              "description": "With an application source, the key in its `routes` of the page to\nshow — shown as part of the application: its theme, language, state and\nlifecycle, with the page's own `theme` over the application's. Absent =\nthe application's dashboard, or its initial route. A key `routes` does\nnot hold, or a `route` on a source that is not an application, fails the\nview to its `fallback` (§2.13.1).\n"
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string",
+                "description": "With an application source, the key in its `routes` of the page to\nshow — shown as part of the application: its theme, language, state and\nlifecycle, with the page's own `theme` over the application's. Absent =\nthe application's dashboard, or its initial route. A key `routes` does\nnot hold, or a `route` on a source that is not an application, fails the\nview to its `fallback` (§2.13.1).\n"
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
         "props": {
           "description": "Values merged into the embedded definition's initial state. The ONLY channel\nfrom embedder to embedded — an embedded view never implicitly reads the\nembedder's state (§7.10). One-way: mutations inside the embedded scope do not\npropagate back.\n",
           "anyOf": [
