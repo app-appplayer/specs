@@ -128,7 +128,7 @@ For bundles surfaced in app launchers / marketplaces:
 | `category` | enum [`AppCategory`](#261-appcategory) | Marketplace category. |
 | `publisher` | `PublisherInfo` | `{ name (required), logo?, url?, email? }`. |
 | `createdAt` / `updatedAt` / `publishedAt` | ISO-8601 string | Lifecycle timestamps. |
-| `minRuntimeVersion` | string? | Minimum AppPlayer version, as a version name (`0.1.18`). The same value and meaning as `compatibility.minRuntimeVersion`; see [10 §10.5.1](10_Distribution.md#1051-versions) for every version a bundle carries. |
+| `minRuntimeVersion` | string? | Not read. The minimum AppPlayer version is `compatibility.minRuntimeVersion` ([10 §10.5.1](10_Distribution.md#1051-versions)). |
 | `localization` | `{[locale]: LocalizedInfo}` | Per-locale `name` / `description` / `icon` overrides. |
 | `ageRating` | string? | `"everyone"` / `"teen"` / `"mature"` etc. |
 | `privacyPolicy` | string? | URL to privacy policy. |
