@@ -184,7 +184,10 @@ every signer, the install MUST fail.
 
 ## 10.5 `RuntimeDescriptor` and `CompatibilityConfig`
 
-Hosts declare their runtime via `RuntimeDescriptor`:
+Hosts declare their runtime via `RuntimeDescriptor`. In AppPlayer,
+`version` is the AppPlayer version as `name+build` (for example
+`0.1.18+25`); a host that runs another host's code passes that host's
+version.
 
 ```dart
 class RuntimeDescriptor {
@@ -204,7 +207,7 @@ Bundles declare their requirements via `CompatibilityConfig` at
 |-------|-------------|
 | `schemaVersion` | Required bundle schema version. |
 | `requirements` | Generic package/version map. |
-| `minRuntimeVersion` / `maxRuntimeVersion` | Host runtime range. |
+| `minRuntimeVersion` / `maxRuntimeVersion` | AppPlayer version range (§10.5.1). `minRuntimeVersion` is the version name (for example `0.1.18`) of the first AppPlayer that ships every feature the bundle needs, runtime included; it holds the same value as `manifest.minRuntimeVersion`. Which feature arrives in which version is listed in the AppPlayer version ledger. |
 | `requiredFeatures` | Host capability flags that MUST be present. |
 | `incompatibleWith` | Bundle ids that MUST NOT be installed alongside. |
 
@@ -212,12 +215,31 @@ The installer compares `RuntimeDescriptor` against
 `CompatibilityConfig`:
 
 - `version` must satisfy `min ≤ version ≤ max` when bounds are
-  declared.
+  declared. Only the version name is compared; build metadata after
+  `+` is ignored. A bundle without bounds runs on every version.
 - Every entry in `requiredFeatures` must be in
   `runtime.features`.
 
 Rejection codes follow the [`08_Validation.md`](08_Validation.md)
 patterns; failures are wrapped as `BundleIncompatibleException`.
+
+The marketplace refuses to deliver a bundle whose version range the
+requesting AppPlayer does not satisfy. AppPlayer itself does not refuse
+to install or open a bundle because of its version range.
+
+### 10.5.1 Versions
+
+A bundle carries four versions. Each has one meaning and one place.
+
+| Version | Where | Meaning | Who reads it |
+|---------|-------|---------|--------------|
+| AppPlayer version | `manifest.minRuntimeVersion` and `compatibility.minRuntimeVersion` (same value); `compatibility.maxRuntimeVersion` | The AppPlayer version the bundle needs, as a version name (`0.1.18`). AppPlayer reports its own as `name+build` (`0.1.18+25`); only the name is compared. | The marketplace, before delivery |
+| UI DSL version | `version` of each UI definition (application, page) | The UI DSL version the definition targets (`1.0` … `1.4`; omitted = `1.0`). Defined by the UI DSL spec §1.7. | The runtime, to render by that contract; it never refuses a definition for it |
+| Bundle schema version | root `schemaVersion` | The version of this bundle spec the document conforms to ([01](01_Bundle_Schema.md)). | Bundle loaders |
+| Release number | `manifest.version` | The application's own release. | Hosts and the marketplace, for display and updates |
+
+No version is copied into another: a UI definition's `version` is never
+read as an AppPlayer version or a release number, and the reverse.
 
 ## 10.5a The install destination is a port
 

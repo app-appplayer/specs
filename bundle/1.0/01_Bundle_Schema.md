@@ -217,4 +217,4 @@ A loader MAY:
 - Apply schema validation at load time or defer until activation.
 - Warn on inline + folder duplicates.
 - Reject bundles whose `compatibility.minRuntimeVersion` exceeds the
-  host's runtime. See [`10_Distribution.md`](10_Distribution.md) §10.5.
+  host's AppPlayer version. See [`10_Distribution.md`](10_Distribution.md) §10.5.
