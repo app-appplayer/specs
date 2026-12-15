@@ -361,6 +361,25 @@ Where an app runs is decided by `manifest.type` alone. Format definition = bundl
 - **Decided when it is built.** Choosing AppPlayer app or Studio app in the App Builder builds the bundle with that `type`, and its screens and composition follow the choice. When a bundle is built outside Studio (Claude Code and the like), the same choice is written into `type`. Nothing checks it separately.
 - **Where it is used, only `type` is read.** AppPlayer does not install or activate an `extension`; the marketplace classifies and shows by `type` and blocks purchase before it happens on a host the app does not run on.
 
+### ⑤ Minimum AppPlayer version — `compatibility.minRuntimeVersion` · `manifest.minRuntimeVersion`
+
+The **minimum AppPlayer version** a bundle runs on is `compatibility.minRuntimeVersion` — the AppPlayer installer and the marketplace compare this field. The building tool also fills `manifest.minRuntimeVersion`.
+
+| Version | Value | Where |
+|---|---|---|
+| AppPlayer version | A version name `x.y.z` (e.g. `0.1.18`). AppPlayer reports `name+build` (e.g. `0.1.18+25`). X runs the Pro code as is, so it reports the Pro version | bundle `compatibility.minRuntimeVersion` · marketplace install check `host.runtimeVersion` |
+| UI DSL version | e.g. `1.4` | the `version` of a UI definition (application · page) (UI DSL spec §1.7) — the same as bundle spec 10 §10.5.1 |
+
+- Only the version name is compared. The build number after `+` is ignored (semver build metadata). It is a minimum, so every version at or above it runs the bundle. A bundle without the field runs on every version.
+- **A bundle uploaded to the marketplace must carry `compatibility.minRuntimeVersion`** (the marketplace does not accept it otherwise — for new uploads). A bundle with the field empty runs on every version.
+- A lower version is blocked — the marketplace blocks delivery, the AppPlayer installer blocks installation. When a local bundle is blocked, the user edits the bundle's field and installs it. Opening does not check again (the installer already did).
+- The runtime uses the UI DSL version for compatible rendering and never refuses on it.
+- **Neither people nor LLMs write the version by hand.** For each AppPlayer version the build extracts a record of what that version accepts from a bundle (the capability record) — there is no hand-written feature table.
+  - The capability record is the UI DSL spec schemas shipped in that version, as they are — the JSON Schemas of `widgets` · `app` · `page` · `theme` (generated from the UI DSL spec and shipped in `flutter_mcp_ui_core`). Common properties, action fields and legacy names are handled as the schemas define. Location: `platform/vectors/appplayer-capabilities/<version name>/`.
+  - The current version is the baseline `0.1.0`. A later version adds its record at release when its shipped schemas differ from the baseline.
+  - Building tools (Studio · Workbench · FlowBrain) write **the lowest version whose schemas validate** the bundle's application and page definitions. When that is the baseline, they write `0.1.0`. Tools compute the version only for bundles they create or save — existing bundles have the field empty, run on every version, and are not changed.
+  - Features that run only inside AppPlayer (connections · devices · settings screens and the like) do not appear in a bundle, so they are not in the record.
+
 ### Author · host responsibilities
 
 | Subject | Responsibility |
