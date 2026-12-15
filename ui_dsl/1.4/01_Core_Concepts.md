@@ -365,7 +365,7 @@ An omitted or unrecognised value resolves to the oldest contract, not the newest
 
 The application's own release number is not this field. It is `version` in `ui://app/info` (§11.6) and in the bundle manifest; neither is copied into `ApplicationDefinition.version`, and `ApplicationDefinition.version` is not copied into them.
 
-The `version` of an application or page definition is the only place a DSL version is declared. A bundle's `compatibility.minRuntimeVersion` is an AppPlayer version, not a DSL version, and the runtime does not read it.
+The `version` of an application or page definition is the only place a DSL version is declared. A bundle manifest's `minRuntimeVersion` and `compatibility.minRuntimeVersion` are AppPlayer versions, not DSL versions, and the runtime does not read them.
 
 ### 1.7.2 Effect on Parsing
 

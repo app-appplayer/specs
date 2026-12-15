@@ -207,7 +207,7 @@ Bundles declare their requirements via `CompatibilityConfig` at
 |-------|-------------|
 | `schemaVersion` | Required bundle schema version. |
 | `requirements` | Generic package/version map. |
-| `minRuntimeVersion` / `maxRuntimeVersion` | AppPlayer version range (§10.5.1). `minRuntimeVersion` is the version name (for example `0.1.18`) of the first AppPlayer that ships every feature the bundle needs, runtime included. Which feature arrives in which version is listed in the AppPlayer version ledger. |
+| `minRuntimeVersion` / `maxRuntimeVersion` | AppPlayer version range (§10.5.1). `minRuntimeVersion` is the version name (for example `0.1.18`) of the first AppPlayer that ships every feature the bundle needs, runtime included; it holds the same value as `manifest.minRuntimeVersion`. Which feature arrives in which version is listed in the AppPlayer version ledger. |
 | `requiredFeatures` | Host capability flags that MUST be present. |
 | `incompatibleWith` | Bundle ids that MUST NOT be installed alongside. |
 
@@ -233,16 +233,15 @@ A bundle carries four versions. Each has one meaning and one place.
 
 | Version | Where | Meaning | Who reads it |
 |---------|-------|---------|--------------|
-| AppPlayer version | `compatibility.minRuntimeVersion`; `compatibility.maxRuntimeVersion` | The AppPlayer version the bundle needs, as a version name (`0.1.18`). AppPlayer reports its own as `name+build` (`0.1.18+25`); only the name is compared. | The marketplace before delivery, and the installer |
+| AppPlayer version | `manifest.minRuntimeVersion` and `compatibility.minRuntimeVersion` (same value); `compatibility.maxRuntimeVersion` | The AppPlayer version the bundle needs, as a version name (`0.1.18`). AppPlayer reports its own as `name+build` (`0.1.18+25`); only the name is compared. | The marketplace before delivery, and the installer |
 | UI DSL version | `version` of each UI definition (application, page) | The UI DSL version the definition targets (`1.0` … `1.4`; omitted = `1.0`). Defined by the UI DSL spec §1.7. | The runtime, to render by that contract; it never refuses a definition for it |
 | Bundle schema version | root `schemaVersion` | The version of this bundle spec the document conforms to ([01](01_Bundle_Schema.md)). | Bundle loaders |
 | Release number | `manifest.version` | The application's own release. | Hosts and the marketplace, for display and updates |
 
-A bundle submitted to the marketplace MUST carry
-`compatibility.minRuntimeVersion`. The baseline AppPlayer version is
-`0.1.0`; a bundle that uses nothing newer carries `0.1.0`. Outside the
-marketplace the field is optional, and a bundle without it runs on every
-version. `manifest.minRuntimeVersion` is not read.
+A bundle submitted to the marketplace MUST carry both AppPlayer version
+fields. The baseline AppPlayer version is `0.1.0`; a bundle that uses
+nothing newer carries `0.1.0`. Outside the marketplace the fields are
+optional, and a bundle without them runs on every version.
 
 No version is copied into another: a UI definition's `version` is never
 read as an AppPlayer version or a release number, and the reverse.

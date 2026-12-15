@@ -5,8 +5,9 @@
 ### Where the DSL version is declared (01 §1.7.1)
 
 The `version` of an application or page definition is the only place a DSL
-version is declared. A bundle's `compatibility.minRuntimeVersion` is an
-AppPlayer version; the runtime does not read it.
+version is declared. A bundle manifest's `minRuntimeVersion` and
+`compatibility.minRuntimeVersion` are AppPlayer versions; the runtime does not
+read them.
 
 ### `view.route` — an application and one of its pages (02 §2.13.1, 06 §6.11.5)
 
