@@ -49,6 +49,45 @@ view. §6.11.4 fixes the default depth bound (8, a host setting) and what a
 cycle is. The Composition Profile requires the chain and no longer lists
 `theme: "own"` as optional.
 
+### Theme mode and form factor precedence (05 §5.2, 14 §14.1.3)
+
+§5.2 states how the mode resolves: the document's `theme.mode` — the literal,
+or the current value of the state it is bound to (`{{app.themeMode}}`, the one
+way an application chooses its scheme at run time; the theme schema now
+accepts a binding; an unknown value counts as `system`) — and for `system` the host's brightness, else
+the platform's. A document that declares `light` or `dark` keeps it. §14.1.3
+names the document pins — `responsive.formFactor` on the page and the
+application, `auto` by default — and says a runtime never covers a host
+scope with one derived from width. The application and page schemas accept
+`responsive`. §14.1.2 states that a boundary is the width its class starts
+at, that one left out keeps its default, and that the application-level
+`breakpoints` (now in the application schema) wins per boundary over
+`theme.breakpoints`.
+
+### Instrument-grade plotting (§10.2.2–§10.2.7, §10.33–§10.36, `conformance/plot.yaml`)
+
+Plots share one set of rules. §10.2.2 adds plot `padding` (number, sides or
+`auto`), the `chart` `frame`, `axisLabel`, `strokeWidth`, an `xAxis`, and on an
+axis `step`, `ticks` (nice 1-2-5 steps), `scale: "log"` and `format`
+(`decimals`, SI prefixes, grouping); overlapping x labels are left out, labels
+follow the platform text scale, and padding never takes more than half a side
+so a small plot still draws. §10.2.3 adds the **measure** (unit, range,
+decimals, normal band, alarm limits, deadband), §10.2.4 alarm levels with
+hysteresis and the high-performance HMI colours, §10.2.5 sample quality
+(`good` · `uncertain` · `bad`) and staleness, §10.2.6 faithful drawing
+(peak-keeping `minmax` reduction, gaps, clip marks), §10.2.7 the assistive
+summary, `summaryTo` and a performance target.
+
+New widgets: `trend` (live values against time with its own buffer, two
+axes, legend statistics, cursors, zoom, sweep with trigger and persistence),
+`linearGauge` (ISA-101 analog indicator), `xyPlot` (numeric x and y, log axes)
+and `spectrum` (windowed FFT, peaks, waterfall). `gauge` gains measure, limits,
+setpoint, ticks, quality and `onLimit`; `graph` gains measure, layout keys,
+`width: "fill"` and samples in `data` (`Point` carries `t`, `v`, `q`).
+
+`conformance/plot.yaml` fixes tick steps, number formats, alarm levels,
+reduction and spectrum peaks. Documents without the new keys draw as before.
+
 ### Every widget ships an example, with the state it is drawn with (widgets/README.md · §6.13.2)
 
 The 44 widget yamls without an example now carry one that exercises their

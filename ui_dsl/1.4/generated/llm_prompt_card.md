@@ -1,4 +1,4 @@
-<!-- GENERATED: do not edit. Source: specs/mcp_ui_dsl/spec/1.4/widgets/*.yaml. -->
+<!-- GENERATED: do not edit. Source: 1.4/widgets/*.yaml. -->
 # MCP UI DSL — LLM Prompt Card
 
 Authoritative catalog of every widget type recognised by the MCP UI DSL runtime. Use as context when generating or editing DSL. Widget types and property names listed here are the only sanctioned ones; anything else is either a legacy alias (§17.3) or invalid.

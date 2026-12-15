@@ -1,4 +1,4 @@
-<!-- GENERATED: do not edit. Source: specs/mcp_ui_dsl/spec/1.4/widgets/*.yaml. -->
+<!-- GENERATED: do not edit. Source: 1.4/widgets/*.yaml. -->
 # Widget Registry — Generated Reference
 
 Run `dart run tools/spec_codegen/bin/spec_codegen.dart` to regenerate.
