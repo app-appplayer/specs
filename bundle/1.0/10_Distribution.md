@@ -224,8 +224,8 @@ Rejection codes follow the [`08_Validation.md`](08_Validation.md)
 patterns; failures are wrapped as `BundleIncompatibleException`.
 
 The marketplace refuses to deliver a bundle whose version range the
-requesting AppPlayer does not satisfy. AppPlayer itself does not refuse
-to install or open a bundle because of its version range.
+requesting AppPlayer does not satisfy, and AppPlayer's installer refuses
+to install it.
 
 ### 10.5.1 Versions
 
@@ -233,7 +233,7 @@ A bundle carries four versions. Each has one meaning and one place.
 
 | Version | Where | Meaning | Who reads it |
 |---------|-------|---------|--------------|
-| AppPlayer version | `manifest.minRuntimeVersion` and `compatibility.minRuntimeVersion` (same value); `compatibility.maxRuntimeVersion` | The AppPlayer version the bundle needs, as a version name (`0.1.18`). AppPlayer reports its own as `name+build` (`0.1.18+25`); only the name is compared. | The marketplace, before delivery |
+| AppPlayer version | `manifest.minRuntimeVersion` and `compatibility.minRuntimeVersion` (same value); `compatibility.maxRuntimeVersion` | The AppPlayer version the bundle needs, as a version name (`0.1.18`). AppPlayer reports its own as `name+build` (`0.1.18+25`); only the name is compared. | The marketplace before delivery, and the installer |
 | UI DSL version | `version` of each UI definition (application, page) | The UI DSL version the definition targets (`1.0` … `1.4`; omitted = `1.0`). Defined by the UI DSL spec §1.7. | The runtime, to render by that contract; it never refuses a definition for it |
 | Bundle schema version | root `schemaVersion` | The version of this bundle spec the document conforms to ([01](01_Bundle_Schema.md)). | Bundle loaders |
 | Release number | `manifest.version` | The application's own release. | Hosts and the marketplace, for display and updates |
