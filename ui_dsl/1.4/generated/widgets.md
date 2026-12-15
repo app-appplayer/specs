@@ -7619,7 +7619,8 @@ and still reach its own server.
 | `fallback` | `Widget` | no | — | Rendered when the source cannot be resolved (origin unreachable, resource missing, malformed definition). Absent = a generic unavailable indicator. |
 | `loading` | `Widget` | no | — | Rendered while the source resolves. Absent = a generic progress indicator. |
 | `onError` | `Action` | no | — | Fired with `{{event.error}}` when resolution fails. Failure is scoped to this view — sibling views and the embedding page continue to render (§2.13.1). |
-| `theme` | `string` | no | inherit | `inherit` (default) renders the embedded definition under the embedder's theme so a composed screen looks like one product. `own` honours the embedded definition's own theme — appropriate when embedding a full third-party application rather than a summary tile.  |
+| `theme` | `string` | no | own | Whose theme comes first in the embedded subtree (§6.11.5). `own` (default): the embedded definition's own tokens first, the embedder's for what it does not declare. `inherit`: the embedder's tokens first, even where the embedded definition declares its own — for summary tiles that must read as one product with the screen.  |
+| `i18n` | `string` | no | own | Whose language comes first in the embedded subtree (§6.11.5, §12.10) — active locale, translations, number and date formats. `own` (default): the embedded definition's own locale choice and translations first. `inherit`: the embedder's first.  |
 
 ### Examples
 

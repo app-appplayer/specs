@@ -35,6 +35,8 @@ This section defines the `i18n` field on `ApplicationDefinition` and the `{{i18n
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
 | `defaultLocale` | string (BCP 47) | Yes (when `i18n` is present) | Locale used when the active locale has no entry for a requested key. |
+| `locale` | string (BCP 47) \| binding | No | The document's own choice of active locale — a literal, or bound to its state (`{{app.language}}`) so a settings screen can change it. Absent: the layer above decides (§12.10). |
+| `enforce` | boolean | No | `true`: this document's language comes first for every document it embeds (§12.10). Default `false`. |
 | `locales` | string[] (BCP 47) | No | Declared supported locales. Informational; runtime MUST NOT reject a locale omitted from this list if entries exist for it. |
 | `text` | object | No | Map of locale → map of key → translated string. |
 | `pluralization` | object | No | Map of locale → map of key → plural-category map. See §12.3. |
@@ -200,7 +202,12 @@ Runtimes MUST expose a mechanism to set the active locale at runtime. When the a
 - `numberFormat` and `dateFormat` outputs MUST use the new locale.
 - State, route, and other non-i18n bindings are unaffected.
 
-The initial active locale is `i18n.defaultLocale`. The runtime MAY expose a host-level preference (e.g., OS language) that overrides the default on app start.
+The active locale is the document's `i18n.locale` when it declares one (the
+bound value when it is a binding; a value with no entries in any layer still
+counts — the chain of §12.7 then falls back). Otherwise it is the host's
+preference (the user's language), matched to the closest locale the document
+carries, and without either it is `i18n.defaultLocale`. A host that enforces
+its locale (§12.10) comes before the document's `i18n.locale`.
 
 ## 12.7 Fallback
 
@@ -212,6 +219,11 @@ Resolution order for any `{{i18n.<key>}}` or argumented form:
 4. If still missing: the literal key string prefixed with a warning marker (e.g., `!!greeting`). Runtimes MUST log a warning the first time each missing key is observed per locale.
 
 Explicit-locale syntax (`{{i18n.key:xx-YY}}`) applies the same chain, substituting `xx-YY` for step 1.
+
+In an embedded document (§12.10) steps 1–3 run over the layer chain: step 1
+(and 2) in every layer in resolution order, then step 3 in every layer in the
+same order. The text in the right language from another layer is preferred to
+the document's own text in its default language.
 
 ## 12.8 RTL Support
 
@@ -235,6 +247,9 @@ Runtimes MUST mirror start/end-relative properties (`paddingStart`, `paddingEnd`
 
 ## 12.9 Conformance
 
+A runtime claiming the Composition Profile also MUST resolve language over
+the layer chain (§12.10).
+
 Core Profile MUST:
 
 - Accept the `i18n` field on `ApplicationDefinition`.
@@ -250,3 +265,31 @@ Core Profile SHOULD:
 - Honor `i18n.textDirection` overrides.
 
 See [`18_Conformance.md`](18_Conformance.md) for profile-bound normative statements.
+
+## 12.10 Embedded documents — the layer chain
+
+A document embedded through `view` keeps its own `i18n` block. Its
+`{{i18n.*}}` bindings look in its own tables first; reading only the
+embedder's tables breaks every document that carries its own text into
+`!!key`. Language resolves over the layer chain of
+[`06_Runtime_Contract.md`](06_Runtime_Contract.md) §6.11.5:
+
+- **The active locale is an item.** A layer's active locale is its own
+  `i18n.locale` when it declares one, else the active locale of the layer
+  above; at the top, the host's. Each layer then reads its tables in its own
+  spelling of that locale (a layer carrying `ko-KR` reads it for `ko`).
+- **Each key is an item.** `text`, `pluralization`, `numberFormat` and
+  `dateFormat` entries resolve key by key in resolution order, with the
+  fallback order of §12.7. A key found in a layer is formatted with that
+  layer's entry and the active locale.
+- **Text direction** follows the active locale: the first layer in resolution
+  order that declares `textDirection` for it, else the script's default
+  (§12.8.1).
+- **Enforcing.** `i18n.enforce: true` puts this document's locale choice and
+  tables before those of every document it embeds; `view.i18n: "inherit"`
+  does the same for one view. A host enforces its locale through the
+  runtime's host interface — the user's "use my language everywhere".
+
+A server that receives the user's language and fills its text itself is in
+this chain too: the language it is given is the active locale of the layer it
+serves.

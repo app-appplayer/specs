@@ -2339,13 +2339,14 @@ Embeds a definition sourced from anywhere — including another MCP origin — a
 | `fallback` | Widget | no | — | Rendered when the source cannot be resolved. Absent = a generic unavailable indicator. |
 | `loading` | Widget | no | — | Rendered while the source resolves. |
 | `onError` | Action | no | — | Fired with `{{event.error}}` when resolution fails. |
-| `theme` | `"inherit"` \| `"own"` | no | `"inherit"` | Whether the embedded definition renders under the embedder's theme or its own. See below. |
+| `theme` | `"own"` \| `"inherit"` | no | `"own"` | Whose theme comes first in the embedded subtree. See below. |
+| `i18n` | `"own"` \| `"inherit"` | no | `"own"` | Whose language comes first in the embedded subtree — active locale, translations, formats. See below. |
 
 **Origin scope.** When `source` names an origin, that origin becomes the ambient origin for the embedded subtree — its `tool` calls, resource reads, subscriptions, state, storage, and permissions all scope to it. This is normative; see [`01_Core_Concepts.md`](01_Core_Concepts.md) §1.9.5, [`07_Security.md`](07_Security.md) §7.10, [`08_Client_Extensions.md`](08_Client_Extensions.md) §8.8.
 
 **Failure is per-view.** An unresolvable source renders that view's `fallback` and fires `onError`; sibling views and the embedding page render normally. A composed screen of four devices with one offline shows three live tiles and one fallback — never a blank page.
 
-**Theme.** `inherit` (default) renders the embedded definition under the embedder's theme so a composed screen reads as one product; this is the right default for summary tiles. `own` honours the embedded definition's own theme, which is appropriate when embedding a full third-party application whose identity should be preserved.
+**Theme and language.** The embedded definition is a layer of its own (§6.11.5). With `own` (default) it uses its own theme tokens and its own translations first and takes what it does not declare from the embedder — a tile with no theme looks like the screen around it, and a device's page with its own `i18n` block shows its own text instead of `!!key`. With `inherit` the embedder's values come first for this view's subtree, even where the embedded definition declares its own — the choice for summary tiles that must read as one product with the screen. A document that enforces its theme or language for everything it embeds (`theme.enforce`, `i18n.enforce`) does so without marking each view, and a view cannot opt out of a layer above that enforces.
 
 **Nesting.** An embedded definition may itself contain `view`. Runtimes MUST bound the depth and MUST detect origin cycles (A embedding B embedding A); on either, the offending `view` renders its `fallback`. See [`18_Conformance.md`](18_Conformance.md) §18.7.
 
@@ -2354,12 +2355,11 @@ Embeds a definition sourced from anywhere — including another MCP origin — a
   "type": "grid",
   "columns": 2,
   "children": [
-    { "type": "view", "source": { "$ref": "ui://views/summary", "from": { "connection": "{{conn.temp}}" } } },
-    { "type": "view", "source": { "$ref": "ui://views/summary", "from": { "connection": "{{conn.humid}}" } } },
+    { "type": "view", "source": { "$ref": "ui://views/summary", "from": { "connection": "{{conn.temp}}" } }, "theme": "inherit" },
+    { "type": "view", "source": { "$ref": "ui://views/summary", "from": { "connection": "{{conn.humid}}" } }, "theme": "inherit" },
     {
       "type": "view",
       "source": { "$ref": "ui://app", "from": { "connection": "{{conn.ctrl}}" } },
-      "theme": "own",
       "fallback": { "type": "text", "text": "Controller offline" }
     }
   ]

@@ -574,5 +574,5 @@ Format per widget:
 - properties: `click?: Action`, `tooltip?: string`, `template: string`, `params?: object`, `slots?: object`
 
 ### `view` *(since v1.4)*
-- properties: `click?: Action`, `tooltip?: string`, `source: DefinitionSource`, `props?: object`, `fallback?: Widget`, `loading?: Widget`, `onError?: Action`, `theme?: string`
+- properties: `click?: Action`, `tooltip?: string`, `source: DefinitionSource`, `props?: object`, `fallback?: Widget`, `loading?: Widget`, `onError?: Action`, `theme?: string`, `i18n?: string`
 

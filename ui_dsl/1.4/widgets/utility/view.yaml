@@ -40,13 +40,23 @@ properties:
     description: "Fired with `{{event.error}}` when resolution fails. Failure is scoped to this view — sibling views and the embedding page continue to render (§2.13.1)."
   theme:
     type: "string"
-    enum: ["inherit", "own"]
-    default: "inherit"
+    enum: ["own", "inherit"]
+    default: "own"
     description: |
-      `inherit` (default) renders the embedded definition under the embedder's
-      theme so a composed screen looks like one product. `own` honours the
-      embedded definition's own theme — appropriate when embedding a
-      full third-party application rather than a summary tile.
+      Whose theme comes first in the embedded subtree (§6.11.5). `own`
+      (default): the embedded definition's own tokens first, the embedder's
+      for what it does not declare. `inherit`: the embedder's tokens first,
+      even where the embedded definition declares its own — for summary tiles
+      that must read as one product with the screen.
+  i18n:
+    type: "string"
+    enum: ["own", "inherit"]
+    default: "own"
+    description: |
+      Whose language comes first in the embedded subtree (§6.11.5, §12.10) —
+      active locale, translations, number and date formats. `own` (default):
+      the embedded definition's own locale choice and translations first.
+      `inherit`: the embedder's first.
 # examples live in the prose section 2.13.1.
 
 examples:

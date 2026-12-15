@@ -360,7 +360,8 @@ Runtimes claiming the Composition Profile MUST:
 - Accept all four `DefinitionSource` forms (§1.9.1), including the qualified `{ $ref, from }` reference and the binding form.
 - Accept `Origin` of the form `{ "connection": <id> }`, resolving a binding inside it in the scope containing the source (§6.11.2).
 - **Reject** an `Origin` whose key they do not recognise, and reject a `from` naming a connection that does not exist — never falling back to the current origin (§6.11.2, §7.10.1 rule 6).
-- Implement the `view` widget with `source`, `props`, `fallback`, `loading`, `onError`, and `theme` (§2.13.1).
+- Implement the `view` widget with `source`, `props`, `fallback`, `loading`, `onError`, `theme` and `i18n` (§2.13.1).
+- Resolve theme and language over the layer chain — own first, then the layer above, enforcing layers before the layers below them (§6.11.5, §5.2.1, §12.10).
 - Accept a `DefinitionSource` anywhere `RouteValue` is accepted (§1.2.1).
 - Run each embedded definition in its own scope — own state tree, own subscription registry, own permission and storage identity (§6.11.3).
 - Enforce every requirement in [`07_Security.md`](07_Security.md) §7.10.1, in particular permission **intersection** (never union) and `props` as the only embedder→embedded channel.
@@ -373,7 +374,6 @@ Runtimes claiming the Composition Profile MUST:
 ### 18.7.2 Optional
 
 - Explicit cross-scope actions carrying an `origin` (§8.8.3). A runtime that does not implement them MUST reject such actions rather than dispatch them to the ambient origin.
-- `theme: "own"` (§2.13.1). A runtime that supports only `inherit` MUST say so in its conformance claim; it MUST NOT silently substitute one for the other, since the choice is visible to the user.
 
 ### 18.7.3 Without the Composition Profile
 

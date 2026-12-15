@@ -731,6 +731,23 @@
         "defaultLocale": {
           "$ref": "#/$defs/Locale"
         },
+        "locale": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Locale"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\{\\{.*\\}\\}$"
+            }
+          ],
+          "description": "The document's own choice of active locale, literal or bound to its state (12 §12.10). Absent: the layer above decides."
+        },
+        "enforce": {
+          "type": "boolean",
+          "default": false,
+          "description": "This document's language comes first for every document embedded below it (12 §12.10, 06 §6.11.5)."
+        },
         "locales": {
           "type": "array",
           "items": {

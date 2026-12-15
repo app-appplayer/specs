@@ -16,6 +16,7 @@ Normative requirements live in [`18_Conformance.md`](18_Conformance.md) §18.2.7
 {
   "theme": {
     "mode": "system",
+    "enforce": false,
     "color":       { "...": "..." },
     "typography":  { "...": "..." },
     "spacing":     { "...": "..." },
@@ -38,6 +39,9 @@ Normative requirements live in [`18_Conformance.md`](18_Conformance.md) §18.2.7
 ```
 
 All tokens resolve through the `theme.*` binding prefix (§ 5.13).
+
+`enforce` (boolean, default `false`) makes this theme come first for every
+document embedded below this one (§5.2.1).
 
 ---
 
@@ -67,6 +71,30 @@ and for the ambient scheme alike:
 
 A document that declares `light` or `dark` keeps that scheme whatever the
 host's brightness, exactly as it will on a device.
+
+### 5.2.1 Embedded documents — the layer chain
+
+A document embedded through `view` (§2.13.1) is a layer of its own: the
+host, the application, the document it embeds, the document that one embeds,
+and so on. Each layer's theme resolves by the one chain rule of
+[`06_Runtime_Contract.md`](06_Runtime_Contract.md) §6.11.5 — its own tokens
+first, a token it does not declare from the layer above, and a layer that
+enforces (`theme.enforce`, or `view.theme: "inherit"` for one view) put
+before the layers below it. For the theme that means:
+
+- **The unit is a token**, with one exception: **a layer's color scheme is
+  one unit.** A layer that declares any of `color`, `light.color` or
+  `dark.color` supplies every color role — roles it does not list derive from
+  its own `seed` — and no role comes from another layer. Mixing roles from two
+  schemes breaks the contrast pairs (`primary` / `onPrimary`) each scheme was
+  derived to keep.
+- **Mode is a token.** An embedded document's own mode (literal or bound to
+  its own state) comes first; `system` or none means the effective mode of
+  the layer above. At the top the rule of §5.2 applies, and a host that
+  enforces its brightness comes before every document's mode.
+- The scheme widgets draw with (the ambient Material theme) is the embedded
+  layer's resolved theme, so a widget reading the ambient scheme and one
+  reading `{{theme.color.*}}` agree.
 
 ---
 

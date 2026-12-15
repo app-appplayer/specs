@@ -64775,19 +64775,19 @@
           ]
         },
         "theme": {
-          "description": "`inherit` (default) renders the embedded definition under the embedder's\ntheme so a composed screen looks like one product. `own` honours the\nembedded definition's own theme — appropriate when embedding a\nfull third-party application rather than a summary tile.\n",
+          "description": "Whose theme comes first in the embedded subtree (§6.11.5). `own`\n(default): the embedded definition's own tokens first, the embedder's\nfor what it does not declare. `inherit`: the embedder's tokens first,\neven where the embedded definition declares its own — for summary tiles\nthat must read as one product with the screen.\n",
           "anyOf": [
             {
-              "description": "`inherit` (default) renders the embedded definition under the embedder's\ntheme so a composed screen looks like one product. `own` honours the\nembedded definition's own theme — appropriate when embedding a\nfull third-party application rather than a summary tile.\n",
+              "description": "Whose theme comes first in the embedded subtree (§6.11.5). `own`\n(default): the embedded definition's own tokens first, the embedder's\nfor what it does not declare. `inherit`: the embedder's tokens first,\neven where the embedded definition declares its own — for summary tiles\nthat must read as one product with the screen.\n",
               "anyOf": [
                 {
                   "type": "string",
                   "enum": [
-                    "inherit",
-                    "own"
+                    "own",
+                    "inherit"
                   ],
-                  "default": "inherit",
-                  "description": "`inherit` (default) renders the embedded definition under the embedder's\ntheme so a composed screen looks like one product. `own` honours the\nembedded definition's own theme — appropriate when embedding a\nfull third-party application rather than a summary tile.\n"
+                  "default": "own",
+                  "description": "Whose theme comes first in the embedded subtree (§6.11.5). `own`\n(default): the embedded definition's own tokens first, the embedder's\nfor what it does not declare. `inherit`: the embedder's tokens first,\neven where the embedded definition declares its own — for summary tiles\nthat must read as one product with the screen.\n"
                 },
                 {
                   "type": "string",
@@ -64811,16 +64811,75 @@
               },
               "minProperties": 1,
               "additionalProperties": {
-                "description": "`inherit` (default) renders the embedded definition under the embedder's\ntheme so a composed screen looks like one product. `own` honours the\nembedded definition's own theme — appropriate when embedding a\nfull third-party application rather than a summary tile.\n",
+                "description": "Whose theme comes first in the embedded subtree (§6.11.5). `own`\n(default): the embedded definition's own tokens first, the embedder's\nfor what it does not declare. `inherit`: the embedder's tokens first,\neven where the embedded definition declares its own — for summary tiles\nthat must read as one product with the screen.\n",
                 "anyOf": [
                   {
                     "type": "string",
                     "enum": [
-                      "inherit",
-                      "own"
+                      "own",
+                      "inherit"
                     ],
-                    "default": "inherit",
-                    "description": "`inherit` (default) renders the embedded definition under the embedder's\ntheme so a composed screen looks like one product. `own` honours the\nembedded definition's own theme — appropriate when embedding a\nfull third-party application rather than a summary tile.\n"
+                    "default": "own",
+                    "description": "Whose theme comes first in the embedded subtree (§6.11.5). `own`\n(default): the embedded definition's own tokens first, the embedder's\nfor what it does not declare. `inherit`: the embedder's tokens first,\neven where the embedded definition declares its own — for summary tiles\nthat must read as one product with the screen.\n"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\{\\{.*\\}\\}$",
+                    "description": "Binding expression resolving to one of the declared values."
+                  }
+                ]
+              },
+              "description": "Responsive object: one value per form factor (§14.2)."
+            }
+          ]
+        },
+        "i18n": {
+          "description": "Whose language comes first in the embedded subtree (§6.11.5, §12.10) —\nactive locale, translations, number and date formats. `own` (default):\nthe embedded definition's own locale choice and translations first.\n`inherit`: the embedder's first.\n",
+          "anyOf": [
+            {
+              "description": "Whose language comes first in the embedded subtree (§6.11.5, §12.10) —\nactive locale, translations, number and date formats. `own` (default):\nthe embedded definition's own locale choice and translations first.\n`inherit`: the embedder's first.\n",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "own",
+                    "inherit"
+                  ],
+                  "default": "own",
+                  "description": "Whose language comes first in the embedded subtree (§6.11.5, §12.10) —\nactive locale, translations, number and date formats. `own` (default):\nthe embedded definition's own locale choice and translations first.\n`inherit`: the embedder's first.\n"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\{\\{.*\\}\\}$",
+                  "description": "Binding expression resolving to one of the declared values."
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "compact",
+                  "medium",
+                  "expanded",
+                  "large",
+                  "extraLarge",
+                  "embedded",
+                  "default"
+                ]
+              },
+              "minProperties": 1,
+              "additionalProperties": {
+                "description": "Whose language comes first in the embedded subtree (§6.11.5, §12.10) —\nactive locale, translations, number and date formats. `own` (default):\nthe embedded definition's own locale choice and translations first.\n`inherit`: the embedder's first.\n",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "own",
+                      "inherit"
+                    ],
+                    "default": "own",
+                    "description": "Whose language comes first in the embedded subtree (§6.11.5, §12.10) —\nactive locale, translations, number and date formats. `own` (default):\nthe embedded definition's own locale choice and translations first.\n`inherit`: the embedder's first.\n"
                   },
                   {
                     "type": "string",

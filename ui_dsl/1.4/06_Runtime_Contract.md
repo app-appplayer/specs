@@ -263,7 +263,7 @@ So: **the definition that BINDS a value owns the hook that starts it.** A page t
 
 ### 6.11.3 One runtime scope per origin
 
-The resolved subtree runs in its **own scope**: its own state tree, its own subscription registry, its own permission and storage identity. It is not a sub-tree of the embedder's state.
+The resolved subtree runs in its **own scope**: its own state tree, its own subscription registry, its own permission and storage identity, and its own theme and language layer (§6.11.5). It is not a sub-tree of the embedder's state.
 
 `notifications/resources/updated` arriving on a connection dispatch to the scope(s) bound to that connection, never to the embedder's scope. Two `view`s bound to the same connection share that connection but hold separate scopes.
 
@@ -278,7 +278,37 @@ Bindings in the embedded subtree MUST re-evaluate when that scope's state change
 - **Resolution failure is local.** A route whose source fails to resolve reports a navigation error; a `view` whose source fails renders its `fallback` and fires `onError` while its siblings and the embedding page render normally.
 - **Disconnect.** When a connection drops, scopes bound to it enter the failed state and render `fallback`. Their subscriptions are dropped.
 - **Reconnect.** On reconnect the runtime MUST re-resolve the source and remount the scope. Local state inside the embedded scope does not survive; a definition that must survive reconnection persists through its own origin. (Remount rather than resume is chosen because the origin may have changed what it serves.)
-- **Depth and cycles.** Runtimes MUST enforce a maximum nesting depth for embedded definitions and MUST detect cycles in the origin/URI pair chain. On either, the offending source fails resolution and renders `fallback` — it MUST NOT recurse.
+- **Depth and cycles.** Runtimes MUST enforce a maximum nesting depth for embedded definitions and MUST detect cycles in the origin/URI pair chain. On either, the offending source fails resolution and renders `fallback` — it MUST NOT recurse. The depth is a host setting; 8 is the default. A cycle is a `view` whose origin and `$ref` pair already appears among the views it sits inside. An inline source counts toward depth but cannot close a cycle.
+
+### 6.11.5 Presentation inheritance — theme and language
+
+Screens stack in layers: the host, the application it runs, every document
+that application embeds through `view`, every document those embed, down to the
+depth bound of §6.11.4. Theme and language are both resolved over this one
+chain, by one rule.
+
+| Rule | |
+|---|---|
+| Own first | A layer uses what its own document declares, item by item — a theme token, a translation key, the active locale. |
+| Else the layer above | An item a layer does not declare comes from the layer directly above, then the one above that, ending at the host (the user's settings). |
+| Enforcing | A layer may say "the layers below follow mine": `theme.enforce` / `i18n.enforce` on the document, for everything it embeds, or `view.theme` / `view.i18n` set to `"inherit"`, for that one view. Below an enforcing layer, its items come first even where the lower layer declares its own; an item it does not declare resolves by the two rules above. |
+| Enforcing layers stack | When several layers above enforce, the higher one wins. A `view` cannot release its subtree from an enforcing layer above its document. |
+| One frame | Theme and language (active locale, translations, number and date formats, text direction) use the same chain and the same enforcing rule. No item has a chain of its own. |
+
+The host is the top layer. A host that offers its user "apply my settings
+everywhere" enforces its brightness or its locale through the runtime's host
+interface; otherwise its values are only the last fallback.
+
+The resolution order for a layer is therefore: the enforcing layers above it,
+highest first; then the layer itself; then the layers above it, nearest
+first. A lookup walks at most the depth bound, so a key costs a bounded number
+of table reads; a runtime MAY precompute a layer's merged theme and SHOULD
+recompute it only when a layer above changes.
+
+[`05_Theme.md`](05_Theme.md) §5.2.1 says what an item is for the theme
+(a token; a color scheme is one unit) and
+[`12_Internationalization.md`](12_Internationalization.md) §12.10 for
+language (the active locale and each key).
 
 ## 6.12 Asset Resolution *(since v1.4)*
 

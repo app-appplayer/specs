@@ -2,6 +2,23 @@
 
 ## [Unreleased]
 
+### Theme and language over the layer chain (06 §6.11.5, 05 §5.2.1, 12 §12.10, 02 §2.13.1)
+
+An embedded document is a layer of its own. §6.11.5 states one rule for
+theme and language: a layer's own items first, what it does not declare from
+the layer above, ending at the host; a layer that enforces comes before the
+layers below it, and the higher of two enforcing layers wins. §5.2.1: the
+theme item is a token, a layer's color scheme is one unit, and mode is an
+item. §12.10: the active locale and each key are items, the active locale is
+tried in every layer before any default locale, and text direction follows.
+The theme gains `enforce`; `i18n` gains `locale` (literal or binding) and
+`enforce` (theme and application schemas updated). `view.theme` now defaults
+to `own` — a tile with no theme of its own looks the same as before — and
+`view.i18n` is new; `inherit` on either puts the embedder first for that
+view. §6.11.4 fixes the default depth bound (8, a host setting) and what a
+cycle is. The Composition Profile requires the chain and no longer lists
+`theme: "own"` as optional.
+
 ### Every widget ships an example, with the state it is drawn with (widgets/README.md · §6.13.2)
 
 The 44 widget yamls without an example now carry one that exercises their

@@ -24,6 +24,11 @@ definition:
         ],
         "default": "system"
       },
+      "enforce": {
+        "type": "boolean",
+        "default": false,
+        "description": "This theme comes first for every document embedded below this one (05 §5.2.1, 06 §6.11.5)."
+      },
       "color": {
         "$ref": "#/$defs/Color"
       },
