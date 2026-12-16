@@ -363,7 +363,7 @@ Where an app runs is decided by `manifest.type` alone. Format definition = bundl
 
 ### ⑤ Minimum AppPlayer version — `compatibility.minRuntimeVersion` · `manifest.minRuntimeVersion`
 
-The **minimum AppPlayer version** a bundle runs on is `compatibility.minRuntimeVersion` — the AppPlayer installer and the marketplace compare this field. The building tool also fills `manifest.minRuntimeVersion`.
+The **minimum AppPlayer version** a bundle runs on is `compatibility.minRuntimeVersion` — the AppPlayer installer and the marketplace compare this field.
 
 | Version | Value | Where |
 |---|---|---|
@@ -377,7 +377,6 @@ The **minimum AppPlayer version** a bundle runs on is `compatibility.minRuntimeV
 - **Neither people nor LLMs write the version by hand.** For each AppPlayer version the build extracts a record of what that version accepts from a bundle (the capability record) — there is no hand-written feature table.
   - The capability record is the UI DSL spec schemas shipped in that version, as they are — the JSON Schemas of `widgets` · `app` · `page` · `theme` (generated from the UI DSL spec and shipped in `flutter_mcp_ui_core`). Common properties, action fields and legacy names are handled as the schemas define. Location: `platform/vectors/appplayer-capabilities/<version name>/`.
   - The current version is the baseline `0.1.0`. A later version adds its record at release when its shipped schemas differ from the baseline.
-  - Building tools (Studio · Workbench · FlowBrain) write **the lowest version whose schemas validate** the bundle's application and page definitions. When that is the baseline, they write `0.1.0`. Tools compute the version only for bundles they create or save — existing bundles have the field empty, run on every version, and are not changed.
   - Features that run only inside AppPlayer (connections · devices · settings screens and the like) do not appear in a bundle, so they are not in the record.
 
 ### Author · host responsibilities
