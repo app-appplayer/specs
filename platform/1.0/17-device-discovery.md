@@ -108,6 +108,12 @@ The canonical JSON of the manifest object **with the `trust` field removed** —
 
 All three passing means the signature is valid. The host hands the result to the discovery pipeline as trust evidence for the candidate (e.g. `TrustEvidence.signatureValid` · `partnerChainValid`). With enforcement ON, a candidate with an invalid or absent signature is not surfaced and the outcome is audited (`app_signature_failed`); a valid `partner` chain may serve as the basis for auto-registration (§1).
 
+### 6.3a A signed identity is the deduplication key
+
+The public key of `signerCert` (and its fingerprint) is **the device's identity, independent of transport**. One board seen by one host over mDNS and by another over radio must merge into **one device and one app card**, so a device that carries a signature uses that key as the deduplication key ([23 §5.4](23-connection-reexposure.md)). The `signerCert` must therefore be **issued to each device separately**: the manufacturer key is the level above that issues it, not the value a device carries. Devices that share one key merge into one card.
+
+A device without a signature falls back to its unit id (§6.1b), and without that to the per-transport identity (mDNS host name, serial port, radio device id). Then **the same device may appear as two cards**. That limit is not hidden: merging by treating an address as identity is worse, because addresses move and are reused.
+
 ### 6.4 Cost on the device
 
 The signature is **computed at manufacture or provisioning time and baked into the static manifest** — the device performs no runtime cryptography (an MCU C base only serves strings). Session-level mutual authentication (challenge-response, key agreement) is a separate layer; this section covers device *identity* only.
