@@ -166,11 +166,11 @@ What goes into `shell/common` is decided **conservatively**. When in doubt it go
 | Installed bundle version (`bundleVersion`) | app card | Not uploaded. The version of the bundle actually installed on the device is used |
 | Last opened (`lastUsedAt`) | app card | Not uploaded |
 | Log level (`logLevel`) | `shell/common` | Not synced. Neither uploaded nor taken |
-| Theme (`theme`) · language (`locale`) | `shell/common` | Only a device without its own value starts from the account value. From then on each device keeps its own; a value changed on another device does not overwrite a device that has its own |
+| Theme (`theme`) · language (`locale`) | `shell/common` | Only a device joining account sync for the first time starts from the account value. From then on they are not synced between devices |
 | Apps held · home layout | app card · shell | Follow the account |
 
-- **Its own value** is the value stored on that device — whether a person chose it there or it was taken from the account at first and stored. The account value is taken only when the device has none stored.
-- Theme and language are uploaded only when they changed on that device. When the account lacks the field, the device uploads its own. A difference seen on pull alone is not uploaded — devices differ, so they would overwrite each other.
+- **A device joining for the first time** is one that has never joined this account's sync. Even if it already has a theme or language, it takes the account value once. It is then marked as joined and never takes them again.
+- Theme and language are uploaded when they changed on that device, or when the account lacks the field. An uploaded value is only what a device joining later starts from; it never overwrites a device that already joined. A difference seen on pull alone is not uploaded.
 - When a device updates its card from an account body, it keeps its own device values. A device value left in an account body is not taken.
 - A card already changed by another device's value is aligned with this device's actual value when the app starts and when the list in view changes.
 - The list and the functions live once in `appplayer_workspace`; an app that can use it uses it.
