@@ -108,10 +108,24 @@ The place for per-device discovery facts already exists — `device/<deviceId>/d
 
 ### 5.4 The device claims its identity
 
-Today identity differs by transport — the host name for mDNS, the port name for serial, the device id for radio. So **two hosts seeing the same board by two routes hold different cards.**
+`manifest.id` is the **product** (`<vendor>.<model>`, [17 §3](17-device-discovery.md)). Ten boards of one product all carry the same `id`. So `id` cannot be the key that tells cards apart — keyed by `id`, the second board overwrites the first one's registration and the two merge into one in the discovery list. What tells cards apart is **the identity of the unit**.
 
-- When a device carries a **signed identity** (17 §6 `trust.signerCert` — public key · serial · Ed25519), that key is **the deduplication key**. Whatever route it is seen by, it is one card.
-- A device that does not carry one falls back to per-transport identity. That limit is not hidden — the same device may appear as two cards.
+**The sending side (MUST).** Everything that serves — boards · node apps · desktop and local servers · apps that tools build and export — carries, together with the product `id`, **an identity that differs for each unit**. The name (`name`) may be the same. There are two places to carry it.
+
+- **Signed identity** — `trust.signerCert` ([17 §6](17-device-discovery.md)). The public key is the identity. It cannot be forged.
+- **Unit id** — `manifest.unit` ([17 §6.1b](17-device-discovery.md)). A string the device chooses itself and keeps unchanged (from a chip's unique number, or a value created and stored on first boot). It is a claim, not a proof.
+
+**The receiving side (MUST).** A host tells cards apart by the first key, in this order.
+
+| Order | Key | Where it is the same card |
+|---|---|---|
+| 1 | Fingerprint of the signed identity's public key | On any host, by any route |
+| 2 | `id` + `unit` | On any host, by any route |
+| 3 | `id` + how that host's transport names the device (mDNS host name · port · radio device id) | On that host only |
+
+- When the same `id` arrives under a different key, it is **registered separately as a different card**. It does not overwrite. The discovery list is split by key too.
+- A device that falls back to 3 may appear as a different card on each host. That limit is not hidden — merging by treating an address as identity is worse ([17 §6.4](17-device-discovery.md)). Carrying 1 or 2 removes the limit.
+- The key of a card already registered does not change. Card keys are synced through the account and bundles name devices by them (§5.6), so changing a key breaks the naming. When a device found again is the same device as an existing card (the same key, or the same `id` with the same transport identity on this host), that card is used.
 
 ### 5.5 When it cannot be reached, say why
 
@@ -122,6 +136,18 @@ A device card is **visible on every host of the account** (the premise in 22's p
 | Physically bound device · the holding host is off | "Plugged into the Mac at home over USB · the Mac is off" |
 | Network-reach device · on a different network | "Opens when on the same network" |
 | The holding host stopped offering | "That device no longer offers this app" |
+
+### 5.6 A bundle chooses the device
+
+When a bundle embeds a device's screen (`view` · `from.connection`), what it names is the **card key**. One product may have several units, so a bundle does not hard-code the product `id` as a card key. The host offers the bundle **the list of registered cards of one product** to choose from (capability `device.list`).
+
+| Input | Output (per card) |
+|---|---|
+| `product` — the product `id` (all when omitted) | `connection` (the card key = the value for `from.connection`) · `name` · `product` · `open` (whether a connection is open now) |
+
+- The list reads registered cards only. It does not probe devices ([17 §7.6a](17-device-discovery.md)) — opening the list must not wake or evict a board that serves one peer at a time.
+- With one unit, the bundle uses that card without a chooser. With several, a person chooses and the bundle keeps the chosen card key in its own storage.
+- An embedded device is opened in the same order as a standalone open (§5.2). Trying only the registered address and failing is not allowed — the address of a card synced from another host means nothing on this host (§5.3).
 
 ## 6. While alive — lifetime · revocation · visibility
 

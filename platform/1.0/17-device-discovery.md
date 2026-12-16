@@ -30,7 +30,8 @@ Registration and connection are separate from discovery: once the user picks a c
 | key | required | value |
 |---|---|---|
 | `proto` | MUST | `ndjson` = raw TCP + newline-delimited JSON-RPC (the embedded contract) · `http` = MCP streamableHttp |
-| `id` | SHOULD | manifest id (`<vendor>.<model>`) |
+| `id` | SHOULD | manifest id (`<vendor>.<model>`) — the product. Every unit of a product carries the same value |
+| `unit` | SHOULD | unit id (§6.1b) — tells this device apart within its product |
 | `v` | MAY | version |
 | `path` | MUST when `http` | endpoint path |
 
@@ -85,6 +86,15 @@ The manifest object served at `bundle://manifest.json`, which Stage 2 reads, may
 ### 6.1a Optional manifest field `media` — the entry links that name this device
 
 A device MAY announce the entry links its own stickers or cards carry, as `manifest.media` (an array of strings). Discovery only **carries** the value; how it is checked and shown is 19 §4.1.1a (resolved with the resolver, listed only when the resolved target is this device). When the manifest is signed (`trust`), `media` is inside the signed manifest.
+
+### 6.1b Manifest field `unit` — this device within its product
+
+`manifest.id` is the product, so every unit of a product carries the same `id`. What tells units apart is `manifest.unit` (a string). A device that carries a signed identity (§6.1) needs no `unit`: the signature is its identity. A device that carries no signature **carries** `unit` ([23 §5.4](23-connection-reexposure.md)).
+
+- The device chooses it and keeps it **unchanged** — across reboots, firmware updates and network changes. Derive it from a chip's unique number, or create it on first boot and store it. Do not use an address (IP · port name): addresses move and are reused.
+- It only needs to be unique within the product. The format is not fixed (short alphanumerics and `-` are recommended).
+- It is not a name shown to people. Telling apart devices that share a name is done by the host, with `unit`.
+- Over mDNS it is also announced as TXT `unit` (§3), so a host can recognise the device at discovery time without touching it (§7.6a).
 
 ### 6.2 What is signed (canonical bytes)
 
@@ -177,7 +187,7 @@ The reason not to hold connections open is measured, not theoretical: many of th
 
 For the same reason **the discovery probe MUST NOT re-dial an already-confirmed node every cycle**. Re-probing opens a second connection, and that resets the one the host is holding for composition. Continuing to announce is itself the liveness signal, so **probe once at first discovery and trust the announcement afterwards** (a sweep expires it when the announcements stop). USB pays this as a DTR reset and a TCP board as peer eviction — only the shape of the cost differs; the rule is the same.
 
-"Already confirmed" means **a device the host knows**, not the lifetime of one scan. If the scan is tied to a screen's lifetime (§7.3), the confirmed list disappears when the screen closes; judging by that alone, the first probe repeats every time the screen is entered and the held session is cut each time (measured 2026-09-17). Before probing, the host checks what it can know **without touching the device**: whether the announced manifest id (mDNS TXT `id`) is in the account's app list, and whether the endpoint the candidate would be registered under matches a server stored on this device. The app list is synced through the account, so **a device of the same account that did not register the board itself** does not evict it either. What remains — an unregistered board held by a device with sync off or by another account's device — cannot be known locally.
+"Already confirmed" means **a device the host knows**, not the lifetime of one scan. If the scan is tied to a screen's lifetime (§7.3), the confirmed list disappears when the screen closes; judging by that alone, the first probe repeats every time the screen is entered and the held session is cut each time (measured 2026-09-17). Before probing, the host checks what it can know **without touching the device**: whether the announced device's card key ([23 §5.4](23-connection-reexposure.md) — mDNS TXT `id` · `unit`) is in the account's app list, and whether the endpoint the candidate would be registered under matches a server stored on this device. The app list is synced through the account, so **a device of the same account that did not register the board itself** does not evict it either. What remains — an unregistered board held by a device with sync off or by another account's device — cannot be known locally.
 
 ### 7.6b One connection per device, and everything above it is a shared resource (MUST)
 
