@@ -89,7 +89,7 @@ A device MAY announce the entry links its own stickers or cards carry, as `manif
 
 ### 6.1b Manifest field `unit` — this device within its product
 
-`manifest.id` is the product, so every unit of a product carries the same `id`. What tells units apart is `manifest.unit` (a string). A device that carries a signed identity (§6.1) needs no `unit`: the signature is its identity. A device that carries no signature **carries** `unit` ([23 §5.4](23-connection-reexposure.md)).
+`manifest.id` is the product, so every unit of a product carries the same `id`. What tells units apart is `manifest.unit` (a string). A serving device **carries** `unit` whether or not it is signed ([23 §5.4](23-connection-reexposure.md)). A signature (§6.1) does not replace `unit`: when present, it is part of the identity together with it.
 
 - The device chooses it and keeps it **unchanged** — across reboots, firmware updates and network changes. Derive it from a chip's unique number, or create it on first boot and store it. Do not use an address (IP · port name): addresses move and are reused.
 - It only needs to be unique within the product. The format is not fixed (short alphanumerics and `-` are recommended).
@@ -108,11 +108,11 @@ The canonical JSON of the manifest object **with the `trust` field removed** —
 
 All three passing means the signature is valid. The host hands the result to the discovery pipeline as trust evidence for the candidate (e.g. `TrustEvidence.signatureValid` · `partnerChainValid`). With enforcement ON, a candidate with an invalid or absent signature is not surfaced and the outcome is audited (`app_signature_failed`); a valid `partner` chain may serve as the basis for auto-registration (§1).
 
-### 6.3a A signed identity is the deduplication key
+### 6.3a A signed identity is part of the identity key
 
-The public key of `signerCert` (and its fingerprint) is **the device's identity, independent of transport**. One board seen by one host over mDNS and by another over radio must merge into **one device and one app card**, so a device that carries a signature uses that key as the deduplication key ([23 §5.4](23-connection-reexposure.md)). The `signerCert` must therefore be **issued to each device separately**: the manufacturer key is the level above that issues it, not the value a device carries. Devices that share one key merge into one card.
+The public key of `signerCert` (and its fingerprint) is **the device's identity, independent of transport**. One board seen by one host over mDNS and by another over radio must merge into **one device and one app card**. A verified signer key goes into the card key together with the product `id` and the unit id (§6.1b) ([23 §5.4](23-connection-reexposure.md)). **A shared signer key alone never merges devices**: one signer key may be shared by several products and several units, and when the `id` or `unit` differs they are different devices.
 
-A device without a signature falls back to its unit id (§6.1b), and without that to the per-transport identity (mDNS host name, serial port, radio device id). Then **the same device may appear as two cards**. That limit is not hidden: merging by treating an address as identity is worse, because addresses move and are reused.
+A device with neither `unit` nor a signature falls back to the per-transport identity (mDNS host name, serial port, radio device id). Then **the same device may appear as two cards**. That limit is not hidden: merging by treating an address as identity is worse, because addresses move and are reused.
 
 ### 6.4 Cost on the device
 

@@ -112,20 +112,22 @@ The place for per-device discovery facts already exists — `device/<deviceId>/d
 
 **The sending side (MUST).** Everything that serves — boards · node apps · desktop and local servers · apps that tools build and export — carries, together with the product `id`, **an identity that differs for each unit**. The name (`name`) may be the same. There are two places to carry it.
 
-- **Signed identity** — `trust.signerCert` ([17 §6](17-device-discovery.md)). The public key is the identity. It cannot be forged.
-- **Unit id** — `manifest.unit` ([17 §6.1b](17-device-discovery.md)). A string the device chooses itself and keeps unchanged (from a chip's unique number, or a value created and stored on first boot). It is a claim, not a proof.
+- **Unit id** — `manifest.unit` ([17 §6.1b](17-device-discovery.md)). A string the device chooses itself and keeps unchanged (from a chip's unique number, or a value created and stored on first boot). It is carried whether or not the device is signed.
+- **Signed identity** — `trust.signerCert` ([17 §6](17-device-discovery.md)). When carried, it becomes part of the identity together with the unit id. It does not replace the unit id.
 
-**The receiving side (MUST).** A host tells cards apart by the first key, in this order.
+**The receiving side (MUST).** A card key always holds the product `id`, and adds **every** identity value the device carries.
 
-| Order | Key | Where it is the same card |
+| What the device carries | Card key | Where it is the same card |
 |---|---|---|
-| 1 | Fingerprint of the signed identity's public key | On any host, by any route |
-| 2 | `id` + `unit` | On any host, by any route |
-| 3 | `id` + how that host's transport names the device (mDNS host name · port · radio device id) | On that host only |
+| `unit` (+ a verified signature) | `id` + `unit` (+ the signer public key fingerprint) | On any host, by any route |
+| A verified signature only | `id` + the signer public key fingerprint | On any host, by any route |
+| Neither | `id` + how that host's transport names the device (mDNS host name · port · radio device id) | On that host only |
 
-- When the same `id` arrives under a different key, it is **registered separately as a different card**. It does not overwrite. The discovery list is split by key too.
-- A device that falls back to 3 may appear as a different card on each host. That limit is not hidden — merging by treating an address as identity is worse ([17 §6.4](17-device-discovery.md)). Carrying 1 or 2 removes the limit.
-- The key of a card already registered does not change. Card keys are synced through the account and bundles name devices by them (§5.6), so changing a key breaks the naming. When a device found again is the same device as an existing card (the same key, or the same `id` with the same transport identity on this host), that card is used.
+- **One shared value does not make the same device.** Devices are the same only when every value in the key matches. With a different `id`, the same signature is still another device; with a different `unit`, the same signature is still another device. A signature adds one more condition that checks what the device carries; it does not override any other value.
+- When the key differs, it is **registered separately as a different card**. It does not overwrite. The discovery list is split by key too.
+- A device that falls back to "Neither" may appear as a different card on each host. That limit is not hidden — merging by treating an address as identity is worse ([17 §6.4](17-device-discovery.md)). Carrying `unit` removes the limit.
+- The key of a card already registered does not change. Card keys are synced through the account, and bundles and entry codes name devices by them (§5.6), so changing a key breaks the naming. When a device found again is the same device as an existing card (the same key, or the same `id` with the same transport identity on this host), that card is used.
+- Every reference to a device (a bundle's `from.connection` · an entry code · a nearby device) names it by card key. A reference by product `id` alone cannot decide which one to open when there are two of that product — opening one of them then is the silent substitution [19 §4.3](19-scan-entry-identity.md) forbids. A reference that carries only the product `id` opens only when there is one card of that product; with two or more, the host does not choose.
 
 ### 5.5 When it cannot be reached, say why
 
