@@ -361,7 +361,7 @@ Where an app runs is decided by `manifest.type` alone. Format definition = bundl
 - **Decided when it is built.** Choosing AppPlayer app or Studio app in the App Builder builds the bundle with that `type`, and its screens and composition follow the choice. When a bundle is built outside Studio (Claude Code and the like), the same choice is written into `type`. Nothing checks it separately.
 - **Where it is used, only `type` is read.** AppPlayer does not install or activate an `extension`; the marketplace classifies and shows by `type` and blocks purchase before it happens on a host the app does not run on.
 
-### ⑤ Minimum AppPlayer version — `compatibility.minRuntimeVersion`
+### ⑤ Minimum AppPlayer version — `compatibility.minRuntimeVersion` · `manifest.minRuntimeVersion`
 
 The **minimum AppPlayer version** a bundle runs on is `compatibility.minRuntimeVersion` — the AppPlayer installer and the marketplace compare this field.
 
