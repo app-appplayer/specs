@@ -374,10 +374,6 @@ The **minimum AppPlayer version** a bundle runs on is `compatibility.minRuntimeV
 - **A bundle uploaded to the marketplace must carry `compatibility.minRuntimeVersion`** (the marketplace does not accept it otherwise — for new uploads). A bundle with the field empty runs on every version.
 - A lower version is blocked — the marketplace blocks delivery, the AppPlayer installer blocks installation. When a local bundle is blocked, the user edits the bundle's field and installs it. Opening does not check again (the installer already did).
 - The runtime uses the UI DSL version for compatible rendering and never refuses on it.
-- **Neither people nor LLMs write the version by hand.** For each AppPlayer version the build extracts a record of what that version accepts from a bundle (the capability record) — there is no hand-written feature table.
-  - The capability record is the UI DSL spec schemas shipped in that version, as they are — the JSON Schemas of `widgets` · `app` · `page` · `theme` (generated from the UI DSL spec and shipped in `flutter_mcp_ui_core`). Common properties, action fields and legacy names are handled as the schemas define. Location: `platform/vectors/appplayer-capabilities/<version name>/`.
-  - The current version is the baseline `0.1.0`. A later version adds its record at release when its shipped schemas differ from the baseline.
-  - Features that run only inside AppPlayer (connections · devices · settings screens and the like) do not appear in a bundle, so they are not in the record.
 
 ### Author · host responsibilities
 
