@@ -207,7 +207,7 @@ Bundles declare their requirements via `CompatibilityConfig` at
 |-------|-------------|
 | `schemaVersion` | Required bundle schema version. |
 | `requirements` | Generic package/version map. |
-| `minRuntimeVersion` / `maxRuntimeVersion` | AppPlayer version range (§10.5.1). `minRuntimeVersion` is the version name (for example `0.1.18`) of the first AppPlayer that ships every feature the bundle needs, runtime included. Which feature arrives in which version is listed in the AppPlayer version ledger. |
+| `minRuntimeVersion` / `maxRuntimeVersion` | AppPlayer version range (§10.5.1). `minRuntimeVersion` is the version name (for example `0.1.18`) of the first AppPlayer that ships every feature the bundle needs, runtime included. |
 | `requiredFeatures` | Host capability flags that MUST be present. |
 | `incompatibleWith` | Bundle ids that MUST NOT be installed alongside. |
 
