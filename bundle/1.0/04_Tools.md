@@ -70,22 +70,63 @@ bundled JS source files referenced by `kind: js` tools — see §4.7.
 | `id` | string? | no | Optional cross-reference id. Distinct from `name` — `name` is the dispatch handle, `id` is a stable handle for cross-section reference. |
 | `name` | string | **MUST** | Non-empty. The tool's name inside the bundle, without the bundle id; the host registers it as `<bundleId>.<name>`. |
 | `description` | string? | no | Human-readable description. |
-| `kind` | enum [`ToolKind`](#43-toolkind) | no (default `host`) | Dispatch discriminator. |
+| `kind` | enum [`ToolKind`](#43-toolkind) | **MUST** | Dispatch discriminator — what runs the tool. Required: an omitted `kind` is rejected rather than read as `host`, so a tool cannot reach a host builtin by leaving it out. |
 | `target` | object | no (default `{}`) | Kind-discriminated dispatch payload — see §4.4 — §4.7. |
 | `inputSchema` | object? | no | JSON Schema (or MCP `inputSchema`) describing the tool's input. Free-form map — the validator does not enforce dialect. |
 | `outputSchema` | object? | no | JSON Schema describing the tool's response shape. Free-form map (same dialect-agnostic policy as `inputSchema`). When present, hosts MAY use it to validate responses or to drive `mergeState` auto-merge integrity checks (see [`mcp_ui_dsl 1.3` §3.10](../../ui_dsl/1.3/03_Data_Binding.md)). |
 | `agentScope` | string[]? | no | Agent ids / role names that may invoke this tool. `null` = unscoped (host-default access). |
+| `accessRight` | string? | no | `id` of a [manifest access right](02_Manifest.md#231-access-rights) the caller must hold to invoke this tool. Absent = the implicit `use` right only. |
+| `scoped` | boolean | no (default `false`) | `true` = the records this tool reads or writes belong to a unit. The host attaches the caller's current unit when the tool writes and returns only records the caller may see when it reads or lists; the tool neither assigns nor filters. |
+| `annotations` | object? | no | MCP tool annotations — hints about the tool's behavior; see §4.2.1. Absent = the tool declares no hints. |
 | `metadata` | object | no (default `{}`) | Host-specific extension. |
+
+### 4.2.1 `annotations`
+
+The MCP standard's tool annotations, declared by the bundle author and carried
+through packing, installing and serving: a tool listed by a bundle's server
+(`tools/list`) carries the same five fields its declaration has. A key outside
+these five is not read and is not written back.
+
+```json
+"annotations": {
+  "title": "Delete project",
+  "readOnlyHint": false,
+  "destructiveHint": true,
+  "idempotentHint": false,
+  "openWorldHint": false
+}
+```
+
+| Field | Type | Meaning |
+|-------|------|---------|
+| `title` | string? | Human-readable title of the tool. |
+| `readOnlyHint` | boolean? | `true` = the tool does not change its environment. |
+| `destructiveHint` | boolean? | `true` = the tool may perform destructive updates (not additive only). |
+| `idempotentHint` | boolean? | `true` = calling again with the same arguments has no further effect. |
+| `openWorldHint` | boolean? | `true` = the tool reaches entities outside the app's own closed set (the web, other systems). |
+
+Every field is optional and an omitted field says nothing — it is not read as
+`false`. The values are the author's **declaration**: a host MUST NOT take a
+hint as proof of a tool's behavior, and a host that uses hints to decide
+whether to ask a person before a call uses them only to ask **more**
+(`destructiveHint: true` adds a confirmation; `readOnlyHint: true` or no hint
+removes none). A field of the wrong type (`destructiveHint: "yes"`) is a
+parse error, the same as for any other field.
 
 The validator's checks for `tools[]` are intentionally **lenient**:
 
 1. `name` MUST be non-empty.
 2. `name` MUST be unique within the section.
-3. `kind` MUST NOT round-trip as `unknown` (forward-compat discrimination
-   only, not a valid input).
+3. `kind` MUST be present and one of `host` / `mcp` / `cloud` / `js` /
+   `ts`. An omitted or unrecognized value parses as `unknown` (forward-compat
+   discrimination only, not a valid input) and is rejected.
+4. `accessRight`, when present, MUST be the `id` of an entry in
+   `manifest.accessRights`.
+5. In a `kind: mcp` tool's `target.args`, the only `${…}` form allowed is the
+   bundle-file reference of §4.5, and it MUST stay inside the bundle.
 
-It does **not** enforce kind-specific `target` shape — hosts get the map
-as-is and decide how to dispatch.
+It does **not** enforce any other kind-specific `target` shape — hosts get
+the map as-is and decide how to dispatch.
 
 ## 4.3 `ToolKind`
 
@@ -152,7 +193,7 @@ appear in the host's tool registry.
 | `transport` | string | `"http"` (Streamable HTTP) or `"stdio"`. |
 | `url` | string? | Required for `transport: http`. |
 | `command` | string? | Required for `transport: stdio` — executable path. |
-| `args` | string[]? | Optional argv. |
+| `args` | string[]? | Optional argv. An element may point at a file the bundle carries — §4.5.1. |
 | `tool` | string? | Name of the tool on the remote server. Absent = the entry's own `name`. |
 
 The MCP wire protocol (initialize / tools/list / tools/call) is
@@ -171,6 +212,53 @@ server, and closes it when the bundle is closed. A host that opened a
 private connection per call would hold a second connection registry,
 and a server that serves one peer at a time would reset the host's
 other link to it.
+
+### 4.5.1 Files the bundle carries — `${__dirname}`
+
+A bundle may carry the server it starts: a script in `assets/` that an
+interpreter named by `command` runs. An element of `target.args` points at
+that file with `${__dirname}`, the directory the bundle is installed in (the
+directory holding `manifest.json`). The same name is used by `.mcpb`
+manifests.
+
+```json
+{
+  "name": "kicad.check",
+  "kind": "mcp",
+  "target": {
+    "transport": "stdio",
+    "command": "python3",
+    "args": ["${__dirname}/assets/server.py", "--config=${__dirname}/assets/rules.json"]
+  }
+}
+```
+
+An element that uses it has the form `<option>${__dirname}/<path>`:
+
+- `<option>` is empty or a flag prefix such as `--config=`; it contains no `/`
+  and no `\`.
+- `<path>` is relative to the bundle root, written with `/` on every
+  platform. It has at least one segment; no segment is empty, `.` or `..`;
+  it contains no `\`, no NUL and no further `${`.
+- The token appears once in an element. It is allowed in `args` only — not in
+  `command`, `url` or any other field. No other `${…}` form is defined; any
+  other `${` in `args` is reserved and rejected, so a literal is never read as
+  a variable by one host and as text by another.
+
+The path cannot leave the bundle: no accepted form reaches outside the
+directory the token stands for. The host resolves an element by replacing the
+token with the bundle's installed directory (without a trailing separator,
+and with the platform's separators in the directory part); it hands the
+result to the process as an argument, not through a shell. Before starting
+the process it MUST find that the file exists and that its real path, with
+links followed, is inside the installed directory; otherwise it refuses the
+call with that reason. A host that holds the bundle without an installed
+directory (in memory, in a browser) refuses the call too.
+
+What this section does not settle: `command` stays an executable path — a
+program the bundle carries is not named by `command`, and whether a host
+may run one is a policy outside this spec. Whether a person is asked before
+the process starts is the host's policy as well.
 
 ## 4.6 `kind: cloud` — HTTPS Endpoint
 
@@ -419,9 +507,13 @@ A bundle MUST:
 
 1. Declare `name` non-empty for every entry in `tools[]`.
 2. Use unique `name` values within a single `tools[]`.
-3. Use a known `kind` value (`host` / `mcp` / `cloud` / `js` / `ts`).
+3. Declare `kind` on every entry, with a known value (`host` / `mcp` / `cloud` / `js` / `ts`).
 4. For `kind: js`, ensure `target.entry` resolves to a file inside the
    bundle and `target.fn` exports a function.
+5. For `kind: mcp` with `transport: stdio`, write a bundle file in `args` only
+   as `${__dirname}/<path>` (§4.5.1) and ensure it names a file the bundle
+   carries.
+6. Give each `annotations` field the type of §4.2.1.
 
 A host MUST:
 
@@ -431,6 +523,10 @@ A host MUST:
    `manifest.requires.builtinAtoms[]`.
 3. Surface tool errors (`throw` in JS / non-2xx in cloud / non-zero
    stdio in mcp) as MCP `isError: true` results.
+4. Resolve `${__dirname}` only as §4.5.1 says, and refuse the call when the
+   file is missing or its real path leaves the installed directory.
+5. Carry a tool's `annotations` unchanged to `tools/list` when it serves the
+   tool, and never use a hint to remove a confirmation (§4.2.1).
 
 A host MAY:
 

@@ -19,7 +19,7 @@ A frame is one JSON object. Keys are single-purpose and flat:
 | key | meaning |
 |---|---|
 | `k` | frame kind: `req` · `res` · `event` · `rreq` · `rres` |
-| `id` | correlation id — REQUIRED on `req`/`res`/`rreq`/`rres`, absent on `event` |
+| `id` | correlation id — REQUIRED on `res`/`rreq`/`rres` and on a `req` that expects a response; absent on `event` and on a one-way `req` (below) |
 | `method` | MCP method name (`req`/`rreq` only) |
 | `params` | method params object (`req`/`rreq` only) |
 | `ok` | boolean success (`res`/`rres` only) |
@@ -29,6 +29,7 @@ A frame is one JSON object. Keys are single-purpose and flat:
 
 - `req`/`res` flow consumer → provider (through the gateway); `rreq`/`rres` flow provider → consumer (the reverse direction: `sampling/createMessage`, `roots/list`, `elicitation/create`, `ping`). A frame kind is never inferred from the method name.
 - `event` frames are one-way provider → consumer. `eventType` carries the **standard MCP notification method name** when one exists (`notifications/resources/updated`, `notifications/tools/list_changed`, `notifications/progress`, `notifications/cancelled`, …); non-standard events ride `notifications/gateway/event` with the original type in the payload. The canonical JSON-RPC projection is: `{jsonrpc:'2.0', method: eventType, params: payload}`.
+- A `req` without `id` is a one-way consumer → provider notification: no `res` is sent. The defined one is `notifications/cancelled {requestId, reason?}` — it withdraws the request whose `id` is `requestId`, sent earlier on the same connection. The gateway ends that request internally and sends no `res` for it (the consumer has withdrawn it), and delivers `notifications/cancelled` to the owning provider (§2.3). An id-less `req` with any other method is ignored.
 - Correlation: a responder MUST echo `id` verbatim. A consumer MAY pipeline requests; ordering across distinct `id`s is not guaranteed. Streaming results ride multiple `res` frames with the same `id` plus `{stream: {seq, end?}}` in `result` (binding-level; see the reference hub binding).
 
 ## 2. Verb catalog
@@ -39,7 +40,7 @@ A frame is one JSON object. Keys are single-purpose and flat:
 
 - **List verbs** are answered by the GATEWAY (aggregation across providers, policy-filtered per consumer). They support spec pagination: `params.cursor` in, `result.nextCursor` out (opaque cursor).
 - **`initialize`** is answered by the gateway facade: it negotiates `protocolVersion` across the revisions it supports (`2024-11-05` / `2025-03-26` / `2025-06-18` / `2025-11-25`; echo the client's when supported, else answer with the latest supported) and declares capabilities `{tools:{listChanged}, resources:{subscribe, listChanged}, prompts:{listChanged}}`. Unmodeled MCP fields on aggregated tool/resource/prompt items (e.g. `icons`, `outputSchema`, `title`, `annotations`, provider `_meta`) pass through verbatim; gateway provenance merges into `_meta.gateway` without clobbering a provider `_meta`.
-- **Item verbs** (`tools/call`, `resources/read|subscribe|unsubscribe`, `prompts/get`) are routed to one provider (§3) and forwarded with ORIGINAL names/URIs.
+- **Item verbs** (`tools/call`, `resources/read|subscribe|unsubscribe`, `prompts/get`) are routed to one provider (§3) and forwarded with ORIGINAL names/URIs. The provider's result object relays to the consumer verbatim — every field, modeled or not (`content`, `isError`, `structuredContent`, `_meta`, `description`, fields of later revisions). A gateway MUST NOT drop or rewrite result fields it does not model.
 - Methods outside this catalog MUST be rejected with `-32601` unless the request carries an explicit target hint (§3.4), in which case the gateway forwards them verbatim (future-proof pass-through).
 
 ### 2.2 Reverse methods (`rreq`)
@@ -53,7 +54,7 @@ A frame is one JSON object. Keys are single-purpose and flat:
 | `notifications/tools/list_changed` · `notifications/resources/list_changed` · `notifications/prompts/list_changed` | a provider registers, updates its schema, or unregisters — fanned out to every attached consumer |
 | `notifications/resources/updated` | a subscribed resource changed — delivered ONLY to consumers whose `resources/subscribe` for that URI was acknowledged |
 | `notifications/progress` | a provider reports progress for an in-flight dispatch whose request carried `_meta.progressToken`; payload = `{progressToken, progress, total?, message?}` |
-| `notifications/cancelled` | delivered TO the provider (as a queued one-way dispatch) when the consumer cancelled; params = `{requestId, reason?}` |
+| `notifications/cancelled` | delivered TO the provider (as a queued one-way dispatch) when the consumer cancelled; params = `{requestId, reason?}`, where `requestId` is the provider-side dispatch id. A provider MUST be able to receive it while the cancelled request is still running — it is not queued behind that request |
 
 ## 3. Routing and namespaces
 

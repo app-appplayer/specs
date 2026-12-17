@@ -83,6 +83,48 @@ and the marketplace files a bundle under its `type`.
 `capabilities` is informational. It is **not** the gate that
 determines whether a bundle runs — that is `requires`.
 
+### 2.3.1 Access Rights
+
+Who may use which part of the app. A bundle declares the access rights its
+own tools are gated by, and each tool names the one it needs
+([04 §4.2](04_Tools.md#42-toolentry) `accessRight` · `scoped`). The host —
+not the bundle — decides at call time whether the caller holds it, so a
+bundle carries no checking code. Who holds which right is set where the
+app is installed, starting from `default`.
+
+Access rights are not the UI DSL's permissions: those are device and
+client capabilities an app asks the runtime for (page `permissions`, the
+`permission` action, `client.*`). The two never share a name in a bundle.
+
+| Field | Type | Default | Description |
+|-------|------|---------|-------------|
+| `accessRights` | `AccessRight[]` | `[]` | The rights this bundle's tools are gated by. |
+
+`AccessRight`:
+
+| Field | Type | Required | Description |
+|-------|------|:--------:|-------------|
+| `id` | string | **MUST** | Unique within the bundle. Lowercase, dot-separated (`attendance.read`). `use` is reserved — see below. |
+| `label` | object | **MUST** | Display name by language tag: `{"en": "View attendance", "ko": "출결 보기"}`. At least one non-empty entry. |
+| `description` | object? | no | Explanation by language tag, same shape as `label`. |
+| `risk` | enum | **MUST** | `read` — reads records · `write` — creates or changes records · `danger` — deletes, or acts outside the app (payments, messages, devices). |
+| `default` | enum | no (`none`) | Who holds it right after install, before anyone changes it: `none` — nobody until granted · `member` — everyone who may use the app · `admin` — only the installation's administrators. |
+
+```json
+"accessRights": [
+  { "id": "attendance.read",  "label": { "en": "View attendance" },   "risk": "read",  "default": "member" },
+  { "id": "attendance.write", "label": { "en": "Record attendance" }, "risk": "write" }
+]
+```
+
+Every installed app has the implicit right **`use`** — being allowed to
+use the app at all. A tool that names no access right requires `use`
+only, so a bundle without `accessRights` behaves exactly as before: one
+right covers every tool. `use` cannot be declared.
+
+An MCP server that is not a bundle publishes the same fields, with the
+same meaning, through the serving contract.
+
 ## 2.4 Dependencies
 
 ```json
@@ -237,6 +279,8 @@ A manifest MUST:
 1. Carry `id`, `name`, `version` as non-empty strings.
 2. Round-trip `schemaVersion` (default `"1.0.0"` when absent).
 3. Round-trip `extensions` and `metadata` verbatim.
+4. Give every `accessRights[]` entry a unique, non-reserved `id`, a
+   `label` and a known `risk`; give `default`, when present, a known value.
 
 A manifest SHOULD:
 

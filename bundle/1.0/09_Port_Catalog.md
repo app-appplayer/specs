@@ -55,6 +55,41 @@ barrel file's section headers.
 | `CollectionStoragePort` | `knowledge_ports.dart` | Generic typed collection store. |
 | `DatasourceAdapter` (+ `FsAdapter` / `DbAdapter`) | `datastore_port.dart` | `fs.*` / `db.*` data-interface adapter contracts (datastore capability — platform spec `13-datastores`; impls in the `mcp_datastore*` packages). |
 
+#### 9.1.2.1 Knowledge statement fields
+
+A fact that puts a decision, task, question, state, fact or insight into
+words carries three optional keys in `FactRecord.content`:
+
+| Key | Type | Meaning |
+|-----|------|---------|
+| `statementKind` | string | One of `decision`, `task`, `question`, `state`, `fact`, `insight`. |
+| `verbatim` | boolean | `true` when the statement text is the source's exact words (a quotation). |
+| `emphasis` | boolean | `true` when the source stressed the statement (repetition, an intensifier, a correction). |
+
+- All three are optional. A record without them is an ordinary fact; a
+  reader MUST NOT infer a kind from its absence.
+- A reader treats a `statementKind` outside the six values, and a `verbatim`
+  or `emphasis` that is not boolean `true`, as absent.
+- The key `kind` is not part of this convention: other facts use
+  `content.kind` for their own meaning and a reader MUST NOT read it as a
+  statement kind.
+- `verbatim: true` is a claim about the source. A writer that extracts
+  statements from a source SHOULD set it only after confirming the text occurs
+  in the source.
+- `EvidenceFragment` (the `EvidencePort` result) carries the same notions as
+  fields: `type` takes one of the six kinds, with `verbatim`, `emphasis` and
+  `entityHints` alongside, and `values`: the fragment's measured values by
+  dimension (`{"severity": {"min": 3, "max": 3, "unit": "level",
+  "scaleId": "severity", "label": "serious"}}`), read through the host's
+  scales (§3.5 `Scale`).
+- `ScaleAwareEvidencePort` (optional, beside `EvidencePort`):
+  `extractFragmentsOnScales(content, mimeType, scales)` takes the host's
+  scales as JSON. The words of the scales are read first, deterministically;
+  only a fragment whose words name no band and that speaks of a scale's
+  dimension may get a value chosen by a model, and then only one of that
+  scale's band labels — never a free value. A host checks for it with `is`;
+  a port without it extracts as before.
+
 ### 9.1.3 Profile / Decision Ports
 
 | Port | File | Role |

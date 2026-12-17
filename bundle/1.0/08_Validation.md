@@ -40,7 +40,7 @@ Each issue carries:
 | `MISSING_REQUIRED` | A required field is absent or empty. | schema |
 | `INVALID_TYPE` | Field's runtime type does not match its declared type. | schema |
 | `INVALID_PATTERN` | String fails its regex (e.g. `id` not matching reverse-DNS). | schema |
-| `INVALID_VALUE` | Value out of bounds or outside an enum. | schema |
+| `INVALID_VALUE` | Value out of bounds or outside an enum, `manifest.id` equal to a reserved host id (§8.3.1), or a bundle-file reference in a `kind: mcp` tool's `target.args` that is not accepted (`tools.tools[*].target.args[*]`, [04 §4.5.1](04_Tools.md)). | schema |
 | `UNKNOWN_REFERENCE` | An id-reference does not resolve (e.g. agent's `skillIds[i]` not in `skills.modules[*].id`). | reference |
 | `CIRCULAR_REFERENCE` | A reference graph contains a cycle. | reference |
 | `DUPLICATE_ID` | Two entries in a section share the same `id` / `name`. | schema or reference |
@@ -81,6 +81,10 @@ Per-section minimums:
 Sections not listed above pass schema validation when they parse
 without throwing — the validator does not enforce shape on
 free-form entries (steps, stages, procedures).
+
+### 8.3.1 Reserved bundle ids
+
+A host capability's tools are named `<capability>.<verb>`, and a bundle's tools are named `<manifest.id>.<verb>`; the two share one namespace. These ids are reserved for the host and a bundle MUST NOT use one as `manifest.id`: `browser` · `form` · `ingest` · `io` · `fs` · `db` · `secure` · `secret` · `channel` · `canvas` · `analysis` · `celm` · `kv` · `mcp` · `bk` · `host` · `studio` · `workbench` · `hub` · `approval`. The comparison is on the whole id (`io.foo` is a different name). A validator reports `INVALID_VALUE` at `manifest.id`; a loader, an installer and an authoring tool refuse the bundle. New host capabilities add their id to this list.
 
 ## 8.4 Reference Pass
 

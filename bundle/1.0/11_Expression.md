@@ -109,6 +109,15 @@ The reference `ExpressionFunctions` registers 60+ built-ins:
 | Math | `abs`, `ceil`, `floor`, `round`, `min`, `max`, `sum`, `avg`, `pow`, `sqrt`, `log`, `sin`, `cos`, `tan`, `random`, `clamp` |
 | Array | `first`, `last`, `at`, `slice`, `reverse`, `sort`, `unique`, `flatten`, `map`, `filter`, `reduce`, `find`, `findIndex`, `every`, `some`, `count`, `groupBy`, `sortBy`, `pluck`, `zip`, `range` |
 | Object | `keys`, `values`, `entries` (additional functions in `functions.dart`). |
+| JSON | `parseJson` — the value of JSON text (see below). |
+
+`parseJson(text)` returns the value of a JSON text. One surrounding code
+fence (```` ``` ```` or ```` ```json ````) is removed first, because a model
+often answers that way. `null` returns `null`; a list or a map is returned as
+it is. Text that is not valid JSON (an empty string, a half-written reply)
+**fails the evaluation**; it is never turned into `null`, so a failed read
+cannot be mistaken for an empty answer. A field of the result is read with
+`.`, e.g. `parseJson(steps.judge.result).score >= 0.7`.
 
 Calling an unknown function throws `ArgumentError: Unknown function:
 <name>`.
@@ -154,6 +163,14 @@ Interpolation:
 - `\$` is a literal dollar sign (prevents interpolation).
 
 Nested interpolation `"${state.${state.key}}"` is **not** supported.
+
+**Structured values.** Where a field holds a map or a list of arguments (skill
+step `args` and `filters`, behavior action arguments), interpolation walks it
+to any depth and applies one extra rule: a string that is **exactly one**
+`${...}` takes the value of the expression with its type (a number stays a
+number, a list a list, `null` stays `null`); every other string is rendered as
+text as above. An expression that fails renders as the empty string. Fields
+that are not structured (a prompt, a query) are always text.
 
 ## 11.8 Conditions
 
