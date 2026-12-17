@@ -164,7 +164,7 @@ What goes into `shell/common` is decided **conservatively**. When in doubt it go
 | Value | Where | Rule |
 |---|---|---|
 | Installed bundle version (`bundleVersion`) | app card | Not uploaded. The version of the bundle actually installed on the device is used |
-| Apps removed on this device only · why an app could not be fetched | device | Not uploaded (§2.6.1) |
+| Why an app could not be fetched | device | Not uploaded (§2.6.1) |
 | Last opened (`lastUsedAt`) | app card | Not uploaded |
 | Log level (`logLevel`) | `shell/common` | Not synced. Neither uploaded nor taken |
 | Theme (`theme`) · language (`locale`) | `shell/common` | Only a device joining account sync for the first time starts from the account value. From then on they are not synced between devices |
@@ -266,7 +266,7 @@ Quota **counts** what lives here (§4). That installing on the web consumes quot
 
 #### 2.6.1 Each device installs the account's apps
 
-What follows the account is "this person has this app" (§2.1.1). A card that arrives without its bundle does not open on that device, so **the device that received the card installs the app.** The version is the result: each device installs the version it can install, and that version is that device's `bundleVersion`.
+What follows the account is "this person has this app" (§2.1.1). A card that arrives without its bundle does not open on that device, so **the device that opens the card installs the app.** The version is the result: each device installs the version it can install, and that version is that device's `bundleVersion`.
 
 **Where it is fetched from** — from where the original is.
 
@@ -277,16 +277,11 @@ What follows the account is "this person has this app" (§2.1.1). A card that ar
 
 **The original is uploaded.** For a bundle with nowhere to be fetched again, the device that installed it uploads the original archive (`.mcpb`) to key `source` of `bundle/<ref>` when it installs it (§1.2 transfer ticket). One installed from a folder is packed first. What was on the device before this scope was used is uploaded by the same rule. `ref` is the card's `bundleId` — characters outside the §1 grammar become `-`, and past 64 characters it is `h-` and the first 40 hex digits of the `bundleId`'s SHA-256. Every host must use the same rule for one device to find what another uploaded. The install a host without device storage unpacks in the same scope (under `files/`) and `source` are different keys and do not erase each other.
 
-**When it is fetched** — twice.
+**When it is fetched** — **only on open.** When a card is opened and its bundle is missing, it is fetched first and then opened. A card arriving is not a reason to fetch — apps are used on different devices (an app attached to a board is opened only on the device beside that board), and fetching on its own would spend that device's data and storage, or on a host without device storage (§2.6) the account quota, on apps it will never open. So an install exists only for apps a person opened on that device. The rule is the same on every host. A device to be used offline opens the app once while connected.
 
-- **When the card arrives** the device fetches it on its own, one at a time, without holding the screen.
-- **When it is opened and the bundle is missing**, it is fetched first and then opened. If there is a reason it could not be fetched, that reason is shown.
+When it cannot be fetched (AppPlayer too old · no right · no original · quota · network) the card stays and the reason is shown. The reason is that device's fact; opening again tries again.
 
-A host without device storage (§2.6) fetches **only on open**. On that host installing spends account quota, so fetching on its own would fill it with apps the person never opened. That host's install is one per account, so "remove on this device only" becomes "remove from that host" — the install goes from every window of that host for the account and the card stays. As nothing is fetched on its own, no removal mark is kept.
-
-When it cannot be fetched (AppPlayer too old · no right · no original · quota · network) the card stays and the reason is kept as that device's fact. It is not retried on every sync for the same reason — restarting the app or opening the card tries again.
-
-**Removing on this device only.** A person removes an app from the account (it disappears from every device, §2.1) or from this device only. Removing on this device only removes the bundle and keeps the card. That device does not fetch the app again on its own; it fetches it when the person opens the card. This mark is that device's fact and is not uploaded.
+**Removing on this device only.** A person removes an app from the account (it disappears from every device, §2.1) or from this device only. Removing on this device only removes the bundle and keeps the card. As nothing is fetched on its own, no removal mark is kept — opening the card again fetches it. On a host without device storage the install is one per account, so this becomes "remove from that host" — the install goes from every window of that host for the account and the card stays.
 
 **Installed is answered by the device.** "This app is installed" means its bundle is on that device. Having the card alone is not answered as installed — a device that received only the card and answered "installed" to the market would show "Open" and not open.
 
