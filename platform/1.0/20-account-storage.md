@@ -282,6 +282,8 @@ What follows the account is "this person has this app" (§2.1.1). A card that ar
 - **When the card arrives** the device fetches it on its own, one at a time, without holding the screen.
 - **When it is opened and the bundle is missing**, it is fetched first and then opened. If there is a reason it could not be fetched, that reason is shown.
 
+A host without device storage (§2.6) fetches **only on open**. On that host installing spends account quota, so fetching on its own would fill it with apps the person never opened. That host's install is one per account, so "remove on this device only" becomes "remove from that host" — the install goes from every window of that host for the account and the card stays. As nothing is fetched on its own, no removal mark is kept.
+
 When it cannot be fetched (AppPlayer too old · no right · no original · quota · network) the card stays and the reason is kept as that device's fact. It is not retried on every sync for the same reason — restarting the app or opening the card tries again.
 
 **Removing on this device only.** A person removes an app from the account (it disappears from every device, §2.1) or from this device only. Removing on this device only removes the bundle and keeps the card. That device does not fetch the app again on its own; it fetches it when the person opens the card. This mark is that device's fact and is not uploaded.
